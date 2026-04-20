@@ -14,6 +14,20 @@ from dtos.token import get_current_user, WHITE_LIST
 from utils.logger import get_logger, RequestLogger
 import os
 
+# 加载 .env 环境变量
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+    print("[OK] 环境变量加载成功")
+except ImportError:
+    print("[WARNING] python-dotenv 未安装，将使用系统环境变量")
+
+# 检查必要的环境变量
+if not os.getenv('DASHSCOPE_API_KEY'):
+    print("[WARNING] DASHSCOPE_API_KEY 未配置，AI画图功能将不可用")
+if not os.getenv('DEEPSEEK_API_KEY'):
+    print("[WARNING] DEEPSEEK_API_KEY 未配置，DeepSeek AI功能将不可用")
+
 # 初始化日志
 logger = get_logger('main')
 

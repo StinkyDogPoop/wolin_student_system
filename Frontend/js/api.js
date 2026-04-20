@@ -331,6 +331,14 @@ const AIAPI = {
     },
 
     async image(prompt) {
-        return API.postJson(CONFIG.API.AI_IMAGE, { prompt });
+        // 后端使用 Query 参数，需要构建 URL
+        const url = CONFIG.API.AI_IMAGE + '?prompt=' + encodeURIComponent(prompt);
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${TokenManager.get()}`
+            }
+        });
+        return API.handleResponse(response);
     }
 };

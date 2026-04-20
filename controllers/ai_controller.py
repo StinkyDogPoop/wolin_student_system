@@ -1,8 +1,10 @@
 import os
+import logging
 from fastapi import APIRouter, Query, HTTPException
 from openai import OpenAI
 
 ai_router = APIRouter()
+logger = logging.getLogger(__name__)
 
 
 @ai_router.get('/chat', summary='AI问答')
@@ -51,6 +53,7 @@ def ai_chat(
     except HTTPException:
         raise
     except Exception as e:
+        logger.error(f"AI聊天错误: {str(e)}")
         raise HTTPException(status_code=500, detail=f'查询失败: {str(e)}')
 
 
@@ -67,12 +70,16 @@ def ai_image(
     Returns:
         返回生成的图像URL
     """
-    from dashscope import ImageSynthesis
-
     try:
+        from dashscope import ImageSynthesis
+
         api_key = os.getenv('DASHSCOPE_API_KEY')
+        logger.info(f"DASHSCOPE_API_KEY 是否存在: {bool(api_key)}")
+
         if not api_key:
-            raise HTTPException(status_code=500, detail="DASHSCOPE_API_KEY 环境变量未配置")
+            raise HTTPException(status_code=500, detail="DASHSCOPE_API_KEY 环境变量未配置，请联系管理员配置")
+
+        logger.info(f"开始生成图片，prompt: {prompt[:50]}...")
 
         response = ImageSynthesis.call(
             model='wanx-v1',
@@ -82,10 +89,13 @@ def ai_image(
             size='1024*1024'
         )
 
+        logger.info(f"图片生成响应状态码: {response.status_code}")
+
         if response.status_code == 200:
             results = response.output.results
             if results and len(results) > 0:
-                image_url = results[0].image_url
+                image_url = results[0].url
+                logger.info(f"图片生成成功: {image_url}")
                 return {
                     'code': 200,
                     'message': '生成成功',
@@ -95,10 +105,13 @@ def ai_image(
                     }
                 }
             else:
+                logger.error(f"图片生成失败，未返回结果: {response}")
                 raise HTTPException(status_code=500, detail="图片生成失败，未返回结果")
         else:
+            logger.error(f"图片生成API错误: {response.code} - {response.message}")
             raise HTTPException(status_code=500, detail=f"生成失败: {response.message}")
     except HTTPException:
         raise
     except Exception as e:
+        logger.error(f"图片生成异常: {str(e)}")
         raise HTTPException(status_code=500, detail=f"调用失败: {str(e)}")
