@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>沃林学生管理系统</title>
+    <link rel="stylesheet" href="/frontend/css/style.css">
+</head>
+<body>
+    <!-- 登录/注册页面 -->
+    <div id="auth-page" class="auth-page">
+        <div class="auth-container">
+            <div class="auth-box">
+                <h1 class="auth-title">沃林学生管理系统</h1>
+                <p class="auth-subtitle">学生信息一站式管理平台</p>
+
+                <!-- 登录表单 -->
+                <form id="login-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="login-username">用户名</label>
+                        <input type="text" id="login-username" name="username" required placeholder="请输入用户名">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">密码</label>
+                        <input type="password" id="login-password" name="password" required placeholder="请输入密码">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">登 录</button>
+                    <p class="auth-switch">
+                        还没有账号？<a href="#" id="show-register">立即注册</a>
+                    </p>
+                </form>
+
+                <!-- 注册表单 -->
+                <form id="register-form" class="auth-form" style="display: none;">
+                    <div class="form-group">
+                        <label for="reg-username">用户名</label>
+                        <input type="text" id="reg-username" name="username" required placeholder="请输入用户名" minlength="3">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">密码</label>
+                        <input type="password" id="reg-password" name="password" required placeholder="请输入密码" minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-confirm">确认密码</label>
+                        <input type="password" id="reg-confirm" name="confirm" required placeholder="请再次输入密码">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">注 册</button>
+                    <p class="auth-switch">
+                        已有账号？<a href="#" id="show-login">立即登录</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主应用页面 -->
+    <div id="app-page" class="app-page" style="display: none;">
+        <!-- 顶部导航 -->
+        <header class="header">
+            <div class="header-left">
+                <button class="sidebar-toggle" id="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <h1 class="logo">沃林学生管理系统</h1>
+            </div>
+            <div class="header-right">
+                <span class="user-info" id="user-info">
+                    <i class="icon-user"></i>
+                    <span id="current-user">未登录</span>
+                </span>
+                <button class="btn btn-outline btn-sm" id="logout-btn">退出登录</button>
+            </div>
+        </header>
+
+        <div class="main-container">
+            <!-- 侧边栏 -->
+            <aside class="sidebar" id="sidebar">
+                <nav class="nav-menu">
+                    <a href="#" class="nav-item active" data-page="students">
+                        <i class="icon-student"></i>
+                        <span>学生管理</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="teachers">
+                        <i class="icon-teacher"></i>
+                        <span>教师管理</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="classes">
+                        <i class="icon-class"></i>
+                        <span>班级管理</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="scores">
+                        <i class="icon-score"></i>
+                        <span>成绩管理</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="employment">
+                        <i class="icon-employment"></i>
+                        <span>就业管理</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="statistics">
+                        <i class="icon-statistics"></i>
+                        <span>统计分析</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="ai">
+                        <i class="icon-ai"></i>
+                        <span>AI助手</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- 主内容区 -->
+            <main class="main-content" id="main-content">
+                <!-- 学生管理页面 -->
+                <div class="page active" id="page-students">
+                    <div class="page-header">
+                        <h2>学生管理</h2>
+                        <div class="page-actions">
+                            <button class="btn btn-primary" id="btn-add-student">
+                                <i class="icon-add"></i> 添加学生
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 搜索区域 -->
+                    <div class="search-box">
+                        <div class="search-row">
+                            <input type="number" id="search-stu-id" placeholder="学生ID">
+                            <input type="text" id="search-name" placeholder="学生姓名">
+                            <select id="search-class">
+                                <option value="">选择班级</option>
+                            </select>
+                            <select id="search-gender">
+                                <option value="">性别</option>
+                                <option value="男">男</option>
+                                <option value="女">女</option>
+                            </select>
+                            <input type="text" id="search-origin" placeholder="籍贯">
+                            <input type="text" id="search-major" placeholder="专业">
+                        </div>
+                        <div class="search-row">
+                            <select id="search-education">
+                                <option value="">学历</option>
+                                <option value="高中">高中</option>
+                                <option value="大专">大专</option>
+                                <option value="本科">本科</option>
+                                <option value="硕士">硕士</option>
+                                <option value="博士">博士</option>
+                            </select>
+                            <select id="search-is-deleted">
+                                <option value="0">未删除</option>
+                                <option value="1">已删除</option>
+                            </select>
+                            <button class="btn btn-primary" id="btn-search-student">搜索</button>
+                            <button class="btn btn-outline" id="btn-reset-student">重置</button>
+                        </div>
+                    </div>
+
+                    <!-- 数据表格 -->
+                    <div class="table-container">
+                        <table class="data-table" id="student-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>姓名</th>
+                                    <th>性别</th>
+                                    <th>年龄</th>
+                                    <th>班级</th>
+                                    <th>籍贯</th>
+                                    <th>专业</th>
+                                    <th>学历</th>
+                                    <th>入学时间</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="student-tbody">
+                                <tr><td colspan="10" class="empty-row">加载中...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 分页 -->
+                    <div class="pagination" id="student-pagination"></div>
+                </div>
+
+                <!-- 教师管理页面 -->
+                <div class="page" id="page-teachers">
+                    <div class="page-header">
+                        <h2>教师管理</h2>
+                        <div class="page-actions">
+                            <button class="btn btn-primary" id="btn-add-teacher">
+                                <i class="icon-add"></i> 添加教师
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="search-box">
+                        <div class="search-row">
+                            <input type="text" id="search-tea-name" placeholder="教师姓名">
+                            <input type="text" id="search-tea-phone" placeholder="手机号">
+                            <select id="search-tea-gender">
+                                <option value="">性别</option>
+                                <option value="男">男</option>
+                                <option value="女">女</option>
+                                <option value="del">空</option>
+                            </select>
+                            <select id="search-tea-position">
+                                <option value="">职位</option>
+                                <option value="班主任">班主任</option>
+                                <option value="授课老师">授课老师</option>
+                                <option value="咨询顾问">咨询顾问</option>
+                                <option value="del">空</option>
+                            </select>
+                        </div>
+                        <div class="search-row">
+                            <select id="search-tea-page-size">
+                                <option value="10">10条/页</option>
+                                <option value="20">20条/页</option>
+                                <option value="50">50条/页</option>
+                            </select>
+                            <button class="btn btn-primary" id="btn-search-teacher">搜索</button>
+                            <button class="btn btn-outline" id="btn-reset-teacher">重置</button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table" id="teacher-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>姓名</th>
+                                    <th>性别</th>
+                                    <th>手机号</th>
+                                    <th>职位</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teacher-tbody">
+                                <tr><td colspan="6" class="empty-row">加载中...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pagination" id="teacher-pagination"></div>
+                </div>
+
+                <!-- 班级管理页面 -->
+                <div class="page" id="page-classes">
+                    <div class="page-header">
+                        <h2>班级管理</h2>
+                        <div class="page-actions">
+                            <button class="btn btn-primary" id="btn-add-class">
+                                <i class="icon-add"></i> 创建班级
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="search-box">
+                        <div class="search-row">
+                            <input type="text" id="search-class-name" placeholder="班级名称">
+                            <input type="number" id="search-head-teacher" placeholder="班主任ID">
+                            <input type="number" id="search-teacher-id" placeholder="授课老师ID">
+                            <input type="date" id="search-start-time">
+                        </div>
+                        <div class="search-row">
+                            <button class="btn btn-primary" id="btn-search-class">搜索</button>
+                            <button class="btn btn-outline" id="btn-reset-class">重置</button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table" id="class-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>班级名称</th>
+                                    <th>开班时间</th>
+                                    <th>班主任ID</th>
+                                    <th>授课老师ID</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="class-tbody">
+                                <tr><td colspan="6" class="empty-row">加载中...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pagination" id="class-pagination"></div>
+                </div>
+
+                <!-- 成绩管理页面 -->
+                <div class="page" id="page-scores">
+                    <div class="page-header">
+                        <h2>成绩管理</h2>
+                        <div class="page-actions">
+                            <button class="btn btn-primary" id="btn-add-score">
+                                <i class="icon-add"></i> 录入成绩
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="search-box">
+                        <div class="search-row">
+                            <input type="number" id="search-score-stu-id" placeholder="学生ID">
+                            <button class="btn btn-primary" id="btn-search-score">查询成绩</button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table" id="score-table">
+                            <thead>
+                                <tr>
+                                    <th>学生ID</th>
+                                    <th>姓名</th>
+                                    <th>第一次</th>
+                                    <th>第二次</th>
+                                    <th>第三次</th>
+                                    <th>第四次</th>
+                                    <th>第五次</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="score-tbody">
+                                <tr><td colspan="8" class="empty-row">请输入学生ID查询成绩</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 就业管理页面 -->
+                <div class="page" id="page-employment">
+                    <div class="page-header">
+                        <h2>就业管理</h2>
+                        <div class="page-actions">
+                            <button class="btn btn-primary" id="btn-add-employment">
+                                <i class="icon-add"></i> 添加就业信息
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="search-box">
+                        <div class="search-row">
+                            <input type="number" id="search-emp-stu-id" placeholder="学生ID">
+                            <input type="text" id="search-emp-name" placeholder="学生姓名">
+                            <input type="text" id="search-emp-company" placeholder="公司名称">
+                            <input type="number" id="search-emp-salary" placeholder="薪资">
+                        </div>
+                        <div class="search-row">
+                            <input type="number" id="search-emp-class-id" placeholder="班级ID">
+                            <input type="text" id="search-emp-class-name" placeholder="班级名称">
+                            <button class="btn btn-primary" id="btn-search-employment">搜索</button>
+                            <button class="btn btn-outline" id="btn-reset-employment">重置</button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table" id="employment-table">
+                            <thead>
+                                <tr>
+                                    <th>学生ID</th>
+                                    <th>学生姓名</th>
+                                    <th>公司</th>
+                                    <th>岗位</th>
+                                    <th>薪资</th>
+                                    <th>入职时间</th>
+                                    <th>就业时长</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="employment-tbody">
+                                <tr><td colspan="8" class="empty-row">加载中...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pagination" id="employment-pagination"></div>
+                </div>
+
+                <!-- 统计分析页面 -->
+                <div class="page" id="page-statistics">
+                    <div class="page-header">
+                        <h2>统计分析</h2>
+                    </div>
+
+                    <div class="stats-grid">
+                        <!-- 年龄统计卡片 -->
+                        <div class="stats-card">
+                            <div class="stats-card-header">
+                                <h3>18岁以上学员统计</h3>
+                                <div class="stats-filter">
+                                    <select id="stats-age-class">
+                                        <option value="">全学部</option>
+                                    </select>
+                                    <button class="btn btn-sm btn-primary" id="btn-query-age18">查询</button>
+                                </div>
+                            </div>
+                            <div class="stats-card-body" id="stats-age18-result">
+                                <p class="hint-text">点击查询按钮获取数据</p>
+                            </div>
+                        </div>
+
+                        <!-- 成绩统计卡片 -->
+                        <div class="stats-card">
+                            <div class="stats-card-header">
+                                <h3>多次考试高分统计</h3>
+                                <div class="stats-filter">
+                                    <input type="number" id="stats-score-num" value="70" placeholder="分数">
+                                    <button class="btn btn-sm btn-primary" id="btn-query-score-over">查询</button>
+                                </div>
+                            </div>
+                            <div class="stats-card-body" id="stats-score-over-result">
+                                <p class="hint-text">输入分数查询多次考试高于该分的学生</p>
+                            </div>
+                        </div>
+
+                        <!-- 不及格统计卡片 -->
+                        <div class="stats-card">
+                            <div class="stats-card-header">
+                                <h3>不及格次数统计</h3>
+                                <div class="stats-filter">
+                                    <input type="number" id="stats-lower60-n" value="2" placeholder="次数">
+                                    <button class="btn btn-sm btn-primary" id="btn-query-lower60">查询</button>
+                                </div>
+                            </div>
+                            <div class="stats-card-body" id="stats-lower60-result">
+                                <p class="hint-text">查询有N次不及格的学生</p>
+                            </div>
+                        </div>
+
+                        <!-- 班级平均分卡片 -->
+                        <div class="stats-card">
+                            <div class="stats-card-header">
+                                <h3>班级平均成绩</h3>
+                                <div class="stats-filter">
+                                    <input type="number" id="stats-exam-order" placeholder="考试次序">
+                                    <button class="btn btn-sm btn-primary" id="btn-query-class-avg">查询</button>
+                                </div>
+                            </div>
+                            <div class="stats-card-body" id="stats-class-avg-result">
+                                <p class="hint-text">输入考试次序查询班级平均分</p>
+                            </div>
+                        </div>
+
+                        <!-- 班级人数卡片 -->
+                        <div class="stats-card">
+                            <div class="stats-card-header">
+                                <h3>班级人数统计</h3>
+                                <div class="stats-filter">
+                                    <select id="stats-stu-count-class">
+                                        <option value="">选择班级</option>
+                                    </select>
+                                    <button class="btn btn-sm btn-primary" id="btn-query-stu-count">查询</button>
+                                </div>
+                            </div>
+                            <div class="stats-card-body" id="stats-stu-count-result">
+                                <p class="hint-text">选择班级查询人数</p>
+                            </div>
+                        </div>
+
+                        <!-- 薪资排名卡片 -->
+                        <div class="stats-card">
+                            <div class="stats-card-header">
+                                <h3>就业薪资排名</h3>
+                                <div class="stats-filter">
+                                    <select id="stats-salary-rank">
+                                        <option value="desc">降序</option>
+                                        <option value="asc">升序</option>
+                                    </select>
+                                    <input type="number" id="stats-salary-ranking" placeholder="前N名">
+                                    <button class="btn btn-sm btn-primary" id="btn-query-salary">查询</button>
+                                </div>
+                            </div>
+                            <div class="stats-card-body" id="stats-salary-result">
+                                <p class="hint-text">查询就业薪资排名</p>
+                            </div>
+                        </div>
+
+                        <!-- 就业时长卡片 -->
+                        <div class="stats-card">
+                            <div class="stats-card-header">
+                                <h3>就业时长统计</h3>
+                                <div class="stats-filter">
+                                    <select id="stats-emp-time-rank">
+                                        <option value="desc">降序</option>
+                                        <option value="asc">升序</option>
+                                    </select>
+                                    <button class="btn btn-sm btn-primary" id="btn-query-emp-time">查询</button>
+                                </div>
+                            </div>
+                            <div class="stats-card-body" id="stats-emp-time-result">
+                                <p class="hint-text">查询学生就业时长</p>
+                            </div>
+                        </div>
+
+                        <!-- 班级平均就业时长卡片 -->
+                        <div class="stats-card">
+                            <div class="stats-card-header">
+                                <h3>班级平均就业时长</h3>
+                                <div class="stats-filter">
+                                    <select id="stats-class-emp-class">
+                                        <option value="">选择班级</option>
+                                    </select>
+                                    <button class="btn btn-sm btn-primary" id="btn-query-class-emp">查询</button>
+                                </div>
+                            </div>
+                            <div class="stats-card-body" id="stats-class-emp-result">
+                                <p class="hint-text">选择班级查询平均就业时长</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI助手页面 -->
+                <div class="page" id="page-ai">
+                    <div class="page-header">
+                        <h2>AI助手</h2>
+                        <div class="page-actions">
+                            <select id="ai-model-select" class="model-select">
+                                <option value="deepseek-chat">DeepSeek</option>
+                                <option value="qwen-plus">通义千问</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="ai-container">
+                        <div class="ai-chat-box" id="ai-chat-box">
+                            <div class="ai-message ai-welcome">
+                                <div class="ai-avatar">AI</div>
+                                <div class="ai-content">
+                                    <p>您好！我是AI助手，可以帮助您解答学生管理系统相关的问题。</p>
+                                    <p>支持功能：</p>
+                                    <ul>
+                                        <li>学生信息管理咨询</li>
+                                        <li>成绩分析建议</li>
+                                        <li>就业数据解读</li>
+                                        <li>系统操作指导</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ai-input-box">
+                            <textarea id="ai-input" placeholder="请输入问题..." rows="3"></textarea>
+                            <button class="btn btn-primary" id="ai-send-btn">发送</button>
+                        </div>
+
+                        <div class="ai-tools">
+                            <h4>AI绘图</h4>
+                            <div class="ai-image-input">
+                                <input type="text" id="ai-image-prompt" placeholder="描述您想生成的图片...">
+                                <button class="btn btn-secondary" id="ai-image-btn">生成图片</button>
+                            </div>
+                            <div class="ai-image-result" id="ai-image-result"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 模态框：添加/编辑学生 -->
+    <div class="modal" id="modal-student">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 id="modal-student-title">添加学生</h3>
+                <button class="modal-close" data-modal="modal-student">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-student">
+                    <input type="hidden" id="student-stu-id">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>班级ID <span class="required">*</span></label>
+                            <select id="student-class-id" required>
+                                <option value="">请选择班级</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>姓名 <span class="required">*</span></label>
+                            <input type="text" id="student-name" required placeholder="学生姓名">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>性别</label>
+                            <select id="student-gender">
+                                <option value="">请选择</option>
+                                <option value="男">男</option>
+                                <option value="女">女</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>年龄</label>
+                            <input type="number" id="student-age" placeholder="年龄">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>籍贯</label>
+                            <input type="text" id="student-origin" placeholder="籍贯">
+                        </div>
+                        <div class="form-group">
+                            <label>毕业院校</label>
+                            <input type="text" id="student-graduate-school" placeholder="毕业院校">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>专业</label>
+                            <input type="text" id="student-major" placeholder="专业">
+                        </div>
+                        <div class="form-group">
+                            <label>学历</label>
+                            <select id="student-education">
+                                <option value="">请选择</option>
+                                <option value="高中">高中</option>
+                                <option value="大专">大专</option>
+                                <option value="本科">本科</option>
+                                <option value="硕士">硕士</option>
+                                <option value="博士">博士</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>入学时间</label>
+                            <input type="date" id="student-enroll-time">
+                        </div>
+                        <div class="form-group">
+                            <label>毕业时间</label>
+                            <input type="date" id="student-graduate-time">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>顾问ID <span class="required">*</span></label>
+                        <input type="number" id="student-advisor-id" required placeholder="顾问ID">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" data-modal="modal-student">取消</button>
+                <button class="btn btn-primary" id="btn-save-student">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模态框：添加/编辑教师 -->
+    <div class="modal" id="modal-teacher">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 id="modal-teacher-title">添加教师</h3>
+                <button class="modal-close" data-modal="modal-teacher">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-teacher">
+                    <input type="hidden" id="teacher-id">
+                    <div class="form-group">
+                        <label>姓名 <span class="required">*</span></label>
+                        <input type="text" id="teacher-name" required placeholder="教师姓名" maxlength="20">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>性别</label>
+                            <select id="teacher-gender">
+                                <option value="">请选择</option>
+                                <option value="男">男</option>
+                                <option value="女">女</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>职位</label>
+                            <select id="teacher-position">
+                                <option value="">请选择</option>
+                                <option value="班主任">班主任</option>
+                                <option value="授课老师">授课老师</option>
+                                <option value="咨询顾问">咨询顾问</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>手机号</label>
+                        <input type="tel" id="teacher-phone" placeholder="手机号码" pattern="1[3-9]\d{9}">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" data-modal="modal-teacher">取消</button>
+                <button class="btn btn-primary" id="btn-save-teacher">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模态框：添加/编辑班级 -->
+    <div class="modal" id="modal-class">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 id="modal-class-title">创建班级</h3>
+                <button class="modal-close" data-modal="modal-class">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-class">
+                    <input type="hidden" id="class-id">
+                    <div class="form-group">
+                        <label>班级名称 <span class="required">*</span></label>
+                        <input type="text" id="class-name" required placeholder="班级名称">
+                    </div>
+                    <div class="form-group">
+                        <label>开班时间</label>
+                        <input type="date" id="class-start-time">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>班主任ID <span class="required">*</span></label>
+                            <input type="number" id="class-head-teacher-id" required placeholder="班主任ID">
+                        </div>
+                        <div class="form-group">
+                            <label>授课老师ID <span class="required">*</span></label>
+                            <input type="number" id="class-teacher-id" required placeholder="授课老师ID">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" data-modal="modal-class">取消</button>
+                <button class="btn btn-primary" id="btn-save-class">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模态框：成绩录入 -->
+    <div class="modal" id="modal-score">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 id="modal-score-title">录入成绩</h3>
+                <button class="modal-close" data-modal="modal-score">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-score">
+                    <div class="form-group">
+                        <label>学生ID <span class="required">*</span></label>
+                        <input type="number" id="score-stu-id" required placeholder="学生ID">
+                    </div>
+                    <div class="form-group">
+                        <label>考试次序 <span class="required">*</span></label>
+                        <select id="score-exam-order" required>
+                            <option value="1">第一次</option>
+                            <option value="2">第二次</option>
+                            <option value="3">第三次</option>
+                            <option value="4">第四次</option>
+                            <option value="5">第五次</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>成绩分数 <span class="required">*</span></label>
+                        <input type="number" id="score-value" required placeholder="成绩分数" min="0" max="100">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" data-modal="modal-score">取消</button>
+                <button class="btn btn-primary" id="btn-save-score">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模态框：就业信息 -->
+    <div class="modal" id="modal-employment">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 id="modal-employment-title">添加就业信息</h3>
+                <button class="modal-close" data-modal="modal-employment">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-employment">
+                    <input type="hidden" id="employment-update-mode">
+                    <div class="form-group">
+                        <label>学生ID <span class="required">*</span></label>
+                        <input type="number" id="employment-stu-id" required placeholder="学生ID">
+                    </div>
+                    <div class="form-group">
+                        <label>公司名称 <span class="required">*</span></label>
+                        <input type="text" id="employment-company" required placeholder="公司名称">
+                    </div>
+                    <div class="form-group">
+                        <label>岗位</label>
+                        <input type="text" id="employment-position" placeholder="岗位">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>薪资</label>
+                            <input type="number" id="employment-salary" placeholder="薪资">
+                        </div>
+                        <div class="form-group">
+                            <label>入职时间</label>
+                            <input type="date" id="employment-entry-date">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" data-modal="modal-employment">取消</button>
+                <button class="btn btn-primary" id="btn-save-employment">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast提示 -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="/frontend/js/config.js"></script>
+    <script src="/frontend/js/api.js"></script>
+    <script src="/frontend/js/app.js"></script>
+</body>
+</html>

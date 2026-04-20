@@ -1,0 +1,1351 @@
+/**
+ * 沃林学生管理系统 - 业务逻辑
+ * 包含所有页面交互逻辑
+ */
+
+// ==================== 全局状态 ====================
+const AppState = {
+    currentPage: 'students',
+    currentUser: null,
+    studentPage: 1,
+    teacherPage: 1,
+    classPage: 0,
+    employmentPage: 1,
+    classList: []
+};
+
+// ==================== 初始化 ====================
+document.addEventListener('DOMContentLoaded', () => {
+    initAuth();
+    initSidebar();
+    initModals();
+    initStudentPage();
+    initTeacherPage();
+    initClassPage();
+    initScorePage();
+    initEmploymentPage();
+    initStatisticsPage();
+    initAIPage();
+});
+
+// ==================== 认证相关 ====================
+function initAuth() {
+    const loginForm = document.getElementById('login-form');
+    const registerForm = document.getElementById('register-form');
+    const logoutBtn = document.getElementById('logout-btn');
+
+    // 登录
+    loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const username = document.getElementById('login-username').value;
+        const password = document.getElementById('login-password').value;
+
+        try {
+            const result = await AuthAPI.login(username, password);
+            if (result.access_token) {
+                TokenManager.save(result.access_token, username);
+                AppState.currentUser = username;
+                showAppPage();
+                showToast('登录成功', 'success');
+                loadClassList();
+            } else {
+                showToast(result.message || '登录失败', 'error');
+            }
+        } catch (error) {
+            showToast(error.message, 'error');
+        }
+    });
+
+    // 注册
+    registerForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const username = document.getElementById('reg-username').value;
+        const password = document.getElementById('reg-password').value;
+        const confirm = document.getElementById('reg-confirm').value;
+
+        if (password !== confirm) {
+            showToast('两次密码输入不一致', 'error');
+            return;
+        }
+
+        try {
+            const result = await AuthAPI.register(username, password);
+            if (result.code === 200) {
+                showToast('注册成功，请登录', 'success');
+                showLoginForm();
+            } else {
+                showToast(result.message || '注册失败', 'error');
+            }
+        } catch (error) {
+            showToast(error.message, 'error');
+        }
+    });
+
+    // 退出登录
+    logoutBtn.addEventListener('click', () => {
+        TokenManager.remove();
+        showAuthPage();
+        showToast('已退出登录', 'info');
+    });
+
+    // 切换登录/注册
+    document.getElementById('show-register').addEventListener('click', (e) => {
+        e.preventDefault();
+        showRegisterForm();
+    });
+
+    document.getElementById('show-login').addEventListener('click', (e) => {
+        e.preventDefault();
+        showLoginForm();
+    });
+
+    // 检查登录状态
+    if (TokenManager.isLoggedIn()) {
+        AppState.currentUser = TokenManager.getUser();
+        showAppPage();
+        loadClassList();
+    } else {
+        showAuthPage();
+    }
+}
+
+function showLoginForm() {
+    document.getElementById('login-form').style.display = 'block';
+    document.getElementById('register-form').style.display = 'none';
+}
+
+function showRegisterForm() {
+    document.getElementById('login-form').style.display = 'none';
+    document.getElementById('register-form').style.display = 'block';
+}
+
+function showAuthPage() {
+    document.getElementById('auth-page').style.display = 'flex';
+    document.getElementById('app-page').style.display = 'none';
+}
+
+function showAppPage() {
+    document.getElementById('auth-page').style.display = 'none';
+    document.getElementById('app-page').style.display = 'block';
+    document.getElementById('current-user').textContent = AppState.currentUser;
+}
+
+// ==================== 侧边栏 ====================
+function initSidebar() {
+    const toggle = document.getElementById('sidebar-toggle');
+    const sidebar = document.getElementById('sidebar');
+    const navItems = document.querySelectorAll('.nav-item');
+
+    toggle.addEventListener('click', () => {
+        sidebar.classList.toggle('active');
+    });
+
+    navItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+            e.preventDefault();
+            const page = item.dataset.page;
+            switchPage(page);
+            sidebar.classList.remove('active');
+        });
+    });
+}
+
+function switchPage(pageName) {
+    // 更新导航状态
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.classList.toggle('active', item.dataset.page === pageName);
+    });
+
+    // 更新页面显示
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.toggle('active', page.id === `page-${pageName}`);
+    });
+
+    AppState.currentPage = pageName;
+
+    // 加载页面数据
+    switch (pageName) {
+        case 'students':
+            loadStudents(1);
+            break;
+        case 'teachers':
+            loadTeachers(1);
+            break;
+        case 'classes':
+            loadClasses(0);
+            break;
+        case 'scores':
+            break;
+        case 'employment':
+            loadEmployment(1);
+            break;
+        case 'statistics':
+            loadClassListForStats();
+            break;
+        case 'ai':
+            break;
+    }
+}
+
+// ==================== 模态框 ====================
+function initModals() {
+    // 点击关闭按钮
+    document.querySelectorAll('.modal-close, [data-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const modalId = btn.dataset.modal || btn.dataset.toggle;
+            closeModal(modalId);
+        });
+    });
+
+    // 点击遮罩关闭
+    document.querySelectorAll('.modal').forEach(modal => {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+    });
+}
+
+function openModal(modalId) {
+    document.getElementById(modalId).classList.add('active');
+}
+
+function closeModal(modalId) {
+    document.getElementById(modalId).classList.remove('active');
+}
+
+// ==================== 学生管理 ====================
+function initStudentPage() {
+    // 添加学生
+    document.getElementById('btn-add-student').addEventListener('click', () => {
+        document.getElementById('modal-student-title').textContent = '添加学生';
+        document.getElementById('form-student').reset();
+        document.getElementById('student-stu-id').value = '';
+        openModal('modal-student');
+    });
+
+    // 搜索
+    document.getElementById('btn-search-student').addEventListener('click', () => {
+        loadStudents(1);
+    });
+
+    // 重置
+    document.getElementById('btn-reset-student').addEventListener('click', () => {
+        document.querySelectorAll('#page-students .search-row input, #page-students .search-row select').forEach(el => {
+            if (el.tagName === 'SELECT') el.selectedIndex = 0;
+            else el.value = '';
+        });
+        loadStudents(1);
+    });
+
+    // 保存学生
+    document.getElementById('btn-save-student').addEventListener('click', saveStudent);
+}
+
+async function loadStudents(page = 1) {
+    AppState.studentPage = page;
+    const tbody = document.getElementById('student-tbody');
+    tbody.innerHTML = '<tr><td colspan="10" class="empty-row">加载中...</td></tr>';
+
+    try {
+        const params = {
+            page: page,
+            limit: CONFIG.PAGE_SIZE,
+            is_deleted: document.getElementById('search-is-deleted').value || 0
+        };
+
+        const stuId = document.getElementById('search-stu-id').value;
+        const name = document.getElementById('search-name').value;
+        const classId = document.getElementById('search-class').value;
+        const gender = document.getElementById('search-gender').value;
+        const origin = document.getElementById('search-origin').value;
+        const major = document.getElementById('search-major').value;
+        const education = document.getElementById('search-education').value;
+
+        if (stuId) params.stu_id = stuId;
+        if (name) params.name = name;
+        if (classId) params.class_id = classId;
+        if (gender) params.gender = gender;
+        if (origin) params.origin = origin;
+        if (major) params.major = major;
+        if (education) params.education = education;
+
+        const result = await StudentAPI.query(params);
+
+        // 后端返回格式: {"如下": [...], "total-value": n}
+        const students = result['如下'] || result.data || [];
+        const totalCount = result['total-value'] || students.length;
+        const totalPages = Math.ceil(totalCount / CONFIG.PAGE_SIZE) || 1;
+
+        if (students.length > 0) {
+            tbody.innerHTML = students.map(student => `
+                <tr>
+                    <td>${student.stu_id || student.id || '-'}</td>
+                    <td>${student.name || '-'}</td>
+                    <td>${student.gender || '-'}</td>
+                    <td>${student.age || '-'}</td>
+                    <td>${student.class_name || student.class_id || '-'}</td>
+                    <td>${student.origin || '-'}</td>
+                    <td>${student.major || '-'}</td>
+                    <td>${student.education || '-'}</td>
+                    <td>${student.enroll_time || '-'}</td>
+                    <td class="action-btns">
+                        <button class="action-btn edit" onclick="editStudent(${student.stu_id || student.id})">编辑</button>
+                        <button class="action-btn delete" onclick="deleteStudent(${student.stu_id || student.id})">${params.is_deleted == '1' ? '删除' : '移除'}</button>
+                    </td>
+                </tr>
+            `).join('');
+
+            renderPagination('student-pagination', totalPages, page, (p) => loadStudents(p));
+        } else {
+            tbody.innerHTML = '<tr><td colspan="10" class="empty-row">暂无数据</td></tr>';
+            document.getElementById('student-pagination').innerHTML = '';
+        }
+    } catch (error) {
+        tbody.innerHTML = `<tr><td colspan="10" class="empty-row">加载失败: ${error.message}</td></tr>`;
+    }
+}
+
+async function editStudent(stuId) {
+    try {
+        const result = await StudentAPI.getById(stuId);
+        const student = result.data;
+
+        document.getElementById('modal-student-title').textContent = '编辑学生';
+        document.getElementById('student-stu-id').value = stuId;
+        document.getElementById('student-name').value = student.name || '';
+        document.getElementById('student-gender').value = student.gender || '';
+        document.getElementById('student-age').value = student.age || '';
+        document.getElementById('student-origin').value = student.origin || '';
+        document.getElementById('student-graduate-school').value = student.graduate_school || '';
+        document.getElementById('student-major').value = student.major || '';
+        document.getElementById('student-education').value = student.education || '';
+        document.getElementById('student-enroll-time').value = student.enroll_time || '';
+        document.getElementById('student-graduate-time').value = student.graduate_time || '';
+        document.getElementById('student-advisor-id').value = student.advisor_id || '';
+        document.getElementById('student-class-id').value = student.class_id || '';
+
+        openModal('modal-student');
+    } catch (error) {
+        showToast(error.message, 'error');
+    }
+}
+
+async function saveStudent() {
+    const stuId = document.getElementById('student-stu-id').value;
+    const data = {
+        class_id: document.getElementById('student-class-id').value,
+        name: document.getElementById('student-name').value,
+        gender: document.getElementById('student-gender').value,
+        age: document.getElementById('student-age').value || null,
+        origin: document.getElementById('student-origin').value,
+        graduate_school: document.getElementById('student-graduate-school').value,
+        major: document.getElementById('student-major').value,
+        education: document.getElementById('student-education').value,
+        enroll_time: document.getElementById('student-enroll-time').value || null,
+        graduate_time: document.getElementById('student-graduate-time').value || null,
+        advisor_id: document.getElementById('student-advisor-id').value
+    };
+
+    if (!data.name || !data.class_id || !data.advisor_id) {
+        showToast('请填写必填项', 'error');
+        return;
+    }
+
+    try {
+        let result;
+        if (stuId) {
+            data.stu_id = stuId;
+            result = await StudentAPI.update(data);
+        } else {
+            result = await StudentAPI.add(data);
+        }
+
+        if (result.code === 200) {
+            showToast(stuId ? '修改成功' : '添加成功', 'success');
+            closeModal('modal-student');
+            loadStudents(AppState.studentPage);
+        } else {
+            showToast(result.message || '操作失败', 'error');
+        }
+    } catch (error) {
+        showToast(error.message, 'error');
+    }
+}
+
+async function deleteStudent(stuId) {
+    if (!confirm('确定要删除该学生吗？')) return;
+
+    try {
+        const result = await StudentAPI.delete(stuId);
+        if (result.code === 200) {
+            showToast('删除成功', 'success');
+            loadStudents(AppState.studentPage);
+        } else {
+            showToast(result.message || '删除失败', 'error');
+        }
+    } catch (error) {
+        showToast(error.message, 'error');
+    }
+}
+
+// ==================== 教师管理 ====================
+function initTeacherPage() {
+    document.getElementById('btn-add-teacher').addEventListener('click', () => {
+        document.getElementById('modal-teacher-title').textContent = '添加教师';
+        document.getElementById('form-teacher').reset();
+        document.getElementById('teacher-id').value = '';
+        openModal('modal-teacher');
+    });
+
+    document.getElementById('btn-search-teacher').addEventListener('click', () => loadTeachers(1));
+    document.getElementById('btn-reset-teacher').addEventListener('click', () => {
+        document.querySelectorAll('#page-teachers .search-row input, #page-teachers .search-row select').forEach(el => {
+            if (el.tagName === 'SELECT') el.selectedIndex = 0;
+            else el.value = '';
+        });
+        loadTeachers(1);
+    });
+
+    document.getElementById('btn-save-teacher').addEventListener('click', saveTeacher);
+}
+
+async function loadTeachers(page = 1) {
+    AppState.teacherPage = page;
+    const tbody = document.getElementById('teacher-tbody');
+    tbody.innerHTML = '<tr><td colspan="6" class="empty-row">加载中...</td></tr>';
+
+    try {
+        const pageSize = parseInt(document.getElementById('search-tea-page-size').value) || 10;
+        const params = {
+            page: page,
+            size: pageSize
+        };
+
+        const name = document.getElementById('search-tea-name').value;
+        const phone = document.getElementById('search-tea-phone').value;
+        const gender = document.getElementById('search-tea-gender').value;
+        const position = document.getElementById('search-tea-position').value;
+
+        if (name) params.name_search = name;
+        if (phone) params.phone_search = phone;
+        if (gender) params.gender_search = gender;
+        if (position) params.position_search = position;
+
+        console.log('教师查询请求 - 页码:', page, '每页数量:', pageSize, '参数:', params);
+        const result = await TeacherAPI.query(params);
+        console.log('教师查询响应:', result);
+
+        if (result.data && result.data.length > 0) {
+            tbody.innerHTML = result.data.map(teacher => `
+                <tr>
+                    <td>${teacher.teacher_id}</td>
+                    <td>${teacher.name}</td>
+                    <td>${teacher.gender || '-'}</td>
+                    <td>${teacher.phone || '-'}</td>
+                    <td>${teacher.position || '-'}</td>
+                    <td class="action-btns">
+                        <button class="action-btn edit" onclick="editTeacher(${teacher.teacher_id})">编辑</button>
+                        <button class="action-btn delete" onclick="deleteTeacher(${teacher.teacher_id})">删除</button>
+                    </td>
+                </tr>
+            `).join('');
+
+            // 稳定的分页策略：如果返回数据 < 每页数量，说明是最后一页
+            // 如果返回数据 >= 每页数量，预估总页数（保守估计增加 10 页）
+            const isLastPage = result.data.length < pageSize;
+            const estimatedTotalPages = isLastPage ? page : page + 10;
+            console.log('分页判断 - 返回数量:', result.data.length, '每页:', pageSize, '是否最后一页:', isLastPage, '预估总页数:', estimatedTotalPages);
+            renderPagination('teacher-pagination', estimatedTotalPages, page, (p) => loadTeachers(p));
+        } else {
+            tbody.innerHTML = '<tr><td colspan="6" class="empty-row">暂无数据</td></tr>';
+            document.getElementById('teacher-pagination').innerHTML = '';
+        }
+    } catch (error) {
+        console.error('教师列表加载失败:', error);
+        tbody.innerHTML = `<tr><td colspan="6" class="empty-row">加载失败: ${error.message}</td></tr>`;
+    }
+}
+
+async function editTeacher(teacherId) {
+    try {
+        const result = await TeacherAPI.getById(teacherId);
+        const teacher = result.data;
+
+        document.getElementById('modal-teacher-title').textContent = '编辑教师';
+        document.getElementById('teacher-id').value = teacherId;
+        document.getElementById('teacher-name').value = teacher.name || '';
+        document.getElementById('teacher-gender').value = teacher.gender || '';
+        document.getElementById('teacher-position').value = teacher.position || '';
+        document.getElementById('teacher-phone').value = teacher.phone || '';
+
+        openModal('modal-teacher');
+    } catch (error) {
+        showToast(error.message, 'error');
+    }
+}
+
+async function saveTeacher() {
+    const teacherId = document.getElementById('teacher-id').value;
+    const data = {
+        name: document.getElementById('teacher-name').value,
+        gender: document.getElementById('teacher-gender').value,
+        position: document.getElementById('teacher-position').value,
+        phone: document.getElementById('teacher-phone').value
+    };
+
+    if (!data.name) {
+        showToast('请填写教师姓名', 'error');
+        return;
+    }
+
+    try {
+        let result;
+        if (teacherId) {
+            result = await TeacherAPI.update(teacherId, data);
+        } else {
+            result = await TeacherAPI.add(data);
+        }
+
+        if (result.code === 200) {
+            showToast(teacherId ? '修改成功' : '添加成功', 'success');
+            closeModal('modal-teacher');
+            loadTeachers(AppState.teacherPage);
+        } else {
+            showToast(result.message || result.detail || '操作失败', 'error');
+        }
+    } catch (error) {
+        showToast(error.message, 'error');
+    }
+}
+
+async function deleteTeacher(teacherId) {
+    if (!confirm('确定要删除该教师吗？')) return;
+
+    try {
+        const result = await TeacherAPI.delete(teacherId);
+        if (result.code === 200) {
+            showToast('删除成功', 'success');
+            loadTeachers(AppState.teacherPage);
+        } else {
+            showToast(result.detail || '删除失败', 'error');
+        }
+    } catch (error) {
+        showToast(error.message, 'error');
+    }
+}
+
+// ==================== 班级管理 ====================
+function initClassPage() {
+    document.getElementById('btn-add-class').addEventListener('click', () => {
+        document.getElementById('modal-class-title').textContent = '创建班级';
+        document.getElementById('form-class').reset();
+        document.getElementById('class-id').value = '';
+        openModal('modal-class');
+    });
+
+    document.getElementById('btn-search-class').addEventListener('click', () => loadClasses(0));
+    document.getElementById('btn-reset-class').addEventListener('click', () => {
+        document.querySelectorAll('#page-classes .search-row input').forEach(el => el.value = '');
+        loadClasses(0);
+    });
+
+    document.getElementById('btn-save-class').addEventListener('click', saveClass);
+}
+
+async function loadClasses(skip = 0) {
+    AppState.classPage = skip;
+    const tbody = document.getElementById('class-tbody');
+    tbody.innerHTML = '<tr><td colspan="6" class="empty-row">加载中...</td></tr>';
+
+    try {
+        const params = {
+            skip: skip,
+            limit: CONFIG.PAGE_SIZE
+        };
+
+        const className = document.getElementById('search-class-name').value;
+        const headTeacher = document.getElementById('search-head-teacher').value;
+        const teacherId = document.getElementById('search-teacher-id').value;
+        const startTime = document.getElementById('search-start-time').value;
+
+        if (className) params.class_name = className;
+        if (headTeacher) params.head_teacher_id = headTeacher;
+        if (teacherId) params.teacher_id = teacherId;
+        if (startTime) params.start_time = startTime;
+
+        const result = await ClassAPI.query(params);
+
+        if (result.data && result.data.length > 0) {
+            tbody.innerHTML = result.data.map(cls => `
+                <tr>
+                    <td>${cls.class_id}</td>
+                    <td>${cls.class_name}</td>
+                    <td>${cls.start_time || '-'}</td>
+                    <td>${cls.head_teacher_id || '-'}</td>
+                    <td>${cls.teacher_id || '-'}</td>
+                    <td class="action-btns">
+                        <button class="action-btn edit" onclick="editClass(${cls.class_id})">编辑</button>
+                        <button class="action-btn delete" onclick="deleteClass(${cls.class_id})">删除</button>
+                    </td>
+                </tr>
+            `).join('');
+
+            const totalPages = Math.ceil((result.count || result.data.length) / CONFIG.PAGE_SIZE);
+            const currentPage = Math.floor(skip / CONFIG.PAGE_SIZE) + 1;
+            renderPagination('class-pagination', totalPages, currentPage, (p) => loadClasses((p - 1) * CONFIG.PAGE_SIZE));
+        } else {
+            tbody.innerHTML = '<tr><td colspan="6" class="empty-row">暂无数据</td></tr>';
+            document.getElementById('class-pagination').innerHTML = '';
+        }
+    } catch (error) {
+        tbody.innerHTML = `<tr><td colspan="6" class="empty-row">加载失败: ${error.message}</td></tr>`;
+    }
+}
+
+async function editClass(classId) {
+    try {
+        const result = await ClassAPI.getById(classId);
+        const cls = result.data;
+
+        document.getElementById('modal-class-title').textContent = '编辑班级';
+        document.getElementById('class-id').value = classId;
+        document.getElementById('class-name').value = cls.class_name || '';
+        document.getElementById('class-start-time').value = cls.start_time || '';
+        document.getElementById('class-head-teacher-id').value = cls.head_teacher_id || '';
+        document.getElementById('class-teacher-id').value = cls.teacher_id || '';
+
+        openModal('modal-class');
+    } catch (error) {
+        showToast(error.message, 'error');
+    }
+}
+
+async function saveClass() {
+    const classId = document.getElementById('class-id').value;
+    const data = {
+        class_name: document.getElementById('class-name').value,
+        start_time: document.getElementById('class-start-time').value || null,
+        head_teacher_id: document.getElementById('class-head-teacher-id').value,
+        teacher_id: document.getElementById('class-teacher-id').value
+    };
+
+    if (!data.class_name || !data.head_teacher_id || !data.teacher_id) {
+        showToast('请填写必填项', 'error');
+        return;
+    }
+
+    try {
+        let result;
+        if (classId) {
+            result = await ClassAPI.update(classId, data);
+        } else {
+            result = await ClassAPI.add(data);
+        }
+
+        if (result.code === 200) {
+            showToast(classId ? '修改成功' : '创建成功', 'success');
+            closeModal('modal-class');
+            loadClasses(AppState.classPage);
+            loadClassList();
+        } else {
+            showToast(result.message || '操作失败', 'error');
+        }
+    } catch (error) {
+        showToast(error.message, 'error');
+    }
+}
+
+async function deleteClass(classId) {
+    if (!confirm('确定要删除该班级吗？')) return;
+
+    try {
+        const result = await ClassAPI.delete(classId);
+        if (result.code === 200) {
+            showToast('删除成功', 'success');
+            loadClasses(AppState.classPage);
+            loadClassList();
+        } else {
+            showToast(result.message || '删除失败', 'error');
+        }
+    } catch (error) {
+        showToast(error.message, 'error');
+    }
+}
+
+// ==================== 成绩管理 ====================
+function initScorePage() {
+    document.getElementById('btn-add-score').addEventListener('click', () => {
+        document.getElementById('modal-score-title').textContent = '录入成绩';
+        document.getElementById('form-score').reset();
+        openModal('modal-score');
+    });
+
+    document.getElementById('btn-search-score').addEventListener('click', searchScore);
+    document.getElementById('btn-save-score').addEventListener('click', saveScore);
+
+    // 回车搜索
+    document.getElementById('search-score-stu-id').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') searchScore();
+    });
+}
+
+async function searchScore() {
+    const stuId = document.getElementById('search-score-stu-id').value;
+    if (!stuId) {
+        showToast('请输入学生ID', 'error');
+        return;
+    }
+
+    const tbody = document.getElementById('score-tbody');
+    tbody.innerHTML = '<tr><td colspan="8" class="empty-row">加载中...</td></tr>';
+
+    try {
+        const result = await ScoreAPI.getByStudentId(stuId);
+
+        if (result.data && result.data.length > 0) {
+            // 后端返回格式: [{stu_id, stu_name, stu_score: [{exam_order, score}], avg_score, max_score, min_score}]
+            const scoreData = result.data[0];
+            const stuScoreMap = {};
+            (scoreData.stu_score || []).forEach(s => {
+                stuScoreMap[`exam_${s.exam_order}`] = s.score;
+            });
+
+            tbody.innerHTML = `
+                <tr>
+                    <td>${scoreData.stu_id || stuId}</td>
+                    <td>${scoreData.stu_name || '-'}</td>
+                    <td>${stuScoreMap.exam_1 !== undefined ? stuScoreMap.exam_1 : '-'}</td>
+                    <td>${stuScoreMap.exam_2 !== undefined ? stuScoreMap.exam_2 : '-'}</td>
+                    <td>${stuScoreMap.exam_3 !== undefined ? stuScoreMap.exam_3 : '-'}</td>
+                    <td>${stuScoreMap.exam_4 !== undefined ? stuScoreMap.exam_4 : '-'}</td>
+                    <td>${stuScoreMap.exam_5 !== undefined ? stuScoreMap.exam_5 : '-'}</td>
+                    <td class="action-btns">
+                        <button class="action-btn edit" onclick="editScore(${scoreData.stu_id || stuId})">修改</button>
+                        <button class="action-btn delete" onclick="deleteScore(${scoreData.stu_id || stuId})">删除</button>
+                    </td>
+                </tr>
+            `;
+        } else {
+            tbody.innerHTML = '<tr><td colspan="8" class="empty-row">暂无成绩数据</td></tr>';
+        }
+    } catch (error) {
+        tbody.innerHTML = `<tr><td colspan="8" class="empty-row">加载失败: ${error.message}</td></tr>`;
+    }
+}
+
+function editScore(stuId) {
+    document.getElementById('score-stu-id').value = stuId;
+    document.getElementById('score-stu-id').disabled = true;
+    document.getElementById('modal-score-title').textContent = '修改成绩';
+    openModal('modal-score');
+}
+
+async function saveScore() {
+    const stuId = document.getElementById('score-stu-id').value;
+    const examOrder = parseInt(document.getElementById('score-exam-order').value);
+    const scoreValue = document.getElementById('score-value').value;
+
+    if (!stuId || !scoreValue) {
+        showToast('请填写必填项', 'error');
+        return;
+    }
+
+    const data = {
+        stu_id: parseInt(stuId),
+        exam_order: examOrder,
+        score: parseFloat(scoreValue)
+    };
+
+    try {
+        const result = await ScoreAPI.add(data);
+        if (result.code === 200) {
+            showToast('保存成功', 'success');
+            closeModal('modal-score');
+            document.getElementById('score-stu-id').disabled = false;
+            searchScore();
+        } else {
+            showToast(result.message || '保存失败', 'error');
+        }
+    } catch (error) {
+        showToast(error.message, 'error');
+    }
+}
+
+async function deleteScore(stuId) {
+    if (!confirm('确定要删除该学生的全部成绩吗？')) return;
+
+    try {
+        const result = await ScoreAPI.delete(stuId, 0);
+        if (result.code === 200) {
+            showToast('删除成功', 'success');
+            searchScore();
+        } else {
+            showToast(result.message || '删除失败', 'error');
+        }
+    } catch (error) {
+        showToast(error.message, 'error');
+    }
+}
+
+// ==================== 就业管理 ====================
+function initEmploymentPage() {
+    document.getElementById('btn-add-employment').addEventListener('click', () => {
+        document.getElementById('modal-employment-title').textContent = '添加就业信息';
+        document.getElementById('form-employment').reset();
+        document.getElementById('employment-update-mode').value = '';
+        openModal('modal-employment');
+    });
+
+    document.getElementById('btn-search-employment').addEventListener('click', () => loadEmployment(1));
+    document.getElementById('btn-reset-employment').addEventListener('click', () => {
+        document.querySelectorAll('#page-employment .search-row input').forEach(el => el.value = '');
+        loadEmployment(1);
+    });
+
+    document.getElementById('btn-save-employment').addEventListener('click', saveEmployment);
+}
+
+async function loadEmployment(page = 1) {
+    AppState.employmentPage = page;
+    const tbody = document.getElementById('employment-tbody');
+    tbody.innerHTML = '<tr><td colspan="8" class="empty-row">加载中...</td></tr>';
+
+    try {
+        const params = {};
+
+        const stuId = document.getElementById('search-emp-stu-id').value;
+        const name = document.getElementById('search-emp-name').value;
+        const company = document.getElementById('search-emp-company').value;
+        const salary = document.getElementById('search-emp-salary').value;
+        const classId = document.getElementById('search-emp-class-id').value;
+        const className = document.getElementById('search-emp-class-name').value;
+
+        if (stuId) params.stu_id = stuId;
+        if (name) params.name = name;
+        if (company) params.company = company;
+        if (salary) params.salary = salary;
+        if (classId) params.class_id = classId;
+        if (className) params.class_name = className;
+
+        const result = await EmploymentAPI.query(params);
+
+        if (result.data && result.data.length > 0) {
+            tbody.innerHTML = result.data.map(emp => `
+                <tr>
+                    <td>${emp.stu_id}</td>
+                    <td>${emp.stu_name || '-'}</td>
+                    <td>${emp.company || '-'}</td>
+                    <td>${emp.position || '-'}</td>
+                    <td>${emp.salary ? emp.salary.toLocaleString() : '-'}</td>
+                    <td>${emp.employ_open_time || emp.offer_time || '-'}</td>
+                    <td>${emp.employment_duration || '-'}</td>
+                    <td class="action-btns">
+                        <button class="action-btn edit" onclick="editEmployment(${emp.stu_id})">编辑</button>
+                        <button class="action-btn restore" onclick="restoreEmployment(${emp.stu_id})">恢复</button>
+                        <button class="action-btn delete" onclick="deleteEmployment(${emp.stu_id})">删除</button>
+                    </td>
+                </tr>
+            `).join('');
+
+            document.getElementById('employment-pagination').innerHTML = '';
+        } else {
+            tbody.innerHTML = '<tr><td colspan="8" class="empty-row">暂无数据</td></tr>';
+            document.getElementById('employment-pagination').innerHTML = '';
+        }
+    } catch (error) {
+        tbody.innerHTML = `<tr><td colspan="8" class="empty-row">加载失败: ${error.message}</td></tr>`;
+    }
+}
+
+function editEmployment(stuId) {
+    const rows = document.querySelectorAll('#employment-tbody tr');
+    let empData = null;
+
+    rows.forEach(row => {
+        if (row.cells[0].textContent == stuId) {
+            empData = {
+                company: row.cells[2].textContent,
+                position: row.cells[3].textContent,
+                salary: row.cells[4].textContent.replace(/,/g, ''),
+                employ_open_time: row.cells[5].textContent
+            };
+        }
+    });
+
+    document.getElementById('modal-employment-title').textContent = '编辑就业信息';
+    document.getElementById('employment-update-mode').value = 'update';
+    document.getElementById('employment-stu-id').value = stuId;
+    document.getElementById('employment-stu-id').disabled = true;
+    document.getElementById('employment-company').value = empData?.company || '';
+    document.getElementById('employment-position').value = empData?.position || '';
+    document.getElementById('employment-salary').value = empData?.salary || '';
+    document.getElementById('employment-entry-date').value = empData?.employ_open_time || '';
+
+    openModal('modal-employment');
+}
+
+async function saveEmployment() {
+    const isUpdate = document.getElementById('employment-update-mode').value === 'update';
+    const entryDate = document.getElementById('employment-entry-date').value;
+    const data = {
+        stu_id: parseInt(document.getElementById('employment-stu-id').value),
+        company: document.getElementById('employment-company').value,
+        position: document.getElementById('employment-position').value || null,
+        salary: parseInt(document.getElementById('employment-salary').value) || null,
+        employ_open_time: entryDate || null,
+        offer_time: entryDate || null  // 后端要求 offer_time >= employ_open_time
+    };
+
+    if (!data.stu_id || !data.company) {
+        showToast('请填写学生ID和公司名称', 'error');
+        return;
+    }
+
+    try {
+        let result;
+        if (isUpdate) {
+            result = await EmploymentAPI.update(data);
+        } else {
+            result = await EmploymentAPI.add(data);
+        }
+
+        if (result.code === 200) {
+            showToast(isUpdate ? '更新成功' : '添加成功', 'success');
+            closeModal('modal-employment');
+            document.getElementById('employment-stu-id').disabled = false;
+            loadEmployment(AppState.employmentPage);
+        } else {
+            showToast(result.detail || '操作失败', 'error');
+        }
+    } catch (error) {
+        showToast(error.message, 'error');
+    }
+}
+
+async function deleteEmployment(stuId) {
+    if (!confirm('确定要删除该就业信息吗？')) return;
+
+    try {
+        const result = await EmploymentAPI.delete(stuId);
+        if (result.code === 200) {
+            showToast('删除成功', 'success');
+            loadEmployment(AppState.employmentPage);
+        } else {
+            showToast(result.detail || '删除失败', 'error');
+        }
+    } catch (error) {
+        showToast(error.message, 'error');
+    }
+}
+
+async function restoreEmployment(stuId) {
+    if (!confirm('确定要恢复该就业信息吗？')) return;
+
+    try {
+        const result = await EmploymentAPI.restore(stuId);
+        if (result.code === 200) {
+            showToast('恢复成功', 'success');
+            loadEmployment(AppState.employmentPage);
+        } else {
+            showToast(result.detail || '恢复失败', 'error');
+        }
+    } catch (error) {
+        showToast(error.message, 'error');
+    }
+}
+
+// ==================== 统计分析 ====================
+function initStatisticsPage() {
+    // 18岁以上学员
+    document.getElementById('btn-query-age18').addEventListener('click', async () => {
+        const classId = document.getElementById('stats-age-class').value || null;
+        try {
+            const result = await StatisticsAPI.getAgeOver18(classId);
+            const el = document.getElementById('stats-age18-result');
+            if (result.data && result.data.length > 0) {
+                el.innerHTML = `<div class="stats-badge" style="margin-bottom:10px">共 ${result.count || result.data.length} 人</div>
+                    <ul class="stats-list">${result.data.slice(0, 10).map(s =>
+                        `<li><span>${s.name || s.stu_id}</span><span>${s.age || ''}岁</span></li>`
+                    ).join('')}</ul>
+                    ${result.data.length > 10 ? '<p style="color:var(--text-muted);margin-top:10px">仅显示前10条...</p>' : ''}`;
+            } else {
+                el.innerHTML = '<p class="hint-text">暂无数据</p>';
+            }
+        } catch (error) {
+            showToast(error.message, 'error');
+        }
+    });
+
+    // 高分统计
+    document.getElementById('btn-query-score-over').addEventListener('click', async () => {
+        const num = document.getElementById('stats-score-num').value || 70;
+        try {
+            const result = await StatisticsAPI.getScoreOver(num);
+            const el = document.getElementById('stats-score-over-result');
+            if (result.data && result.data.length > 0) {
+                el.innerHTML = `<div class="stats-badge" style="margin-bottom:10px">共 ${result.data.length} 人</div>
+                    <ul class="stats-list">${result.data.slice(0, 10).map(s =>
+                        `<li><span>${s.name || s.stu_id}</span><span>${s.exam_count || ''}次</span></li>`
+                    ).join('')}</ul>
+                    ${result.data.length > 10 ? '<p style="color:var(--text-muted);margin-top:10px">仅显示前10条...</p>' : ''}`;
+            } else {
+                el.innerHTML = '<p class="hint-text">暂无数据</p>';
+            }
+        } catch (error) {
+            showToast(error.message, 'error');
+        }
+    });
+
+    // 不及格统计
+    document.getElementById('btn-query-lower60').addEventListener('click', async () => {
+        const n = document.getElementById('stats-lower60-n').value || 2;
+        try {
+            const result = await StatisticsAPI.getScoreLower60(n);
+            const el = document.getElementById('stats-lower60-result');
+            if (result.data && result.data.length > 0) {
+                el.innerHTML = `<div class="stats-badge" style="margin-bottom:10px">共 ${result.data.length} 人</div>
+                    <ul class="stats-list">${result.data.slice(0, 10).map(s =>
+                        `<li><span>${s.name || s.stu_id}</span><span>${s.fail_count || ''}次</span></li>`
+                    ).join('')}</ul>
+                    ${result.data.length > 10 ? '<p style="color:var(--text-muted);margin-top:10px">仅显示前10条...</p>' : ''}`;
+            } else {
+                el.innerHTML = '<p class="hint-text">暂无数据</p>';
+            }
+        } catch (error) {
+            showToast(error.message, 'error');
+        }
+    });
+
+    // 班级平均分
+    document.getElementById('btn-query-class-avg').addEventListener('click', async () => {
+        const examOrder = document.getElementById('stats-exam-order').value;
+        if (!examOrder) {
+            showToast('请输入考试次序', 'error');
+            return;
+        }
+        try {
+            const result = await StatisticsAPI.getClassAvgScore(examOrder);
+            const el = document.getElementById('stats-class-avg-result');
+            if (result.data && result.data.length > 0) {
+                el.innerHTML = `<ul class="stats-list">${result.data.map(s =>
+                    `<li><span>班级${s.class_id}</span><span>${s.avg_score || '-'}分</span></li>`
+                ).join('')}</ul>`;
+            } else {
+                el.innerHTML = '<p class="hint-text">暂无数据</p>';
+            }
+        } catch (error) {
+            showToast(error.message, 'error');
+        }
+    });
+
+    // 班级人数
+    document.getElementById('btn-query-stu-count').addEventListener('click', async () => {
+        const classId = document.getElementById('stats-stu-count-class').value;
+        if (!classId) {
+            showToast('请选择班级', 'error');
+            return;
+        }
+        try {
+            const result = await StatisticsAPI.getStuCount(classId);
+            const el = document.getElementById('stats-stu-count-result');
+            if (result.data) {
+                el.innerHTML = `<div style="text-align:center">
+                    <div style="font-size:48px;font-weight:bold;color:var(--primary-color)">${result.data.total || result.data.count || 0}</div>
+                    <div style="color:var(--text-secondary)">班级总人数</div>
+                    <div style="margin-top:16px">
+                        <span style="color:var(--info-color)">男: ${result.data.male || 0}</span>
+                        <span style="margin-left:20px;color:var(--danger-color)">女: ${result.data.female || 0}</span>
+                    </div>
+                </div>`;
+            } else {
+                el.innerHTML = '<p class="hint-text">暂无数据</p>';
+            }
+        } catch (error) {
+            showToast(error.message, 'error');
+        }
+    });
+
+    // 薪资排名
+    document.getElementById('btn-query-salary').addEventListener('click', async () => {
+        const rank = document.getElementById('stats-salary-rank').value;
+        const ranking = document.getElementById('stats-salary-ranking').value || null;
+        try {
+            const result = await StatisticsAPI.getSalaryRank(rank, ranking);
+            const el = document.getElementById('stats-salary-result');
+            if (result.data && result.data.length > 0) {
+                el.innerHTML = `<ul class="stats-list">${result.data.slice(0, 10).map((s, i) =>
+                    `<li><span>#${i+1} ${s.name || s.stu_id}</span><span>${s.salary ? s.salary.toLocaleString() + '元' : '-'}</span></li>`
+                ).join('')}</ul>`;
+            } else {
+                el.innerHTML = '<p class="hint-text">暂无数据</p>';
+            }
+        } catch (error) {
+            showToast(error.message, 'error');
+        }
+    });
+
+    // 就业时长
+    document.getElementById('btn-query-emp-time').addEventListener('click', async () => {
+        const rank = document.getElementById('stats-emp-time-rank').value;
+        try {
+            const result = await StatisticsAPI.getEmpTime({ rank });
+            const el = document.getElementById('stats-emp-time-result');
+            if (result.data && result.data.length > 0) {
+                el.innerHTML = `<ul class="stats-list">${result.data.slice(0, 10).map(s =>
+                    `<li><span>${s.name || s.stu_id}</span><span>${s.duration || s.employment_duration || '-'}个月</span></li>`
+                ).join('')}</ul>`;
+            } else {
+                el.innerHTML = '<p class="hint-text">暂无数据</p>';
+            }
+        } catch (error) {
+            showToast(error.message, 'error');
+        }
+    });
+
+    // 班级平均就业时长
+    document.getElementById('btn-query-class-emp').addEventListener('click', async () => {
+        const classId = document.getElementById('stats-class-emp-class').value || null;
+        try {
+            const result = await StatisticsAPI.getClassEmpTime(classId);
+            const el = document.getElementById('stats-class-emp-result');
+            if (result.data && result.data.length > 0) {
+                el.innerHTML = `<ul class="stats-list">${result.data.map(s =>
+                    `<li><span>班级${s.class_id || classId || '-'}</span><span>${s.avg_duration || '-'}个月</span></li>`
+                ).join('')}</ul>`;
+            } else {
+                el.innerHTML = '<p class="hint-text">暂无数据</p>';
+            }
+        } catch (error) {
+            showToast(error.message, 'error');
+        }
+    });
+}
+
+async function loadClassListForStats() {
+    const selects = [
+        'stats-age-class',
+        'stats-stu-count-class',
+        'stats-class-emp-class'
+    ];
+
+    try {
+        const result = await ClassAPI.query({ limit: 1000 });
+        if (result.data) {
+            const options = result.data.map(cls =>
+                `<option value="${cls.class_id}">${cls.class_name}</option>`
+            ).join('');
+
+            selects.forEach(id => {
+                const select = document.getElementById(id);
+                select.innerHTML = `<option value="">全学部</option>` + options;
+            });
+
+            // 同步到其他选择器
+            document.getElementById('stats-stu-count-class').innerHTML = '<option value="">选择班级</option>' + options;
+            document.getElementById('stats-class-emp-class').innerHTML = '<option value="">全学部</option>' + options;
+        }
+    } catch (error) {
+        console.error('加载班级列表失败:', error);
+    }
+}
+
+// ==================== AI助手 ====================
+function initAIPage() {
+    const sendBtn = document.getElementById('ai-send-btn');
+    const input = document.getElementById('ai-input');
+    const imageBtn = document.getElementById('ai-image-btn');
+    const imagePrompt = document.getElementById('ai-image-prompt');
+
+    sendBtn.addEventListener('click', sendAIMessage);
+    input.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendAIMessage();
+        }
+    });
+
+    imageBtn.addEventListener('click', generateImage);
+}
+
+async function sendAIMessage() {
+    const input = document.getElementById('ai-input');
+    const message = input.value.trim();
+    const model = document.getElementById('ai-model-select').value;
+    const chatBox = document.getElementById('ai-chat-box');
+
+    if (!message) return;
+
+    // 添加用户消息
+    chatBox.innerHTML += `
+        <div class="ai-message user">
+            <div class="ai-avatar">我</div>
+            <div class="ai-content"><p>${escapeHtml(message)}</p></div>
+        </div>
+    `;
+
+    input.value = '';
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    // 添加加载提示
+    const loadingHtml = `
+        <div class="ai-message" id="ai-loading">
+            <div class="ai-avatar">AI</div>
+            <div class="ai-content"><p>思考中...</p></div>
+        </div>
+    `;
+    chatBox.innerHTML += loadingHtml;
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    try {
+        const result = await AIAPI.chat(message, model);
+        document.getElementById('ai-loading').remove();
+
+        if (result.code === 200) {
+            chatBox.innerHTML += `
+                <div class="ai-message">
+                    <div class="ai-avatar">AI</div>
+                    <div class="ai-content"><p>${formatAIResponse(result.data)}</p></div>
+                </div>
+            `;
+        } else {
+            chatBox.innerHTML += `
+                <div class="ai-message">
+                    <div class="ai-avatar">AI</div>
+                    <div class="ai-content"><p style="color:var(--danger-color)">${result.message || '请求失败'}</p></div>
+                </div>
+            `;
+        }
+    } catch (error) {
+        document.getElementById('ai-loading').remove();
+        chatBox.innerHTML += `
+            <div class="ai-message">
+                <div class="ai-avatar">AI</div>
+                <div class="ai-content"><p style="color:var(--danger-color)">${error.message}</p></div>
+            </div>
+        `;
+    }
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+async function generateImage() {
+    const prompt = document.getElementById('ai-image-prompt').value.trim();
+    const resultDiv = document.getElementById('ai-image-result');
+
+    if (!prompt) {
+        showToast('请输入图片描述', 'error');
+        return;
+    }
+
+    resultDiv.innerHTML = '<p style="color:var(--text-muted)">正在生成图片...</p>';
+
+    try {
+        const result = await AIAPI.image(prompt);
+        if (result.code === 200 && result.data && result.data.image_url) {
+            resultDiv.innerHTML = `<img src="${result.data.image_url}" alt="AI生成的图片" style="max-width:100%;border-radius:8px;margin-top:12px">`;
+        } else {
+            resultDiv.innerHTML = '<p style="color:var(--danger-color)">生成失败</p>';
+        }
+    } catch (error) {
+        resultDiv.innerHTML = `<p style="color:var(--danger-color)">${error.message}</p>`;
+    }
+}
+
+function formatAIResponse(text) {
+    return escapeHtml(text).replace(/\n/g, '<br>');
+}
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+// ==================== 工具函数 ====================
+function showToast(message, type = 'info') {
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `<span>${message}</span>`;
+    container.appendChild(toast);
+
+    setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(100%)';
+        setTimeout(() => toast.remove(), 300);
+    }, 3000);
+}
+
+function renderPagination(containerId, totalPages, currentPage, onPageChange) {
+    const container = document.getElementById(containerId);
+    if (totalPages <= 1) {
+        container.innerHTML = '';
+        return;
+    }
+
+    let html = '';
+
+    // 上一页
+    html += `<button class="page-btn ${currentPage === 1 ? 'disabled' : ''}" onclick="window._pageCallback(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>上一页</button>`;
+
+    // 页码
+    const maxVisible = 5;
+    let start = Math.max(1, currentPage - Math.floor(maxVisible / 2));
+    let end = Math.min(totalPages, start + maxVisible - 1);
+
+    if (end - start < maxVisible - 1) {
+        start = Math.max(1, end - maxVisible + 1);
+    }
+
+    if (start > 1) {
+        html += `<button class="page-btn" onclick="window._pageCallback(1)">1</button>`;
+        if (start > 2) html += '<span style="padding:0 8px">...</span>';
+    }
+
+    for (let i = start; i <= end; i++) {
+        html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="window._pageCallback(${i})">${i}</button>`;
+    }
+
+    if (end < totalPages) {
+        if (end < totalPages - 1) html += '<span style="padding:0 8px">...</span>';
+        html += `<button class="page-btn" onclick="window._pageCallback(${totalPages})">${totalPages}</button>`;
+    }
+
+    // 下一页
+    html += `<button class="page-btn ${currentPage >= totalPages ? 'disabled' : ''}" onclick="window._pageCallback(${currentPage + 1})" ${currentPage >= totalPages ? 'disabled' : ''}>下一页</button>`;
+
+    html += `<span class="page-info">第${currentPage}/${totalPages}页</span>`;
+
+    container.innerHTML = html;
+
+    // 保存回调函数供按钮使用
+    window._pageCallback = onPageChange;
+}
+
+async function loadClassList() {
+    try {
+        const result = await ClassAPI.query({ limit: 1000 });
+        if (result.data) {
+            AppState.classList = result.data;
+
+            // 更新学生管理页面的班级选择
+            const select = document.getElementById('search-class');
+            const studentClassSelect = document.getElementById('student-class-id');
+
+            const options = result.data.map(cls =>
+                `<option value="${cls.class_id}">${cls.class_name}</option>`
+            ).join('');
+
+            if (select) {
+                select.innerHTML = '<option value="">选择班级</option>' + options;
+            }
+            if (studentClassSelect) {
+                studentClassSelect.innerHTML = '<option value="">请选择班级</option>' + options;
+            }
+        }
+    } catch (error) {
+        console.error('加载班级列表失败:', error);
+    }
+}
