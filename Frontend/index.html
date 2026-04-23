@@ -106,6 +106,10 @@
                         <i class="icon-ai"></i>
                         <span>AI助手</span>
                     </a>
+                    <a href="#" class="nav-item" data-page="text2sql">
+                        <i class="icon-sql"></i>
+                        <span>数据查询</span>
+                    </a>
                 </nav>
             </aside>
 
@@ -553,6 +557,40 @@
                             </div>
                             <div class="ai-image-result" id="ai-image-result"></div>
                         </div>
+                    </div>
+                </div>
+
+                <!-- 数据查询页面 -->
+                <div class="page" id="page-text2sql">
+                    <div class="page-header">
+                        <h2>数据查询</h2>
+                        <div class="page-actions">
+                            <button class="btn btn-secondary" id="btn-clear-sql">清空结果</button>
+                        </div>
+                    </div>
+
+                    <div class="text2sql-container">
+                        <div class="text2sql-intro">
+                            <p>用自然语言查询数据库中的数据，支持多表联表查询</p>
+                            <div class="text2sql-examples">
+                                <span>示例问题：</span>
+                                <button class="example-btn" onclick="setSQLQuestion('查询所有学生的姓名和年龄')">查询所有学生</button>
+                                <button class="example-btn" onclick="setSQLQuestion('查询成绩大于90分的学生姓名和分数')">成绩大于90分</button>
+                                <button class="example-btn" onclick="setSQLQuestion('查询每个班级的学生数量')">班级学生数量</button>
+                                <button class="example-btn" onclick="setSQLQuestion('查询就业学生的公司名称、薪资和对应的学生姓名')">就业联表查询</button>
+                            </div>
+                        </div>
+
+                        <div class="text2sql-input">
+                            <textarea id="text2sql-input" placeholder="用自然语言描述你想查询的数据..." rows="2"></textarea>
+                            <button class="btn btn-primary" id="text2sql-btn">查询</button>
+                        </div>
+
+                        <div class="text2sql-result" id="text2sql-result">
+                            <div class="result-placeholder">查询结果将显示在这里</div>
+                        </div>
+
+                        <div class="text2sql-pagination" id="text2sql-pagination"></div>
                     </div>
                 </div>
             </main>

@@ -1,6 +1,5 @@
 from models.login import Login
 from models.teacher import Teacher
-from dtos.login import verify_password, get_password_hash
 from sqlalchemy.orm import Session
 
 
@@ -14,9 +13,20 @@ def check_teacher_identity(db: Session, name: str, phone: str):
     return db.query(Teacher).filter(Teacher.name == name, Teacher.phone == phone).first()
 
 
-def create_user(db: Session, username: str, hashed_password: str, phone: str):
+def create_user(db: Session, username: str, hashed_password: str, name: str, phone: str, role: str):
     """创建登录用户"""
-    user = Login(username=username, password=hashed_password, phone=phone)
+    user = Login(username=username, password=hashed_password, name=name, phone=phone, role=role)
     db.add(user)
     db.commit()
+    db.refresh(user)
+    return user
+
+
+def update_user_api_key(db: Session, username: str, api_key: str):
+    """更新用户的 API Key"""
+    user = get_user_by_username(db, username)
+    if user:
+        user.api_key = api_key
+        db.commit()
+        db.refresh(user)
     return user

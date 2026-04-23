@@ -326,12 +326,79 @@ const StatisticsAPI = {
 
 // ==================== AI模块 API ====================
 const AIAPI = {
-    async chat(message, model = 'deepseek-chat') {
-        return API.get(CONFIG.API.AI_CHAT, { message, model });
+    /**
+     * AI聊天 - 流式响应
+     * @param {string} message - 用户消息
+     * @param {string} model - 模型选择
+     * @param {function} onReasoning - 思考过程回调 (content) => void
+     * @param {function} onReasoningEnd - 思考结束回调 () => void
+     * @param {function} onContent - 内容回调 (content) => void
+     * @param {function} onDone - 完成回调 () => void
+     * @param {function} onError - 错误回调 (error) => void
+     * @returns {Promise<void>}
+     */
+    async chat(message, model = 'deepseek-chat', {
+        onReasoning = () => {},
+        onReasoningEnd = () => {},
+        onContent = () => {},
+        onDone = () => {},
+        onError = () => {}
+    } = {}) {
+        const url = CONFIG.API.AI_CHAT + '?message=' + encodeURIComponent(message) + '&model=' + encodeURIComponent(model);
+
+        const response = await fetch(url, {
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${TokenManager.get()}`
+            }
+        });
+
+        if (!response.ok) {
+            const data = await response.json().catch(() => ({}));
+            throw new Error(data.detail || '请求失败');
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+
+        while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+
+            const text = decoder.decode(value, { stream: true });
+            const lines = text.split('\n');
+
+            for (const line of lines) {
+                if (line.startsWith('data: ')) {
+                    try {
+                        const data = JSON.parse(line.slice(6));
+
+                        switch (data.type) {
+                            case 'reasoning':
+                                onReasoning(data.content);
+                                break;
+                            case 'reasoning_end':
+                                onReasoningEnd();
+                                break;
+                            case 'content':
+                                onContent(data.content);
+                                break;
+                            case 'done':
+                                onDone();
+                                break;
+                            case 'error':
+                                onError(data.message);
+                                break;
+                        }
+                    } catch (e) {
+                        // 忽略解析错误
+                    }
+                }
+            }
+        }
     },
 
     async image(prompt) {
-        // 后端使用 Query 参数，需要构建 URL
         const url = CONFIG.API.AI_IMAGE + '?prompt=' + encodeURIComponent(prompt);
         const response = await fetch(url, {
             method: 'POST',
@@ -340,5 +407,20 @@ const AIAPI = {
             }
         });
         return API.handleResponse(response);
+    },
+
+    /**
+     * Text2SQL - 自然语言查询数据库
+     * @param {string} question - 用户问题
+     * @param {number} page - 页码
+     * @param {number} pageSize - 每页数量
+     * @returns {Promise}
+     */
+    async text2sql(question, page = 1, pageSize = 20) {
+        return API.postJson(CONFIG.API.AI_TEXT2SQL, {
+            question,
+            page,
+            page_size: pageSize
+        });
     }
 };

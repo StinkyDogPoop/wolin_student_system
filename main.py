@@ -6,32 +6,92 @@ from controllers import score_controller
 from controllers import statistics_controller
 from controllers import login_controller
 from controllers import ai_controller
-from fastapi import FastAPI, Depends, Request
+from services.ai import ai_sql_router
+from fastapi import FastAPI, Depends, Request, Security
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
-from dtos.token import get_current_user, WHITE_LIST
+from fastapi.security import OAuth2PasswordBearer
+from dtos.token import get_current_user_with_api_key, WHITE_LIST, CurrentUser
 from utils.logger import get_logger, RequestLogger
 import os
 
-# 加载 .env 环境变量
-try:
-    from dotenv import load_dotenv
-    load_dotenv()
-    print("[OK] 环境变量加载成功")
-except ImportError:
-    print("[WARNING] python-dotenv 未安装，将使用系统环境变量")
-
-# 检查必要的环境变量
-if not os.getenv('DASHSCOPE_API_KEY'):
-    print("[WARNING] DASHSCOPE_API_KEY 未配置，AI画图功能将不可用")
-if not os.getenv('DEEPSEEK_API_KEY'):
-    print("[WARNING] DEEPSEEK_API_KEY 未配置，DeepSeek AI功能将不可用")
+# OAuth2 安全方案 - 用于 Swagger 显示 Authorize 按钮
+oauth2_scheme = OAuth2PasswordBearer(
+    tokenUrl="/login/login",
+    scopes={
+        "student": "学生权限",
+        "teacher": "老师权限"
+    }
+)
 
 # 初始化日志
 logger = get_logger('main')
 
-app = FastAPI(title='沃林学生管理系统', version='1.1.0')
+# ==================== 组合认证依赖 ====================
+def combined_auth(
+    request: Request,
+    token: str = Security(oauth2_scheme)
+) -> CurrentUser:
+    """
+    组合认证依赖：同时支持 JWT Token 和 API Key
+    """
+    from fastapi import HTTPException
+    from dtos.token import decode_token
+
+    # 检查是否有 API Key
+    api_key = request.headers.get("X-API-Key")
+    if api_key:
+        if api_key.startswith("wolin_t_"):
+            return CurrentUser(username="api_user", role="teacher")
+        elif api_key.startswith("wolin_s_"):
+            return CurrentUser(username="api_user", role="student")
+        else:
+            raise HTTPException(status_code=403, detail="无效的 API Key")
+
+    # 否则使用 JWT Token
+    token_data = decode_token(token)
+    return CurrentUser(username=token_data.username, role=token_data.role)
+
+app = FastAPI(
+    title='沃林学生管理系统',
+    version='2.0.0',
+    description='''
+## 认证方式
+
+本系统支持两种认证方式：
+
+### 1. JWT Token (Bearer Token)
+登录后获取 Token，在请求头中添加：
+```
+Authorization: Bearer <your_token>
+```
+
+### 2. API Key
+获取 API Key 后，在请求头中添加：
+```
+X-API-Key: <your_api_key>
+```
+- 老师 API Key: `wolin_t_` 开头
+- 学生 API Key: `wolin_s_` 开头
+
+### 3. OAuth2 Password 模式
+在 Swagger 文档中使用 "Authorize" 按钮进行认证。
+''',
+    openapi_tags=[
+        {"name": "登入模块", "description": "登录、注册、获取API Key"},
+        {"name": "学生模块", "description": "学生信息管理"},
+        {"name": "老师模块", "description": "老师信息管理"},
+        {"name": "班级模块", "description": "班级信息管理"},
+        {"name": "成绩模块", "description": "学生成绩管理"},
+        {"name": "就业信息模块", "description": "学生就业信息管理"},
+        {"name": "统计分析模块", "description": "数据统计分析"},
+        {"name": "AI问答模块", "description": "AI智能问答和图片生成"},
+        {"name": "前端目录", "description": "前端静态资源"},
+    ],
+    docs_url="/docs",
+    redoc_url="/redoc",
+)
 
 # 获取前端目录的绝对路径
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -74,23 +134,46 @@ WHITE_LIST.extend([
 # ==================== 全局异常处理器 ====================
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
-    """全局异常处理器 - 捕获所有未处理的异常"""
+    """全局异常处理器 - 捕获所有未处理的异常，收集详细错误信息"""
     import traceback
     tb = traceback.format_exc()
+    error_type = type(exc).__name__
 
-    # 记录错误日志
-    logger.error(f"全局异常 - 路径: {request.url.path}, 错误: {str(exc)}\n{tb}")
+    # 构建详细的错误信息
+    error_details = f"""
+{'='*60}
+全局异常捕获
+{'='*60}
+请求方法: {request.method}
+请求路径: {request.url.path}
+客户端IP: {request.client.host if request.client else 'unknown'}
+用户: {getattr(request.state, 'user_id', '匿名')}
+错误类型: {error_type}
+错误信息: {str(exc)}
+{'='*60}
+完整堆栈跟踪:
+{tb}
+{'='*60}
+"""
+    # 记录详细错误日志
+    logger.error(error_details)
 
     # 发送错误邮件
     try:
         from services.email_service import send_error_report
-        send_error_report(f"API路径: {request.url.path}\n{str(exc)}", tb)
+        subject = f"[{error_type}] API异常: {request.url.path}"
+        send_error_report(subject, error_details)
     except Exception as email_err:
         logger.error(f"发送错误邮件失败: {str(email_err)}")
 
     return JSONResponse(
         status_code=500,
-        content={"code": 500, "msg": f"服务器内部错误: {str(exc)}"}
+        content={
+            "code": 500,
+            "msg": f"服务器内部错误: {str(exc)}",
+            "error_type": error_type,
+            "request_path": request.url.path
+        }
     )
 
 
@@ -136,8 +219,9 @@ async def log_middleware(request: Request, call_next):
 @app.middleware("http")
 async def auth_middleware(request: Request, call_next):
     """
-    全局认证中间件：白名单路径直接放行，其余路径校验 Bearer Token。
-    配合 OAuth2PasswordBearer，Swagger UI 会显示 "Authorize" 按钮。
+    全局认证中间件：
+    - 白名单路径直接放行
+    - 其余路径由路由层的 Depends(get_current_user_with_api_key) 处理认证
     """
     path = request.url.path
 
@@ -151,36 +235,7 @@ async def auth_middleware(request: Request, call_next):
     if path in WHITE_LIST or path.startswith("/static/") or is_frontend:
         return await call_next(request)
 
-    token = request.headers.get("Authorization")
-    if not token:
-        return JSONResponse(
-            status_code=401,
-            content={"code": 401, "msg": "未授权，请先登录"}
-        )
-    # 提取 Bearer 后的 token
-    if token.startswith("Bearer "):
-        token_value = token[7:]
-    else:
-        token_value = token
-
-    from jose import jwt, JWTError
-    from dtos.token import SECRET_KEY, ALGORITHM
-    try:
-        payload = jwt.decode(token_value, SECRET_KEY, algorithms=[ALGORITHM])
-        user_id: str = payload.get("sub")
-        if user_id is None:
-            return JSONResponse(
-                status_code=401,
-                content={"code": 401, "msg": "无效凭证"}
-            )
-        # 将用户信息存入 request.state 供后续使用
-        request.state.user_id = user_id
-    except JWTError:
-        return JSONResponse(
-            status_code=401,
-            content={"code": 401, "msg": "令牌无效或过期"}
-        )
-
+    # 其他路径放行，由路由层的认证依赖处理
     return await call_next(request)
 
 
@@ -189,47 +244,73 @@ async def root():
     return {'message': 'Hello World'}
 
 
+# ==================== 组合认证依赖 ====================
+def combined_auth(
+    request: Request,
+    token: str = Security(oauth2_scheme)
+) -> CurrentUser:
+    """
+    组合认证依赖：同时支持 JWT Token 和 API Key
+    """
+    from fastapi import HTTPException
+    from dtos.token import decode_token
+
+    # 检查是否有 API Key
+    api_key = request.headers.get("X-API-Key")
+    if api_key:
+        if api_key.startswith("wolin_t_"):
+            return CurrentUser(username="api_user", role="teacher")
+        elif api_key.startswith("wolin_s_"):
+            return CurrentUser(username="api_user", role="student")
+        else:
+            raise HTTPException(status_code=403, detail="无效的 API Key")
+
+    # 否则使用 JWT Token
+    token_data = decode_token(token)
+    return CurrentUser(username=token_data.username, role=token_data.role)
+
+
 # ==================== 路由注册 ====================
 # 登录/注册路由：不需要认证（由中间件白名单控制）
 app.include_router(login_controller.login_router, prefix='/login', tags=['登入模块'])
 
-# 以下路由需要认证：通过全局 dependencies 挂载 OAuth2 依赖
-# 这样 Swagger UI 会显示锁图标和 Authorize 按钮
+# 以下路由需要认证：通过全局 dependencies 挂载认证依赖
+# 支持 JWT Token (OAuth2) 和 API Key 两种认证方式
 app.include_router(
     student_controller.stu_router,
     prefix='/students',
     tags=["学生模块"],
-    dependencies=[Depends(get_current_user)]
+    dependencies=[Depends(combined_auth)]
 )
 app.include_router(
     class_controller.cla_router,
     prefix='/classes',
     tags=["班级模块"],
-    dependencies=[Depends(get_current_user)]
+    dependencies=[Depends(combined_auth)]
 )
 app.include_router(
     teacher_controller.teacher_router,
     prefix='/teachers',
     tags=["老师模块"],
-    dependencies=[Depends(get_current_user)]
+    dependencies=[Depends(combined_auth)]
 )
 app.include_router(
     score_controller.score_router,
     prefix='/scores',
     tags=["成绩模块"],
-    dependencies=[Depends(get_current_user)]
+    dependencies=[Depends(combined_auth)]
 )
 app.include_router(
     employment_controller.router,
     prefix='/employment',
     tags=["就业信息模块"],
-    dependencies=[Depends(get_current_user)]
+    dependencies=[Depends(combined_auth)]
 )
 app.include_router(
     statistics_controller.statistics_router,
     prefix='/statistics',
     tags=["统计分析模块"],
-    dependencies=[Depends(get_current_user)]
+    dependencies=[Depends(combined_auth)]
 )
 
 # AI问答路由（需要认证）
@@ -237,9 +318,17 @@ app.include_router(
     ai_controller.ai_router,
     prefix='/ai',
     tags=["AI问答模块"],
-    dependencies=[Depends(get_current_user)]
+    dependencies=[Depends(combined_auth)]
+)
+
+# AI Text2SQL路由（需要认证）
+app.include_router(
+    ai_sql_router,
+    prefix='/ai',
+    tags=["AI问答模块"],
+    dependencies=[Depends(combined_auth)]
 )
 
 if __name__ == '__main__':
     import uvicorn
-    uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)
+    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)

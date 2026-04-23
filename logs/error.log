@@ -1,0 +1,348 @@
+
+========================================
+时间: 2026-04-20 20:50:49
+模块: student_management.controllers.ai_controller
+级别: ERROR
+文件: ai_controller.py:56
+函数: ai_chat
+-----------------------------------
+错误信息:
+AI聊天错误: 'Stream' object has no attribute 'choices'
+========================================
+
+
+========================================
+时间: 2026-04-20 20:50:49
+模块: student_management.request
+级别: ERROR
+文件: logger.py:291
+函数: log_request
+-----------------------------------
+错误信息:
+请求: GET /ai/chat | 客户端: 127.0.0.1 | 用户: duyikuan2 | 状态: 500 | 耗时: 628.66ms
+========================================
+
+
+========================================
+时间: 2026-04-21 14:30:28
+模块: student_management.services.text2sql_service
+级别: ERROR
+文件: text2sql_service.py:167
+函数: execute_query
+-----------------------------------
+错误信息:
+SQL执行失败: 只允许SELECT查询操作
+========================================
+
+
+========================================
+时间: 2026-04-21 14:30:28
+模块: student_management.services.ai
+级别: ERROR
+文件: __init__.py:66
+函数: text2sql
+-----------------------------------
+错误信息:
+Text2SQL查询异常: 查询执行失败: 只允许SELECT查询操作
+========================================
+
+
+========================================
+时间: 2026-04-21 14:30:28
+模块: student_management.request
+级别: ERROR
+文件: logger.py:291
+函数: log_request
+-----------------------------------
+错误信息:
+请求: POST /ai/text2sql | 客户端: 127.0.0.1 | 用户: duyikuan2 | 状态: 500 | 耗时: 2712.36ms
+========================================
+
+
+========================================
+时间: 2026-04-21 14:38:18
+模块: student_management.services.text2sql_service
+级别: ERROR
+文件: text2sql_service.py:176
+函数: execute_query
+-----------------------------------
+错误信息:
+SQL执行失败: 只允许SELECT查询操作
+========================================
+
+
+========================================
+时间: 2026-04-21 14:38:18
+模块: student_management.services.ai
+级别: ERROR
+文件: __init__.py:61
+函数: text2sql
+-----------------------------------
+错误信息:
+Text2SQL查询异常: 查询执行失败: 只允许SELECT查询操作
+========================================
+
+
+========================================
+时间: 2026-04-21 14:38:18
+模块: student_management.request
+级别: ERROR
+文件: logger.py:291
+函数: log_request
+-----------------------------------
+错误信息:
+请求: POST /ai/text2sql | 客户端: 127.0.0.1 | 用户: duyikuan2 | 状态: 500 | 耗时: 3186.82ms
+========================================
+
+
+========================================
+时间: 2026-04-21 14:41:25
+模块: student_management.services.text2sql_service
+级别: ERROR
+文件: text2sql_service.py:194
+函数: execute_query
+-----------------------------------
+错误信息:
+SQL执行失败: missing ), unterminated subpattern at position 15
+========================================
+
+
+========================================
+时间: 2026-04-21 14:41:25
+模块: student_management.services.ai
+级别: ERROR
+文件: __init__.py:61
+函数: text2sql
+-----------------------------------
+错误信息:
+Text2SQL查询异常: 查询执行失败: missing ), unterminated subpattern at position 15
+========================================
+
+
+========================================
+时间: 2026-04-21 14:41:25
+模块: student_management.request
+级别: ERROR
+文件: logger.py:291
+函数: log_request
+-----------------------------------
+错误信息:
+请求: POST /ai/text2sql | 客户端: 127.0.0.1 | 用户: duyikuan2 | 状态: 500 | 耗时: 6049.92ms
+========================================
+
+
+========================================
+时间: 2026-04-21 19:39:34
+模块: student_management.services.text2sql_service
+级别: ERROR
+文件: text2sql_service.py:194
+函数: execute_query
+-----------------------------------
+错误信息:
+SQL执行失败: missing ), unterminated subpattern at position 15
+========================================
+
+
+========================================
+时间: 2026-04-21 19:39:34
+模块: student_management.services.ai
+级别: ERROR
+文件: __init__.py:61
+函数: text2sql
+-----------------------------------
+错误信息:
+Text2SQL查询异常: 查询执行失败: missing ), unterminated subpattern at position 15
+========================================
+
+
+========================================
+时间: 2026-04-21 19:39:34
+模块: student_management.request
+级别: ERROR
+文件: logger.py:291
+函数: log_request
+-----------------------------------
+错误信息:
+请求: POST /ai/text2sql | 客户端: 127.0.0.1 | 用户: duyikuan2 | 状态: 500 | 耗时: 2832.61ms
+========================================
+
+
+========================================
+时间: 2026-04-21 19:39:36
+模块: student_management.services.text2sql_service
+级别: ERROR
+文件: text2sql_service.py:194
+函数: execute_query
+-----------------------------------
+错误信息:
+SQL执行失败: missing ), unterminated subpattern at position 15
+========================================
+
+
+========================================
+时间: 2026-04-21 19:39:36
+模块: student_management.services.ai
+级别: ERROR
+文件: __init__.py:61
+函数: text2sql
+-----------------------------------
+错误信息:
+Text2SQL查询异常: 查询执行失败: missing ), unterminated subpattern at position 15
+========================================
+
+
+========================================
+时间: 2026-04-21 19:39:36
+模块: student_management.request
+级别: ERROR
+文件: logger.py:291
+函数: log_request
+-----------------------------------
+错误信息:
+请求: POST /ai/text2sql | 客户端: 127.0.0.1 | 用户: duyikuan2 | 状态: 500 | 耗时: 2035.59ms
+========================================
+
+
+========================================
+时间: 2026-04-21 19:39:52
+模块: student_management.services.text2sql_service
+级别: ERROR
+文件: text2sql_service.py:194
+函数: execute_query
+-----------------------------------
+错误信息:
+SQL执行失败: missing ), unterminated subpattern at position 15
+========================================
+
+
+========================================
+时间: 2026-04-21 19:39:52
+模块: student_management.services.ai
+级别: ERROR
+文件: __init__.py:61
+函数: text2sql
+-----------------------------------
+错误信息:
+Text2SQL查询异常: 查询执行失败: missing ), unterminated subpattern at position 15
+========================================
+
+
+========================================
+时间: 2026-04-21 19:39:52
+模块: student_management.request
+级别: ERROR
+文件: logger.py:291
+函数: log_request
+-----------------------------------
+错误信息:
+请求: POST /ai/text2sql | 客户端: 127.0.0.1 | 用户: duyikuan2 | 状态: 500 | 耗时: 2133.68ms
+========================================
+
+
+========================================
+时间: 2026-04-23 11:06:22
+模块: student_management.services.login_service
+级别: ERROR
+文件: login_service.py:57
+函数: user_register
+-----------------------------------
+错误信息:
+注册失败：(pymysql.err.OperationalError) (1054, "Unknown column 'user_info.name' in 'field list'")
+[SQL: SELECT user_info.id AS user_info_id, user_info.username AS user_info_username, user_info.password AS user_info_password, user_info.name AS user_info_name, user_info.phone AS user_info_phone, user_info.`role` AS user_info_role, user_info.api_key AS user_info_api_key, user_info.create_time AS user_info_create_time, user_info.update_time AS user_info_update_time 
+FROM user_info 
+WHERE user_info.username = %(username_1)s 
+ LIMIT %(param_1)s]
+[parameters: {'username_1': 'student001', 'param_1': 1}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+========================================
+
+
+========================================
+时间: 2026-04-23 11:06:25
+模块: student_management.services.login_service
+级别: ERROR
+文件: login_service.py:27
+函数: user_login
+-----------------------------------
+错误信息:
+登入错误：(pymysql.err.OperationalError) (1054, "Unknown column 'user_info.name' in 'field list'")
+[SQL: SELECT user_info.id AS user_info_id, user_info.username AS user_info_username, user_info.password AS user_info_password, user_info.name AS user_info_name, user_info.phone AS user_info_phone, user_info.`role` AS user_info_role, user_info.api_key AS user_info_api_key, user_info.create_time AS user_info_create_time, user_info.update_time AS user_info_update_time 
+FROM user_info 
+WHERE user_info.username = %(username_1)s 
+ LIMIT %(param_1)s]
+[parameters: {'username_1': 'student001', 'param_1': 1}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+========================================
+
+
+========================================
+时间: 2026-04-23 11:06:27
+模块: student_management.services.login_service
+级别: ERROR
+文件: login_service.py:27
+函数: user_login
+-----------------------------------
+错误信息:
+登入错误：(pymysql.err.OperationalError) (1054, "Unknown column 'user_info.name' in 'field list'")
+[SQL: SELECT user_info.id AS user_info_id, user_info.username AS user_info_username, user_info.password AS user_info_password, user_info.name AS user_info_name, user_info.phone AS user_info_phone, user_info.`role` AS user_info_role, user_info.api_key AS user_info_api_key, user_info.create_time AS user_info_create_time, user_info.update_time AS user_info_update_time 
+FROM user_info 
+WHERE user_info.username = %(username_1)s 
+ LIMIT %(param_1)s]
+[parameters: {'username_1': 'student001', 'param_1': 1}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+========================================
+
+
+========================================
+时间: 2026-04-23 11:06:34
+模块: student_management.services.login_service
+级别: ERROR
+文件: login_service.py:27
+函数: user_login
+-----------------------------------
+错误信息:
+登入错误：(pymysql.err.OperationalError) (1054, "Unknown column 'user_info.name' in 'field list'")
+[SQL: SELECT user_info.id AS user_info_id, user_info.username AS user_info_username, user_info.password AS user_info_password, user_info.name AS user_info_name, user_info.phone AS user_info_phone, user_info.`role` AS user_info_role, user_info.api_key AS user_info_api_key, user_info.create_time AS user_info_create_time, user_info.update_time AS user_info_update_time 
+FROM user_info 
+WHERE user_info.username = %(username_1)s 
+ LIMIT %(param_1)s]
+[parameters: {'username_1': 'student001', 'param_1': 1}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+========================================
+
+
+========================================
+时间: 2026-04-23 11:07:31
+模块: student_management.services.login_service
+级别: ERROR
+文件: login_service.py:57
+函数: user_register
+-----------------------------------
+错误信息:
+注册失败：(pymysql.err.OperationalError) (1054, "Unknown column 'user_info.name' in 'field list'")
+[SQL: SELECT user_info.id AS user_info_id, user_info.username AS user_info_username, user_info.password AS user_info_password, user_info.name AS user_info_name, user_info.phone AS user_info_phone, user_info.`role` AS user_info_role, user_info.api_key AS user_info_api_key, user_info.create_time AS user_info_create_time, user_info.update_time AS user_info_update_time 
+FROM user_info 
+WHERE user_info.username = %(username_1)s 
+ LIMIT %(param_1)s]
+[parameters: {'username_1': 'student_test', 'param_1': 1}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+========================================
+
+
+========================================
+时间: 2026-04-23 11:07:33
+模块: student_management.services.login_service
+级别: ERROR
+文件: login_service.py:27
+函数: user_login
+-----------------------------------
+错误信息:
+登入错误：(pymysql.err.OperationalError) (1054, "Unknown column 'user_info.name' in 'field list'")
+[SQL: SELECT user_info.id AS user_info_id, user_info.username AS user_info_username, user_info.password AS user_info_password, user_info.name AS user_info_name, user_info.phone AS user_info_phone, user_info.`role` AS user_info_role, user_info.api_key AS user_info_api_key, user_info.create_time AS user_info_create_time, user_info.update_time AS user_info_update_time 
+FROM user_info 
+WHERE user_info.username = %(username_1)s 
+ LIMIT %(param_1)s]
+[parameters: {'username_1': 'student_test', 'param_1': 1}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+========================================
+

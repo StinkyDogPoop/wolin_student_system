@@ -4,9 +4,9 @@
 import smtplib
 from email.mime.text import MIMEText
 from email.header import Header
-import logging
+from utils.logger import get_logger
 
-logger = logging.getLogger(__name__)
+logger = get_logger(__name__)
 
 # 邮件配置
 MAIL_HOST = 'smtp.163.com'

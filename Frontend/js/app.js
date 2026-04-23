@@ -184,6 +184,9 @@ function switchPage(pageName) {
             break;
         case 'ai':
             break;
+        case 'text2sql':
+            initText2SQLPage();
+            break;
     }
 }
 
@@ -1169,6 +1172,145 @@ function initAIPage() {
     imageBtn.addEventListener('click', generateImage);
 }
 
+// ==================== 数据查询页面 ====================
+let text2sqlCurrentPage = 1;
+let text2sqlTotalPages = 1;
+let text2sqlQuestion = '';
+
+function initText2SQLPage() {
+    // 绑定查询按钮
+    const sqlBtn = document.getElementById('text2sql-btn');
+    const sqlInput = document.getElementById('text2sql-input');
+    const clearBtn = document.getElementById('btn-clear-sql');
+
+    sqlBtn.addEventListener('click', executeText2SQL);
+    sqlInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            executeText2SQL();
+        }
+    });
+
+    // 清空按钮
+    clearBtn.addEventListener('click', () => {
+        document.getElementById('text2sql-input').value = '';
+        document.getElementById('text2sql-result').innerHTML = '<div class="result-placeholder">查询结果将显示在这里</div>';
+        document.getElementById('text2sql-pagination').innerHTML = '';
+        text2sqlQuestion = '';
+        text2sqlCurrentPage = 1;
+        text2sqlTotalPages = 1;
+    });
+}
+
+function setSQLQuestion(question) {
+    document.getElementById('text2sql-input').value = question;
+    executeText2SQL();
+}
+
+async function executeText2SQL() {
+    const question = document.getElementById('text2sql-input').value.trim();
+    if (!question) {
+        showToast('请输入查询问题', 'error');
+        return;
+    }
+
+    text2sqlQuestion = question;
+    text2sqlCurrentPage = 1;
+    await fetchText2SQLResult();
+}
+
+async function fetchText2SQLResult() {
+    const resultDiv = document.getElementById('text2sql-result');
+    const paginationDiv = document.getElementById('text2sql-pagination');
+
+    resultDiv.innerHTML = '<div class="loading">正在查询...</div>';
+    paginationDiv.innerHTML = '';
+
+    try {
+        const result = await AIAPI.text2sql(text2sqlQuestion, text2sqlCurrentPage, 20);
+
+        if (result.code === 200 && result.data) {
+            const { data, total, page, page_size, total_pages } = result.data;
+            text2sqlTotalPages = total_pages;
+
+            if (data.length === 0) {
+                resultDiv.innerHTML = '<div class="result-placeholder">没有查询到数据</div>';
+                return;
+            }
+
+            // 渲染表格
+            const columns = Object.keys(data[0]);
+            let html = '<table><thead><tr>';
+            columns.forEach(col => {
+                html += `<th>${escapeHtml(col)}</th>`;
+            });
+            html += '</tr></thead><tbody>';
+            data.forEach(row => {
+                html += '<tr>';
+                columns.forEach(col => {
+                    const value = row[col] ?? '';
+                    html += `<td>${escapeHtml(String(value))}</td>`;
+                });
+                html += '</tr>';
+            });
+            html += '</tbody></table>';
+            resultDiv.innerHTML = html;
+
+            // 渲染分页
+            if (total_pages > 1) {
+                renderText2SQLPagination(total, page, page_size, total_pages);
+            }
+        } else {
+            resultDiv.innerHTML = `<div class="result-placeholder" style="color:var(--danger-color)">${result.message || '查询失败'}</div>`;
+        }
+    } catch (error) {
+        resultDiv.innerHTML = `<div class="result-placeholder" style="color:var(--danger-color)">${error.message}</div>`;
+    }
+}
+
+function renderText2SQLPagination(total, page, page_size, total_pages) {
+    const paginationDiv = document.getElementById('text2sql-pagination');
+    let html = `<span class="page-info">共 ${total} 条，第 ${page}/${total_pages} 页</span>`;
+    html += '<div class="pagination">';
+
+    // 上一页
+    html += `<button class="page-btn ${page === 1 ? 'disabled' : ''}" onclick="text2sqlGoPage(${page - 1})" ${page === 1 ? 'disabled' : ''}>上一页</button>`;
+
+    // 页码
+    const maxVisible = 5;
+    let start = Math.max(1, page - Math.floor(maxVisible / 2));
+    let end = Math.min(total_pages, start + maxVisible - 1);
+    if (end - start < maxVisible - 1) {
+        start = Math.max(1, end - maxVisible + 1);
+    }
+
+    if (start > 1) {
+        html += `<button class="page-btn" onclick="text2sqlGoPage(1)">1</button>`;
+        if (start > 2) html += '<span class="page-ellipsis">...</span>';
+    }
+
+    for (let i = start; i <= end; i++) {
+        html += `<button class="page-btn ${i === page ? 'active' : ''}" onclick="text2sqlGoPage(${i})">${i}</button>`;
+    }
+
+    if (end < total_pages) {
+        if (end < total_pages - 1) html += '<span class="page-ellipsis">...</span>';
+        html += `<button class="page-btn" onclick="text2sqlGoPage(${total_pages})">${total_pages}</button>`;
+    }
+
+    // 下一页
+    html += `<button class="page-btn ${page === total_pages ? 'disabled' : ''}" onclick="text2sqlGoPage(${page + 1})" ${page === total_pages ? 'disabled' : ''}>下一页</button>`;
+    html += '</div>';
+
+    paginationDiv.innerHTML = html;
+}
+
+function text2sqlGoPage(page) {
+    if (page < 1 || page > text2sqlTotalPages) return;
+    text2sqlCurrentPage = page;
+    fetchText2SQLResult();
+}
+
 async function sendAIMessage() {
     const input = document.getElementById('ai-input');
     const message = input.value.trim();
@@ -1322,6 +1464,165 @@ function renderPagination(containerId, totalPages, currentPage, onPageChange) {
 
     // 保存回调函数供按钮使用
     window._pageCallback = onPageChange;
+}
+
+// ==================== AI助手页面 ====================
+function initAIPage() {
+    const sendBtn = document.getElementById('ai-send-btn');
+    const inputArea = document.getElementById('ai-input');
+    const chatBox = document.getElementById('ai-chat-box');
+    const modelSelect = document.getElementById('ai-model-select');
+    const imageBtn = document.getElementById('ai-image-btn');
+    const imagePrompt = document.getElementById('ai-image-prompt');
+    const imageResult = document.getElementById('ai-image-result');
+
+    // 发送消息
+    let isGenerating = false;
+
+    async function sendMessage() {
+        if (isGenerating) return;
+
+        const message = inputArea.value.trim();
+        if (!message) {
+            showToast('请输入问题', 'warning');
+            return;
+        }
+
+        const model = modelSelect.value;
+
+        // 添加用户消息
+        addAIMessage('user', message);
+        inputArea.value = '';
+
+        // 创建AI消息区域
+        const aiMessage = createAIMessageElement();
+        const reasoningDiv = document.createElement('div');
+        reasoningDiv.className = 'ai-reasoning';
+        reasoningDiv.style.display = 'none';
+
+        const reasoningContent = document.createElement('div');
+        reasoningContent.className = 'ai-reasoning-content';
+        reasoningContent.style.display = 'none';
+
+        const contentDiv = document.createElement('div');
+        contentDiv.className = 'ai-content-text';
+
+        aiMessage.querySelector('.ai-content').appendChild(reasoningDiv);
+        aiMessage.querySelector('.ai-content').appendChild(reasoningContent);
+        aiMessage.querySelector('.ai-content').appendChild(contentDiv);
+
+        chatBox.appendChild(aiMessage);
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        isGenerating = true;
+        sendBtn.disabled = true;
+        inputArea.disabled = true;
+
+        try {
+            await AIAPI.chat(message, model, {
+                onReasoning: (content) => {
+                    reasoningDiv.style.display = 'block';
+                    reasoningContent.style.display = 'block';
+                    reasoningContent.innerHTML += content;
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                },
+                onReasoningEnd: () => {
+                    reasoningContent.innerHTML += '<span class="reasoning-end">思考完成</span>';
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                },
+                onContent: (content) => {
+                    // 转义HTML
+                    const escaped = content
+                        .replace(/&/g, '&amp;')
+                        .replace(/</g, '&lt;')
+                        .replace(/>/g, '&gt;')
+                        .replace(/\n/g, '<br>');
+                    contentDiv.innerHTML += escaped;
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                },
+                onDone: () => {
+                    console.log('AI回复完成');
+                },
+                onError: (error) => {
+                    contentDiv.innerHTML = `<span style="color: #ff4d4f;">错误: ${error}</span>`;
+                    showToast('AI回复出错', 'error');
+                }
+            });
+        } catch (error) {
+            contentDiv.innerHTML = `<span style="color: #ff4d4f;">错误: ${error.message}</span>`;
+            showToast(error.message, 'error');
+        } finally {
+            isGenerating = false;
+            sendBtn.disabled = false;
+            inputArea.disabled = false;
+        }
+    }
+
+    // 添加用户消息
+    function addAIMessage(role, content) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `ai-message ai-${role}`;
+        msgDiv.innerHTML = `
+            <div class="ai-avatar">${role === 'user' ? '我' : 'AI'}</div>
+            <div class="ai-content">
+                <p>${content.replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>')}</p>
+            </div>
+        `;
+        chatBox.appendChild(msgDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    // 创建AI消息元素
+    function createAIMessageElement() {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'ai-message ai-assistant';
+        msgDiv.innerHTML = `
+            <div class="ai-avatar">AI</div>
+            <div class="ai-content"></div>
+        `;
+        return msgDiv;
+    }
+
+    // 发送按钮点击
+    sendBtn.addEventListener('click', sendMessage);
+
+    // 回车发送（Shift+回车换行）
+    inputArea.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendMessage();
+        }
+    });
+
+    // AI绘图
+    imageBtn.addEventListener('click', async () => {
+        const prompt = imagePrompt.value.trim();
+        if (!prompt) {
+            showToast('请输入图片描述', 'warning');
+            return;
+        }
+
+        imageBtn.disabled = true;
+        imageResult.innerHTML = '<div class="loading">生成中...</div>';
+
+        try {
+            const result = await AIAPI.image(prompt);
+            if (result.code === 200) {
+                imageResult.innerHTML = `
+                    <div class="image-success">
+                        <p>生成成功!</p>
+                        <img src="${result.data.image_url}" alt="AI生成的图片" style="max-width: 100%; border-radius: 8px;">
+                    </div>
+                `;
+            } else {
+                imageResult.innerHTML = `<div class="image-error">生成失败: ${result.message}</div>`;
+            }
+        } catch (error) {
+            imageResult.innerHTML = `<div class="image-error">生成失败: ${error.message}</div>`;
+        } finally {
+            imageBtn.disabled = false;
+        }
+    });
 }
 
 async function loadClassList() {

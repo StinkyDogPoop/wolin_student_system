@@ -1,26 +1,24 @@
 import os
-import logging
-from fastapi import APIRouter, Query, HTTPException
+import json
+from fastapi import APIRouter, Query, HTTPException, Depends
+from fastapi.responses import StreamingResponse
 from openai import OpenAI
+from utils.logger import get_logger
+from dtos.token import CurrentUser, get_current_user_with_api_key
 
 ai_router = APIRouter()
-logger = logging.getLogger(__name__)
+logger = get_logger(__name__)
 
 
-@ai_router.get('/chat', summary='AI问答')
-def ai_chat(
+@ai_router.get('/chat', summary='AI问答(流式)')
+async def ai_chat(
     message: str = Query(..., description='请问你想知道的'),
-    model: str = Query('deepseek-chat', description='模型选择: deepseek-chat / qwen-plus')
+    model: str = Query('deepseek-chat', description='模型选择: deepseek-chat / qwen-plus'),
+    current_user: CurrentUser = Depends(get_current_user_with_api_key)
 ):
     """
-    AI问答对话接口
-
-    Args:
-        message: 用户输入的问题或指令
-        model: AI模型选择，默认使用 DeepSeek
-
-    Returns:
-        返回AI模型的回复内容
+    AI问答对话接口 - 流式响应
+    学生和老师都可以使用
     """
     try:
         if model == 'qwen-plus':
@@ -39,17 +37,53 @@ def ai_chat(
         if not os.environ.get('DEEPSEEK_API_KEY') and not os.environ.get('DASHSCOPE_API_KEY'):
             raise HTTPException(status_code=400, detail='API密钥未配置')
 
-        response = client.chat.completions.create(
-            model=model_name,
-            messages=[
-                {'role': 'system', 'content': '你是一个有用的助手，可以帮助用户解决问题，并提供有用的建议。'},
-                {'role': 'user', 'content': message}
-            ],
-            stream=False
-        )
+        async def generate():
+            try:
+                response = client.chat.completions.create(
+                    model=model_name,
+                    messages=[
+                        {'role': 'system', 'content': '你是一个有用的助手，可以帮助用户解决问题，并提供有用的建议。'},
+                        {'role': 'user', 'content': message}
+                    ],
+                    stream=True
+                )
 
-        if response.choices[0].message.content:
-            return {'code': 200, 'message': '查询成功', 'data': response.choices[0].message.content}
+                reasoning_started = False
+                content_started = False
+
+                for chunk in response:
+                    if chunk.choices and chunk.choices[0].delta:
+                        delta = chunk.choices[0].delta
+
+                        # 思考过程 (reasoning_content)
+                        reasoning = getattr(delta, 'reasoning_content', None) or ''
+                        if reasoning:
+                            reasoning_started = True
+                            yield f"data: {json.dumps({'type': 'reasoning', 'content': reasoning}, ensure_ascii=False)}\n\n"
+
+                        # 最终回复 (content)
+                        content = getattr(delta, 'content', None) or ''
+                        if content:
+                            # 如果刚开始输出content，说明思考过程结束
+                            if reasoning_started and not content_started:
+                                yield f"data: {json.dumps({'type': 'reasoning_end'}, ensure_ascii=False)}\n\n"
+                                content_started = True
+                            yield f"data: {json.dumps({'type': 'content', 'content': content}, ensure_ascii=False)}\n\n"
+
+                yield f"data: {json.dumps({'type': 'done'}, ensure_ascii=False)}\n\n"
+            except Exception as e:
+                logger.error(f"AI流式输出错误: {str(e)}")
+                yield f"data: {json.dumps({'type': 'error', 'message': str(e)}, ensure_ascii=False)}\n\n"
+
+        return StreamingResponse(
+            generate(),
+            media_type='text/event-stream',
+            headers={
+                'Cache-Control': 'no-cache',
+                'Connection': 'keep-alive',
+                'X-Accel-Buffering': 'no'
+            }
+        )
     except HTTPException:
         raise
     except Exception as e:
@@ -59,16 +93,12 @@ def ai_chat(
 
 @ai_router.post('/image', summary='AI图像生成')
 def ai_image(
-    prompt: str = Query(..., description='请描述你想得到的照片')
+    prompt: str = Query(..., description='请描述你想得到的照片'),
+    current_user: CurrentUser = Depends(get_current_user_with_api_key)
 ):
     """
     通义万相图像生成接口
-
-    Args:
-        prompt: 图像描述文本
-
-    Returns:
-        返回生成的图像URL
+    学生和老师都可以使用
     """
     try:
         from dashscope import ImageSynthesis

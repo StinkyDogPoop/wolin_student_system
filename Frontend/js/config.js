@@ -65,7 +65,8 @@ const CONFIG = {
 
         // AI模块
         AI_CHAT: '/ai/chat',
-        AI_IMAGE: '/ai/image'
+        AI_IMAGE: '/ai/image',
+        AI_TEXT2SQL: '/ai/text2sql'
     }
 };
 

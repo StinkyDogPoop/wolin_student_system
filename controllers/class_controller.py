@@ -9,6 +9,8 @@ from repositories.class_repository import (
     delete_class as repo_delete_class
 )
 from dtos.class_ import ClassCreate, ClassListResponse, ClassResponse
+from dtos.token import CurrentUser, get_current_user_with_api_key
+from middleware.permission import require_teacher
 from datetime import date
 from models.teacher import Teacher
 from models.class_ import ClassInfo
@@ -25,7 +27,8 @@ def get_class(
         start_time: date = Query(None, description="开班时间，格式：YYYY-MM-DD"),
         skip: int = Query(0, ge=0, description='跳过行数'),
         limit: int = Query(10, ge=1, description='获取班级数'),
-        db=Depends(get_db)):
+        db=Depends(get_db),
+        current_user: CurrentUser = Depends(get_current_user_with_api_key)):
     try:
         filters = {
             'class_name': class_name,
@@ -48,7 +51,8 @@ def get_class(
 @cla_router.post("/cls_add", summary="创建班级")
 def create_class(
         class_info: ClassCreate,
-        db: Session = Depends(get_db)):
+        db: Session = Depends(get_db),
+        current_user: CurrentUser = Depends(require_teacher)):
     result1 = db.query(Teacher.position).filter(Teacher.teacher_id == class_info.head_teacher_id).first()
     result2 = db.query(Teacher.position).filter(Teacher.teacher_id == class_info.teacher_id).first()
     result3 = db.query(ClassInfo.class_name).filter(ClassInfo.class_name == class_info.class_name).first()
@@ -69,7 +73,8 @@ def create_class(
 @cla_router.get("/{class_id}", response_model=ClassResponse, summary="班级ID查询")
 def get_class_by_id(
         class_id: int = Path(..., ge=0, description='班级ID'),
-        db: Session = Depends(get_db)):
+        db: Session = Depends(get_db),
+        current_user: CurrentUser = Depends(get_current_user_with_api_key)):
     data = repo_get_class_by_id(db, class_id=class_id)
     if not data:
         return {"code": 404, "message": "班级不存在", "data": []}
@@ -83,7 +88,8 @@ def update_class(
         start_time: date = Form(None, description="开班时间，格式：YYYY-MM-DD"),
         head_teacher_id: Optional[int] = Form(None, description="班主任ID"),
         teacher_id: Optional[int] = Form(None, description="授课老师ID"),
-        db: Session = Depends(get_db)):
+        db: Session = Depends(get_db),
+        current_user: CurrentUser = Depends(require_teacher)):
     try:
         current_class = repo_get_class_by_id(db, class_id)
         if not current_class:
@@ -120,7 +126,8 @@ def update_class(
 @cla_router.delete("/cls_del/{class_id}", summary="删除班级")
 def delete_class_api(
         class_id: int = Path(..., ge=0, description='指定班级id删除'),
-        db: Session = Depends(get_db)):
+        db: Session = Depends(get_db),
+        current_user: CurrentUser = Depends(require_teacher)):
     try:
         deleted_class = repo_delete_class(db, class_id)
         if not deleted_class:

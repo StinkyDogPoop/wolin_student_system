@@ -17,6 +17,8 @@ from dtos.teacher import (
     TeacherResponse, TeacherListResponse, CreateRes,
     MessageResponse, TeacherListItem
 )
+from dtos.token import CurrentUser, get_current_user_with_api_key
+from middleware.permission import require_teacher
 
 teacher_router = APIRouter()
 
@@ -29,7 +31,8 @@ async def get_teachers(
         position_search: str = Query('', pattern=r'^(班主任|授课老师|咨询顾问|del)?$', description='筛选教师职位(可选：班主任|授课老师|咨询顾问|del)，输入del搜索职位为空，默认全部显示'),
         page: int = Query(1, ge=1, description='页码，默认为1'),
         size: int = Query(3, ge=1, description='每页数量，默认为3'),
-        db=Depends(get_db)):
+        db=Depends(get_db),
+        current_user: CurrentUser = Depends(get_current_user_with_api_key)):
     try:
         teachers_list = repo_get_teachers(
             db, phone_search, gender_search, position_search, name_search, page, size
@@ -57,7 +60,8 @@ async def create_teacher(
         gender: str = Form('', description='教师性别(可选：男、女)', pattern=r'^(男|女)?$'),
         phone: str = Form('', pattern=r'^(1[3-9]\d{9})?$', description='教师手机号'),
         position: str = Form('', pattern=r'^(班主任|授课老师|咨询顾问)?$', description='教师职位'),
-        db=Depends(get_db)):
+        db=Depends(get_db),
+        current_user: CurrentUser = Depends(require_teacher)):
     if phone == '':
         phone = None
     if gender == '':
@@ -91,7 +95,8 @@ async def update_teacher(
         gender: str = Form('', description='教师性别(可选：男、女,输入del清除已有字段)', pattern=r'^(男|女|del)?$'),
         phone: str = Form('', pattern=r'^(1[3-9]\d{9}|del)?$', description='教师手机号，输入del清除已有字段'),
         position: str = Form('', pattern=r'^(班主任|授课老师|咨询顾问|del)?$', description='可选教师职位'),
-        db=Depends(get_db)):
+        db=Depends(get_db),
+        current_user: CurrentUser = Depends(require_teacher)):
     if phone == '':
         phone = None
     if gender == '':
@@ -157,7 +162,8 @@ async def update_teacher(
 @teacher_router.get('/{teacher_id}', name='老师ID查询', response_model=MessageResponse)
 async def get_teacher(
         teacher_id: int = Path(..., title='请输入教师编号', description='老师编号'),
-        db=Depends(get_db)):
+        db=Depends(get_db),
+        current_user: CurrentUser = Depends(get_current_user_with_api_key)):
     try:
         teacher_info = repo_get_teacher_by_id(db, teacher_id)
         if teacher_info and len(teacher_info) > 0:
@@ -173,7 +179,8 @@ async def get_teacher(
 @teacher_router.delete('/tc_del/{teacher_id}', name='删除老师', response_model=MessageResponse)
 async def delete_teacher(
         teacher_id: int = Path(..., title='请输入教师编号（教师如已绑定班级不能修改）'),
-        db=Depends(get_db)):
+        db=Depends(get_db),
+        current_user: CurrentUser = Depends(require_teacher)):
     try:
         existing_teacher = check_teacher_exists(db, teacher_id)
         if not existing_teacher:

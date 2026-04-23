@@ -6,6 +6,8 @@ from repositories.employment_repository import (
     delete_employment_data, restore_employment_data, add_employment_data
 )
 from dtos.employment import ReqEmpstu, ResEmpstu, ResEmp, GetEmp, GetEmpstuinfo
+from dtos.token import CurrentUser, get_current_user_with_api_key
+from middleware.permission import require_teacher
 
 router = APIRouter()
 
@@ -13,7 +15,8 @@ router = APIRouter()
 @router.get("/emp_info", summary="就业信息多条件查询", response_model=GetEmp)
 def stu_info(stu_id: int = None, name: str = None, company: str = None,
              salary: float = None, class_id: int = None, class_name: str = None,
-             db: Session = Depends(get_db)):
+             db: Session = Depends(get_db),
+             current_user: CurrentUser = Depends(get_current_user_with_api_key)):
     try:
         info = get_employment_data(db, stu_id, name, company, salary, class_id, class_name)
         if not info:
@@ -26,7 +29,8 @@ def stu_info(stu_id: int = None, name: str = None, company: str = None,
 
 
 @router.post("/emp_add", summary="就业信息添加", response_model=ResEmp)
-def emp_add(stu: ReqEmpstu, db: Session = Depends(get_db)):
+def emp_add(stu: ReqEmpstu, db: Session = Depends(get_db),
+            current_user: CurrentUser = Depends(require_teacher)):
     try:
         info = add_employment_data(db, stu)
         if not info:
@@ -38,7 +42,8 @@ def emp_add(stu: ReqEmpstu, db: Session = Depends(get_db)):
 
 
 @router.put("/emp_update", summary="更新就业信息", response_model=ResEmp)
-def emp_update(emp_update: ReqEmpstu, db: Session = Depends(get_db)):
+def emp_update(emp_update: ReqEmpstu, db: Session = Depends(get_db),
+               current_user: CurrentUser = Depends(require_teacher)):
     try:
         info = update_employment_data(db, emp_update)
         data = ResEmpstu.model_validate(info)
@@ -48,7 +53,8 @@ def emp_update(emp_update: ReqEmpstu, db: Session = Depends(get_db)):
 
 
 @router.delete('/emp_del', summary='删除就业信息', response_model=ResEmp)
-def emp_delete(stu_id: int, db: Session = Depends(get_db)):
+def emp_delete(stu_id: int, db: Session = Depends(get_db),
+               current_user: CurrentUser = Depends(require_teacher)):
     try:
         info = delete_employment_data(db, stu_id)
         data = ResEmpstu.model_validate(info)
@@ -58,7 +64,8 @@ def emp_delete(stu_id: int, db: Session = Depends(get_db)):
 
 
 @router.post('/emp_restore', summary='就业信息恢复', response_model=ResEmp)
-def emp_restore(stu_id: int, db: Session = Depends(get_db)):
+def emp_restore(stu_id: int, db: Session = Depends(get_db),
+                current_user: CurrentUser = Depends(require_teacher)):
     try:
         info = restore_employment_data(db, stu_id)
         data = ResEmpstu.model_validate(info)

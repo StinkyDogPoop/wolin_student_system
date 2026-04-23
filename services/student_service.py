@@ -4,6 +4,9 @@ from repositories.student_repository import (
 )
 from models.student import Student
 from fastapi import HTTPException
+from utils.logger import get_logger
+
+logger = get_logger(__name__)
 
 
 def get_stu_info(db, stu_id):
@@ -130,5 +133,5 @@ def stu_query(db, class_id, name, origin, graduate_school, major,
             return {"code": 200, "message": "已找到学员信息", "total-value": len(result), "如下": result}
         return {"code": 200, "message": "未找到符合条件的学员信息", "total-value": len(result), "如下": result}
     except Exception as e:
-        print(e)
+        logger.error(f'学生查询错误：{e}')
         return {"code": 400, "message": "搜索过程中出现错误，请重试"}

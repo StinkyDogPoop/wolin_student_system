@@ -865,6 +865,182 @@ body {
     border-radius: var(--radius-md);
 }
 
+/* AI思考过程样式 */
+.ai-reasoning {
+    background: #f8f9fa;
+    border-left: 3px solid #6c757d;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    border-radius: 0 4px 4px 0;
+}
+
+.ai-reasoning-content {
+    font-size: 13px;
+    color: #6c757d;
+    line-height: 1.6;
+    max-height: 200px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.reasoning-end {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--success-color);
+    margin-top: 4px;
+    padding: 2px 8px;
+    background: rgba(82, 196, 26, 0.1);
+    border-radius: 4px;
+}
+
+.ai-content-text {
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.loading {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 20px;
+}
+
+.loading::after {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--border-color);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+/* ==================== 数据查询页面 ==================== */
+.text2sql-container {
+    padding: 20px;
+}
+
+.text2sql-intro {
+    padding: 16px;
+    background: #f5f5f5;
+    border-radius: var(--radius-md);
+    margin-bottom: 16px;
+}
+
+.text2sql-intro p {
+    margin-bottom: 12px;
+    color: var(--text-secondary);
+}
+
+.text2sql-examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.text2sql-examples span {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.example-btn {
+    padding: 4px 10px;
+    font-size: 12px;
+    border: 1px solid var(--border-color);
+    background: white;
+    border-radius: 12px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+}
+
+.example-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    background: rgba(64, 158, 255, 0.05);
+}
+
+.text2sql-input {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.text2sql-input textarea {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    resize: none;
+    font-size: 14px;
+}
+
+.text2sql-input textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.text2sql-result {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    min-height: 200px;
+    max-height: 400px;
+    overflow: auto;
+}
+
+.result-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    color: var(--text-muted);
+}
+
+.text2sql-result table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.text2sql-result th,
+.text2sql-result td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.text2sql-result th {
+    background: #f8f9fa;
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+}
+
+.text2sql-result tr:hover {
+    background: #f5f5f5;
+}
+
+.text2sql-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.text2sql-pagination .page-info {
+    padding: 6px 12px;
+    color: var(--text-secondary);
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
 /* ==================== 响应式 ==================== */
 @media (max-width: 768px) {
     .sidebar {
