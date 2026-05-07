@@ -11,7 +11,7 @@ logger = get_logger(__name__)
 # 邮件配置
 MAIL_HOST = 'smtp.163.com'
 MAIL_USER = '13673197302@163.com'
-MAIL_PASS = 'WLnN45kBzYrEFdYS'
+MAIL_PASS = 'QCaGeUcJx3miPqnw'
 MAIL_PORT = 25
 SENDER = MAIL_USER
 

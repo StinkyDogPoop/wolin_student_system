@@ -3,8 +3,9 @@ from services.student_service import get_stu_info, stu_add, stu_del, stu_alter, 
 from sqlalchemy.orm import Session
 from database import get_db
 from typing import Optional
-from dtos.token import CurrentUser, get_current_user_with_api_key
+from dtos.token import CurrentUser
 from middleware.permission import require_teacher, require_student_or_teacher
+from security import require_auth_or_api_key
 
 stu_router = APIRouter()
 
@@ -28,7 +29,7 @@ def student_query(
         page: int = Form(1, description="页码"),
         limit: int = Form(10, description="每页数量"),
         db: Session = Depends(get_db),
-        current_user: CurrentUser = Depends(get_current_user_with_api_key)):
+        current_user: CurrentUser = Depends(require_auth_or_api_key)):
     if enroll_time in ("string", "0", ""):
         enroll_time = None
     if graduate_time in ("string", "0", ""):
@@ -47,7 +48,7 @@ def student_query(
 def get_student_info(
         stu_id: int = Path(..., description='学生ID'),
         db: Session = Depends(get_db),
-        current_user: CurrentUser = Depends(get_current_user_with_api_key)):
+        current_user: CurrentUser = Depends(require_auth_or_api_key)):
     # 学生只能查询自己的信息（通过用户名匹配姓名，需要实现）
     return {'code': 200, 'message': '查找成功', 'data': get_stu_info(db, stu_id)}
 

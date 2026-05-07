@@ -2,8 +2,9 @@ from database import get_db
 from fastapi import APIRouter, HTTPException, Path, Depends, Query
 from services.score_service import get_score, score_registration, score_update, score_delete
 from dtos.score import ScoresRespond, ScoreRegistration
-from dtos.token import CurrentUser, get_current_user_with_api_key
+from dtos.token import CurrentUser
 from middleware.permission import require_teacher
+from security import require_auth_or_api_key
 
 score_router = APIRouter()
 
@@ -12,7 +13,7 @@ score_router = APIRouter()
 async def get_score_api(
         db=Depends(get_db),
         stu_id: int = Path(..., title='输入学生id查询成绩'),
-        current_user: CurrentUser = Depends(get_current_user_with_api_key)):
+        current_user: CurrentUser = Depends(require_auth_or_api_key)):
     result = get_score(db, stu_id)
     if result:
         return {'code': 200, 'message': '查找成功', 'data': result}

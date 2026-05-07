@@ -1,0 +1,1109 @@
+2026-04-23 09:58:38 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 09:58:38 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI项目课\student_management\logs\app.log
+2026-04-23 09:58:38 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI项目课\student_management\logs\error.log
+2026-04-23 09:58:42 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 09:58:42 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI项目课\student_management\logs\app.log
+2026-04-23 09:58:42 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI项目课\student_management\logs\error.log
+2026-04-23 09:58:55 - student_management.main - INFO - main.py:124 - 请求开始: GET /docs
+2026-04-23 09:58:55 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.34ms
+2026-04-23 09:58:55 - student_management.main - INFO - main.py:142 - 请求结束: GET /docs - 200 - 0.34ms
+2026-04-23 09:58:56 - student_management.main - INFO - main.py:124 - 请求开始: GET /openapi.json
+2026-04-23 09:58:56 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 215.35ms
+2026-04-23 09:58:56 - student_management.main - INFO - main.py:142 - 请求结束: GET /openapi.json - 200 - 215.35ms
+2026-04-23 11:02:51 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 11:02:51 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI项目课\student_management\logs\app.log
+2026-04-23 11:02:51 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI项目课\student_management\logs\error.log
+2026-04-23 11:03:09 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 11:03:09 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI项目课\student_management\logs\app.log
+2026-04-23 11:03:09 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI项目课\student_management\logs\error.log
+2026-04-23 11:03:12 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 11:03:12 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI项目课\student_management\logs\app.log
+2026-04-23 11:03:12 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI项目课\student_management\logs\error.log
+2026-04-23 11:06:22 - student_management.main - INFO - main.py:122 - 请求开始: POST /login/register
+2026-04-23 11:06:22 - student_management.services.login_service - ERROR - login_service.py:57 - 注册失败：(pymysql.err.OperationalError) (1054, "Unknown column 'user_info.name' in 'field list'")
+[SQL: SELECT user_info.id AS user_info_id, user_info.username AS user_info_username, user_info.password AS user_info_password, user_info.name AS user_info_name, user_info.phone AS user_info_phone, user_info.`role` AS user_info_role, user_info.api_key AS user_info_api_key, user_info.create_time AS user_info_create_time, user_info.update_time AS user_info_update_time 
+FROM user_info 
+WHERE user_info.username = %(username_1)s 
+ LIMIT %(param_1)s]
+[parameters: {'username_1': 'student001', 'param_1': 1}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-04-23 11:06:22 - student_management.request - INFO - logger.py:295 - 请求: POST /login/register | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 258.55ms
+2026-04-23 11:06:22 - student_management.main - INFO - main.py:140 - 请求结束: POST /login/register - 200 - 258.55ms
+2026-04-23 11:06:24 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 11:06:24 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI项目课\student_management\logs\app.log
+2026-04-23 11:06:24 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI项目课\student_management\logs\error.log
+2026-04-23 11:06:25 - student_management.main - INFO - main.py:122 - 请求开始: POST /login/login
+2026-04-23 11:06:25 - student_management.services.login_service - ERROR - login_service.py:27 - 登入错误：(pymysql.err.OperationalError) (1054, "Unknown column 'user_info.name' in 'field list'")
+[SQL: SELECT user_info.id AS user_info_id, user_info.username AS user_info_username, user_info.password AS user_info_password, user_info.name AS user_info_name, user_info.phone AS user_info_phone, user_info.`role` AS user_info_role, user_info.api_key AS user_info_api_key, user_info.create_time AS user_info_create_time, user_info.update_time AS user_info_update_time 
+FROM user_info 
+WHERE user_info.username = %(username_1)s 
+ LIMIT %(param_1)s]
+[parameters: {'username_1': 'student001', 'param_1': 1}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-04-23 11:06:25 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 23.00ms
+2026-04-23 11:06:25 - student_management.main - INFO - main.py:140 - 请求结束: POST /login/login - 200 - 23.00ms
+2026-04-23 11:06:27 - student_management.main - INFO - main.py:122 - 请求开始: POST /login/login
+2026-04-23 11:06:27 - student_management.services.login_service - ERROR - login_service.py:27 - 登入错误：(pymysql.err.OperationalError) (1054, "Unknown column 'user_info.name' in 'field list'")
+[SQL: SELECT user_info.id AS user_info_id, user_info.username AS user_info_username, user_info.password AS user_info_password, user_info.name AS user_info_name, user_info.phone AS user_info_phone, user_info.`role` AS user_info_role, user_info.api_key AS user_info_api_key, user_info.create_time AS user_info_create_time, user_info.update_time AS user_info_update_time 
+FROM user_info 
+WHERE user_info.username = %(username_1)s 
+ LIMIT %(param_1)s]
+[parameters: {'username_1': 'student001', 'param_1': 1}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-04-23 11:06:27 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 2.99ms
+2026-04-23 11:06:27 - student_management.main - INFO - main.py:140 - 请求结束: POST /login/login - 200 - 2.99ms
+2026-04-23 11:06:34 - student_management.main - INFO - main.py:122 - 请求开始: POST /login/login
+2026-04-23 11:06:34 - student_management.services.login_service - ERROR - login_service.py:27 - 登入错误：(pymysql.err.OperationalError) (1054, "Unknown column 'user_info.name' in 'field list'")
+[SQL: SELECT user_info.id AS user_info_id, user_info.username AS user_info_username, user_info.password AS user_info_password, user_info.name AS user_info_name, user_info.phone AS user_info_phone, user_info.`role` AS user_info_role, user_info.api_key AS user_info_api_key, user_info.create_time AS user_info_create_time, user_info.update_time AS user_info_update_time 
+FROM user_info 
+WHERE user_info.username = %(username_1)s 
+ LIMIT %(param_1)s]
+[parameters: {'username_1': 'student001', 'param_1': 1}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-04-23 11:06:34 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 6.00ms
+2026-04-23 11:06:34 - student_management.main - INFO - main.py:140 - 请求结束: POST /login/login - 200 - 6.00ms
+2026-04-23 11:06:38 - student_management.main - INFO - main.py:122 - 请求开始: GET /
+2026-04-23 11:06:38 - student_management.request - INFO - logger.py:295 - 请求: GET / | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 1.00ms
+2026-04-23 11:06:38 - student_management.main - INFO - main.py:140 - 请求结束: GET / - 200 - 1.00ms
+2026-04-23 11:07:31 - student_management.main - INFO - main.py:122 - 请求开始: POST /login/register
+2026-04-23 11:07:31 - student_management.services.login_service - ERROR - login_service.py:57 - 注册失败：(pymysql.err.OperationalError) (1054, "Unknown column 'user_info.name' in 'field list'")
+[SQL: SELECT user_info.id AS user_info_id, user_info.username AS user_info_username, user_info.password AS user_info_password, user_info.name AS user_info_name, user_info.phone AS user_info_phone, user_info.`role` AS user_info_role, user_info.api_key AS user_info_api_key, user_info.create_time AS user_info_create_time, user_info.update_time AS user_info_update_time 
+FROM user_info 
+WHERE user_info.username = %(username_1)s 
+ LIMIT %(param_1)s]
+[parameters: {'username_1': 'student_test', 'param_1': 1}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-04-23 11:07:31 - student_management.request - INFO - logger.py:295 - 请求: POST /login/register | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 275.03ms
+2026-04-23 11:07:31 - student_management.main - INFO - main.py:140 - 请求结束: POST /login/register - 200 - 275.03ms
+2026-04-23 11:07:33 - student_management.main - INFO - main.py:122 - 请求开始: POST /login/login
+2026-04-23 11:07:33 - student_management.services.login_service - ERROR - login_service.py:27 - 登入错误：(pymysql.err.OperationalError) (1054, "Unknown column 'user_info.name' in 'field list'")
+[SQL: SELECT user_info.id AS user_info_id, user_info.username AS user_info_username, user_info.password AS user_info_password, user_info.name AS user_info_name, user_info.phone AS user_info_phone, user_info.`role` AS user_info_role, user_info.api_key AS user_info_api_key, user_info.create_time AS user_info_create_time, user_info.update_time AS user_info_update_time 
+FROM user_info 
+WHERE user_info.username = %(username_1)s 
+ LIMIT %(param_1)s]
+[parameters: {'username_1': 'student_test', 'param_1': 1}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-04-23 11:07:33 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.00ms
+2026-04-23 11:07:33 - student_management.main - INFO - main.py:140 - 请求结束: POST /login/login - 200 - 4.00ms
+2026-04-23 11:08:13 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 11:08:13 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI项目课\student_management\logs\app.log
+2026-04-23 11:08:13 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI项目课\student_management\logs\error.log
+2026-04-23 11:08:26 - student_management.main - INFO - main.py:122 - 请求开始: POST /login/register
+2026-04-23 11:08:27 - student_management.request - INFO - logger.py:295 - 请求: POST /login/register | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 240.25ms
+2026-04-23 11:08:27 - student_management.main - INFO - main.py:140 - 请求结束: POST /login/register - 200 - 240.25ms
+2026-04-23 11:08:29 - student_management.main - INFO - main.py:122 - 请求开始: POST /login/login
+2026-04-23 11:08:29 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 294.41ms
+2026-04-23 11:08:29 - student_management.main - INFO - main.py:140 - 请求结束: POST /login/login - 200 - 294.41ms
+2026-04-23 11:08:33 - student_management.main - INFO - main.py:122 - 请求开始: GET /students/stu_query
+2026-04-23 11:08:33 - student_management.request - WARNING - logger.py:293 - 请求: GET /students/stu_query | 客户端: 127.0.0.1 | 用户: student_test | 状态: 422 | 耗时: 2.01ms
+2026-04-23 11:08:33 - student_management.main - INFO - main.py:140 - 请求结束: GET /students/stu_query - 422 - 2.01ms
+2026-04-23 11:08:35 - student_management.main - INFO - main.py:122 - 请求开始: POST /login/api_key
+2026-04-23 11:08:35 - student_management.request - INFO - logger.py:295 - 请求: POST /login/api_key | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 9.00ms
+2026-04-23 11:08:35 - student_management.main - INFO - main.py:140 - 请求结束: POST /login/api_key - 200 - 9.00ms
+2026-04-23 11:10:21 - student_management.main - INFO - main.py:122 - 请求开始: POST /login/register
+2026-04-23 11:10:21 - student_management.request - INFO - logger.py:295 - 请求: POST /login/register | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 201.86ms
+2026-04-23 11:10:21 - student_management.main - INFO - main.py:140 - 请求结束: POST /login/register - 200 - 201.86ms
+2026-04-23 11:10:23 - student_management.main - INFO - main.py:122 - 请求开始: POST /login/login
+2026-04-23 11:10:24 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 219.69ms
+2026-04-23 11:10:24 - student_management.main - INFO - main.py:140 - 请求结束: POST /login/login - 200 - 219.69ms
+2026-04-23 11:10:28 - student_management.main - INFO - main.py:122 - 请求开始: GET /students/stu_query
+2026-04-23 11:10:28 - student_management.request - WARNING - logger.py:293 - 请求: GET /students/stu_query | 客户端: 127.0.0.1 | 用户: student_test | 状态: 422 | 耗时: 1.00ms
+2026-04-23 11:10:28 - student_management.main - INFO - main.py:140 - 请求结束: GET /students/stu_query - 422 - 1.00ms
+2026-04-23 11:10:30 - student_management.main - INFO - main.py:122 - 请求开始: POST /login/api_key
+2026-04-23 11:10:30 - student_management.request - INFO - logger.py:295 - 请求: POST /login/api_key | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 9.00ms
+2026-04-23 11:10:30 - student_management.main - INFO - main.py:140 - 请求结束: POST /login/api_key - 200 - 9.00ms
+2026-04-23 11:10:48 - student_management.main - INFO - main.py:122 - 请求开始: GET /docs
+2026-04-23 11:10:48 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 1.00ms
+2026-04-23 11:10:48 - student_management.main - INFO - main.py:140 - 请求结束: GET /docs - 200 - 1.00ms
+2026-04-23 11:10:57 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 11:10:57 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI项目课\student_management\logs\app.log
+2026-04-23 11:10:57 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI项目课\student_management\logs\error.log
+2026-04-23 11:10:59 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 11:10:59 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI项目课\student_management\logs\app.log
+2026-04-23 11:10:59 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI项目课\student_management\logs\error.log
+2026-04-23 11:11:12 - student_management.main - INFO - main.py:122 - 请求开始: GET /
+2026-04-23 11:11:12 - student_management.request - INFO - logger.py:295 - 请求: GET / | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.00ms
+2026-04-23 11:11:12 - student_management.main - INFO - main.py:140 - 请求结束: GET / - 200 - 0.00ms
+2026-04-23 11:11:46 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 11:11:46 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI项目课\student_management\logs\app.log
+2026-04-23 11:11:46 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI项目课\student_management\logs\error.log
+2026-04-23 11:11:48 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 11:11:48 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI项目课\student_management\logs\app.log
+2026-04-23 11:11:48 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI项目课\student_management\logs\error.log
+2026-04-23 11:14:20 - student_management.main - INFO - main.py:122 - 请求开始: POST /login/register
+2026-04-23 11:14:21 - student_management.request - INFO - logger.py:295 - 请求: POST /login/register | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 320.59ms
+2026-04-23 11:14:21 - student_management.main - INFO - main.py:140 - 请求结束: POST /login/register - 200 - 320.59ms
+2026-04-23 11:14:22 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 11:14:22 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI项目课\student_management\logs\app.log
+2026-04-23 11:14:22 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI项目课\student_management\logs\error.log
+2026-04-23 11:14:24 - student_management.main - INFO - main.py:122 - 请求开始: POST /login/login
+2026-04-23 11:14:24 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 265.46ms
+2026-04-23 11:14:24 - student_management.main - INFO - main.py:140 - 请求结束: POST /login/login - 200 - 265.46ms
+2026-04-23 11:14:26 - student_management.main - INFO - main.py:122 - 请求开始: POST /students/stu_add
+2026-04-23 11:14:26 - student_management.request - WARNING - logger.py:293 - 请求: POST /students/stu_add | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 401 | 耗时: 2.00ms
+2026-04-23 11:14:26 - student_management.main - INFO - main.py:140 - 请求结束: POST /students/stu_add - 401 - 2.00ms
+2026-04-23 11:14:28 - student_management.main - INFO - main.py:122 - 请求开始: POST /students/stu_query
+2026-04-23 11:14:28 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 7.00ms
+2026-04-23 11:14:28 - student_management.main - INFO - main.py:140 - 请求结束: POST /students/stu_query - 200 - 7.00ms
+2026-04-23 11:14:30 - student_management.main - INFO - main.py:122 - 请求开始: POST /login/api_key
+2026-04-23 11:14:30 - student_management.request - INFO - logger.py:295 - 请求: POST /login/api_key | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 10.00ms
+2026-04-23 11:14:30 - student_management.main - INFO - main.py:140 - 请求结束: POST /login/api_key - 200 - 10.00ms
+2026-04-23 11:14:32 - student_management.main - INFO - main.py:122 - 请求开始: POST /students/stu_query
+2026-04-23 11:14:32 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 9.00ms
+2026-04-23 11:14:32 - student_management.main - INFO - main.py:140 - 请求结束: POST /students/stu_query - 200 - 9.00ms
+2026-04-23 11:14:34 - student_management.main - INFO - main.py:122 - 请求开始: GET /statistics/age_obove18
+2026-04-23 11:14:34 - student_management.request - WARNING - logger.py:293 - 请求: GET /statistics/age_obove18 | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 403 | 耗时: 4.00ms
+2026-04-23 11:14:34 - student_management.main - INFO - main.py:140 - 请求结束: GET /statistics/age_obove18 - 403 - 4.00ms
+2026-04-23 11:21:46 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 11:21:46 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI项目课\student_management\logs\app.log
+2026-04-23 11:21:46 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI项目课\student_management\logs\error.log
+2026-04-23 11:41:58 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 11:41:58 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI项目课\student_management\logs\app.log
+2026-04-23 11:41:58 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI项目课\student_management\logs\error.log
+2026-04-23 11:42:03 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 11:42:03 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI项目课\student_management\logs\app.log
+2026-04-23 11:42:03 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI项目课\student_management\logs\error.log
+2026-04-23 11:42:09 - student_management.main - INFO - main.py:122 - 请求开始: GET /docs
+2026-04-23 11:42:09 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.00ms
+2026-04-23 11:42:09 - student_management.main - INFO - main.py:140 - 请求结束: GET /docs - 200 - 0.00ms
+2026-04-23 11:42:12 - student_management.main - INFO - main.py:122 - 请求开始: GET /openapi.json
+2026-04-23 11:42:12 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 103.54ms
+2026-04-23 11:42:12 - student_management.main - INFO - main.py:140 - 请求结束: GET /openapi.json - 200 - 103.54ms
+2026-04-23 11:42:36 - student_management.main - INFO - main.py:122 - 请求开始: POST /login/api_key
+2026-04-23 11:42:36 - student_management.request - WARNING - logger.py:293 - 请求: POST /login/api_key | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 401 | 耗时: 11.53ms
+2026-04-23 11:42:36 - student_management.main - INFO - main.py:140 - 请求结束: POST /login/api_key - 401 - 11.53ms
+2026-04-23 11:43:08 - student_management.main - INFO - main.py:122 - 请求开始: POST /login/login
+2026-04-23 11:43:08 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 291.49ms
+2026-04-23 11:43:08 - student_management.main - INFO - main.py:140 - 请求结束: POST /login/login - 200 - 291.49ms
+2026-04-23 11:43:32 - student_management.main - INFO - main.py:122 - 请求开始: POST /login/api_key
+2026-04-23 11:43:32 - student_management.request - WARNING - logger.py:293 - 请求: POST /login/api_key | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 401 | 耗时: 1.45ms
+2026-04-23 11:43:32 - student_management.main - INFO - main.py:140 - 请求结束: POST /login/api_key - 401 - 1.45ms
+2026-04-23 11:46:51 - student_management.main - INFO - main.py:122 - 请求开始: GET /docs
+2026-04-23 11:46:51 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.00ms
+2026-04-23 11:46:51 - student_management.main - INFO - main.py:140 - 请求结束: GET /docs - 200 - 0.00ms
+2026-04-23 11:46:51 - student_management.main - INFO - main.py:122 - 请求开始: GET /openapi.json
+2026-04-23 11:46:51 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.00ms
+2026-04-23 11:46:51 - student_management.main - INFO - main.py:140 - 请求结束: GET /openapi.json - 200 - 3.00ms
+2026-04-23 11:47:12 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 11:47:12 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI项目课\student_management\logs\app.log
+2026-04-23 11:47:12 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI项目课\student_management\logs\error.log
+2026-04-23 11:50:54 - student_management.main - INFO - main.py:122 - 请求开始: POST /login/login
+2026-04-23 11:50:54 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 450.58ms
+2026-04-23 11:50:54 - student_management.main - INFO - main.py:140 - 请求结束: POST /login/login - 200 - 450.58ms
+2026-04-23 11:52:01 - student_management.main - INFO - main.py:122 - 请求开始: POST /login/login
+2026-04-23 11:52:01 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 341.94ms
+2026-04-23 11:52:01 - student_management.main - INFO - main.py:140 - 请求结束: POST /login/login - 200 - 341.94ms
+2026-04-23 11:52:09 - student_management.main - INFO - main.py:122 - 请求开始: POST /login/api_key
+2026-04-23 11:52:09 - student_management.request - WARNING - logger.py:293 - 请求: POST /login/api_key | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 401 | 耗时: 2.05ms
+2026-04-23 11:52:09 - student_management.main - INFO - main.py:140 - 请求结束: POST /login/api_key - 401 - 2.05ms
+2026-04-23 11:52:26 - student_management.main - INFO - main.py:122 - 请求开始: POST /login/api_key
+2026-04-23 11:52:26 - student_management.request - WARNING - logger.py:293 - 请求: POST /login/api_key | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 401 | 耗时: 2.00ms
+2026-04-23 11:52:26 - student_management.main - INFO - main.py:140 - 请求结束: POST /login/api_key - 401 - 2.00ms
+2026-04-23 11:52:53 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 11:52:53 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI项目课\student_management\logs\app.log
+2026-04-23 11:52:53 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI项目课\student_management\logs\error.log
+2026-04-23 11:52:57 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 11:52:57 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI项目课\student_management\logs\app.log
+2026-04-23 11:52:57 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI项目课\student_management\logs\error.log
+2026-04-23 11:52:59 - student_management.main - INFO - main.py:122 - 请求开始: GET /docs
+2026-04-23 11:52:59 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.00ms
+2026-04-23 11:52:59 - student_management.main - INFO - main.py:140 - 请求结束: GET /docs - 200 - 0.00ms
+2026-04-23 11:52:59 - student_management.main - INFO - main.py:122 - 请求开始: GET /openapi.json
+2026-04-23 11:52:59 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 95.71ms
+2026-04-23 11:52:59 - student_management.main - INFO - main.py:140 - 请求结束: GET /openapi.json - 200 - 95.71ms
+2026-04-23 11:53:18 - student_management.main - INFO - main.py:122 - 请求开始: POST /login/login
+2026-04-23 11:53:18 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 368.74ms
+2026-04-23 11:53:18 - student_management.main - INFO - main.py:140 - 请求结束: POST /login/login - 200 - 368.74ms
+2026-04-23 11:53:34 - student_management.main - INFO - main.py:122 - 请求开始: POST /login/api_key
+2026-04-23 11:53:34 - student_management.request - WARNING - logger.py:293 - 请求: POST /login/api_key | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 401 | 耗时: 2.00ms
+2026-04-23 11:53:34 - student_management.main - INFO - main.py:140 - 请求结束: POST /login/api_key - 401 - 2.00ms
+2026-04-23 11:53:56 - student_management.main - INFO - main.py:122 - 请求开始: GET /frontend
+2026-04-23 11:53:56 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 51.12ms
+2026-04-23 11:53:56 - student_management.main - INFO - main.py:140 - 请求结束: GET /frontend - 200 - 51.12ms
+2026-04-23 11:53:56 - student_management.main - INFO - main.py:122 - 请求开始: GET /frontend
+2026-04-23 11:53:56 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 2.00ms
+2026-04-23 11:53:56 - student_management.main - INFO - main.py:140 - 请求结束: GET /frontend - 200 - 2.00ms
+2026-04-23 11:53:56 - student_management.main - INFO - main.py:122 - 请求开始: GET /frontend/css/style.css
+2026-04-23 11:53:56 - student_management.main - INFO - main.py:122 - 请求开始: GET /frontend/js/config.js
+2026-04-23 11:53:56 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/css/style.css | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.00ms
+2026-04-23 11:53:56 - student_management.main - INFO - main.py:140 - 请求结束: GET /frontend/css/style.css - 200 - 5.00ms
+2026-04-23 11:53:56 - student_management.main - INFO - main.py:122 - 请求开始: GET /frontend/js/app.js
+2026-04-23 11:53:56 - student_management.main - INFO - main.py:122 - 请求开始: GET /frontend/js/api.js
+2026-04-23 11:53:56 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/config.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 11.00ms
+2026-04-23 11:53:56 - student_management.main - INFO - main.py:140 - 请求结束: GET /frontend/js/config.js - 200 - 11.00ms
+2026-04-23 11:53:56 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/app.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 8.00ms
+2026-04-23 11:53:56 - student_management.main - INFO - main.py:140 - 请求结束: GET /frontend/js/app.js - 200 - 8.00ms
+2026-04-23 11:53:56 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/api.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 8.00ms
+2026-04-23 11:53:56 - student_management.main - INFO - main.py:140 - 请求结束: GET /frontend/js/api.js - 200 - 8.00ms
+2026-04-23 11:53:56 - student_management.main - INFO - main.py:122 - 请求开始: GET /classes/cls_query
+2026-04-23 11:53:56 - student_management.request - WARNING - logger.py:293 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 401 | 耗时: 2.00ms
+2026-04-23 11:53:56 - student_management.main - INFO - main.py:140 - 请求结束: GET /classes/cls_query - 401 - 2.00ms
+2026-04-23 11:53:57 - student_management.main - INFO - main.py:122 - 请求开始: GET /favicon.ico
+2026-04-23 11:53:57 - student_management.request - WARNING - logger.py:293 - 请求: GET /favicon.ico | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 404 | 耗时: 1.00ms
+2026-04-23 11:53:57 - student_management.main - INFO - main.py:140 - 请求结束: GET /favicon.ico - 404 - 1.00ms
+2026-04-23 11:54:02 - student_management.main - INFO - main.py:122 - 请求开始: POST /login/login
+2026-04-23 11:54:02 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 320.60ms
+2026-04-23 11:54:02 - student_management.main - INFO - main.py:140 - 请求结束: POST /login/login - 200 - 320.60ms
+2026-04-23 11:54:02 - student_management.main - INFO - main.py:122 - 请求开始: GET /classes/cls_query
+2026-04-23 11:54:02 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 7.63ms
+2026-04-23 11:54:02 - student_management.main - INFO - main.py:140 - 请求结束: GET /classes/cls_query - 200 - 7.63ms
+2026-04-23 11:54:07 - student_management.main - INFO - main.py:122 - 请求开始: GET /teachers/tc_query
+2026-04-23 11:54:07 - student_management.request - INFO - logger.py:295 - 请求: GET /teachers/tc_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 8.76ms
+2026-04-23 11:54:07 - student_management.main - INFO - main.py:140 - 请求结束: GET /teachers/tc_query - 200 - 8.76ms
+2026-04-23 11:54:07 - student_management.main - INFO - main.py:122 - 请求开始: POST /students/stu_query
+2026-04-23 11:54:07 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 7.52ms
+2026-04-23 11:54:07 - student_management.main - INFO - main.py:140 - 请求结束: POST /students/stu_query - 200 - 7.52ms
+2026-04-23 11:54:15 - student_management.main - INFO - main.py:122 - 请求开始: GET /teachers/tc_query
+2026-04-23 11:54:15 - student_management.request - INFO - logger.py:295 - 请求: GET /teachers/tc_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.00ms
+2026-04-23 11:54:15 - student_management.main - INFO - main.py:140 - 请求结束: GET /teachers/tc_query - 200 - 3.00ms
+2026-04-23 11:54:16 - student_management.main - INFO - main.py:122 - 请求开始: GET /classes/cls_query
+2026-04-23 11:54:16 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.00ms
+2026-04-23 11:54:16 - student_management.main - INFO - main.py:140 - 请求结束: GET /classes/cls_query - 200 - 3.00ms
+2026-04-23 11:54:18 - student_management.main - INFO - main.py:122 - 请求开始: GET /employment/emp_info
+2026-04-23 11:54:18 - student_management.request - INFO - logger.py:295 - 请求: GET /employment/emp_info | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 68.43ms
+2026-04-23 11:54:18 - student_management.main - INFO - main.py:140 - 请求结束: GET /employment/emp_info - 200 - 68.43ms
+2026-04-23 11:54:18 - student_management.main - INFO - main.py:122 - 请求开始: GET /employment/emp_info
+2026-04-23 11:54:18 - student_management.request - INFO - logger.py:295 - 请求: GET /employment/emp_info | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 12.62ms
+2026-04-23 11:54:18 - student_management.main - INFO - main.py:140 - 请求结束: GET /employment/emp_info - 200 - 12.62ms
+2026-04-23 11:54:19 - student_management.main - INFO - main.py:122 - 请求开始: GET /employment/emp_info
+2026-04-23 11:54:19 - student_management.request - INFO - logger.py:295 - 请求: GET /employment/emp_info | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 12.65ms
+2026-04-23 11:54:19 - student_management.main - INFO - main.py:140 - 请求结束: GET /employment/emp_info - 200 - 12.65ms
+2026-04-23 11:54:20 - student_management.main - INFO - main.py:122 - 请求开始: GET /employment/emp_info
+2026-04-23 11:54:20 - student_management.request - INFO - logger.py:295 - 请求: GET /employment/emp_info | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 11.82ms
+2026-04-23 11:54:20 - student_management.main - INFO - main.py:140 - 请求结束: GET /employment/emp_info - 200 - 11.82ms
+2026-04-23 11:54:26 - student_management.main - INFO - main.py:122 - 请求开始: GET /teachers/tc_query
+2026-04-23 11:54:26 - student_management.request - INFO - logger.py:295 - 请求: GET /teachers/tc_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.57ms
+2026-04-23 11:54:26 - student_management.main - INFO - main.py:140 - 请求结束: GET /teachers/tc_query - 200 - 3.57ms
+2026-04-23 11:54:26 - student_management.main - INFO - main.py:122 - 请求开始: POST /students/stu_query
+2026-04-23 11:54:26 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 10.88ms
+2026-04-23 11:54:26 - student_management.main - INFO - main.py:140 - 请求结束: POST /students/stu_query - 200 - 10.88ms
+2026-04-23 11:54:32 - student_management.main - INFO - main.py:122 - 请求开始: POST /login/login
+2026-04-23 11:54:33 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 255.49ms
+2026-04-23 11:54:33 - student_management.main - INFO - main.py:140 - 请求结束: POST /login/login - 200 - 255.49ms
+2026-04-23 11:54:33 - student_management.main - INFO - main.py:122 - 请求开始: GET /classes/cls_query
+2026-04-23 11:54:33 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.00ms
+2026-04-23 11:54:33 - student_management.main - INFO - main.py:140 - 请求结束: GET /classes/cls_query - 200 - 4.00ms
+2026-04-23 11:54:35 - student_management.main - INFO - main.py:122 - 请求开始: GET /classes/cls_query
+2026-04-23 11:54:35 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.00ms
+2026-04-23 11:54:35 - student_management.main - INFO - main.py:140 - 请求结束: GET /classes/cls_query - 200 - 3.00ms
+2026-04-23 11:54:36 - student_management.main - INFO - main.py:122 - 请求开始: POST /students/stu_query
+2026-04-23 11:54:36 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 6.00ms
+2026-04-23 11:54:36 - student_management.main - INFO - main.py:140 - 请求结束: POST /students/stu_query - 200 - 6.00ms
+2026-04-23 11:55:07 - student_management.main - INFO - main.py:122 - 请求开始: POST /students/stu_add
+2026-04-23 11:55:07 - student_management.request - WARNING - logger.py:293 - 请求: POST /students/stu_add | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 403 | 耗时: 4.00ms
+2026-04-23 11:55:07 - student_management.main - INFO - main.py:140 - 请求结束: POST /students/stu_add - 403 - 4.00ms
+2026-04-23 11:55:20 - student_management.main - INFO - main.py:122 - 请求开始: POST /students/stu_query
+2026-04-23 11:55:20 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.00ms
+2026-04-23 11:55:20 - student_management.main - INFO - main.py:140 - 请求结束: POST /students/stu_query - 200 - 5.00ms
+2026-04-23 11:55:23 - student_management.main - INFO - main.py:122 - 请求开始: POST /students/stu_query
+2026-04-23 11:55:23 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.99ms
+2026-04-23 11:55:23 - student_management.main - INFO - main.py:140 - 请求结束: POST /students/stu_query - 200 - 3.99ms
+2026-04-23 11:55:25 - student_management.main - INFO - main.py:122 - 请求开始: POST /students/stu_query
+2026-04-23 11:55:25 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.00ms
+2026-04-23 11:55:25 - student_management.main - INFO - main.py:140 - 请求结束: POST /students/stu_query - 200 - 4.00ms
+2026-04-23 11:55:29 - student_management.main - INFO - main.py:122 - 请求开始: POST /students/stu_query
+2026-04-23 11:55:29 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.00ms
+2026-04-23 11:55:29 - student_management.main - INFO - main.py:140 - 请求结束: POST /students/stu_query - 200 - 4.00ms
+2026-04-23 11:55:37 - student_management.main - INFO - main.py:122 - 请求开始: GET /teachers/tc_query
+2026-04-23 11:55:37 - student_management.request - INFO - logger.py:295 - 请求: GET /teachers/tc_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.00ms
+2026-04-23 11:55:37 - student_management.main - INFO - main.py:140 - 请求结束: GET /teachers/tc_query - 200 - 4.00ms
+2026-04-23 11:55:38 - student_management.main - INFO - main.py:122 - 请求开始: GET /classes/cls_query
+2026-04-23 11:55:38 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.98ms
+2026-04-23 11:55:38 - student_management.main - INFO - main.py:140 - 请求结束: GET /classes/cls_query - 200 - 4.98ms
+2026-04-23 11:55:45 - student_management.main - INFO - main.py:122 - 请求开始: POST /ai/text2sql
+2026-04-23 11:55:48 - student_management.services.text2sql_service - INFO - text2sql_service.py:181 - 生成的SQL: SELECT s.name, sc.score
+FROM student s
+JOIN score sc ON s.stu_id = sc.stu_id
+WHERE sc.score > 90 AND s.is_deleted = 0 AND sc.is_deleted = 0;
+2026-04-23 11:55:48 - student_management.request - INFO - logger.py:295 - 请求: POST /ai/text2sql | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3658.88ms
+2026-04-23 11:55:48 - student_management.main - INFO - main.py:140 - 请求结束: POST /ai/text2sql - 200 - 3658.88ms
+2026-04-23 11:55:48 - student_management.main - INFO - main.py:122 - 请求开始: POST /ai/text2sql
+2026-04-23 11:55:50 - student_management.services.text2sql_service - INFO - text2sql_service.py:181 - 生成的SQL: SELECT s.name, sc.score
+FROM student s
+JOIN score sc ON s.stu_id = sc.stu_id
+WHERE sc.score > 90 AND s.is_deleted = 0 AND sc.is_deleted = 0;
+2026-04-23 11:55:50 - student_management.request - INFO - logger.py:295 - 请求: POST /ai/text2sql | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 1927.84ms
+2026-04-23 11:55:50 - student_management.main - INFO - main.py:140 - 请求结束: POST /ai/text2sql - 200 - 1927.84ms
+2026-04-23 11:56:01 - student_management.main - INFO - main.py:122 - 请求开始: GET /classes/cls_query
+2026-04-23 11:56:01 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.85ms
+2026-04-23 11:56:01 - student_management.main - INFO - main.py:140 - 请求结束: GET /classes/cls_query - 200 - 4.85ms
+2026-04-23 11:56:02 - student_management.main - INFO - main.py:122 - 请求开始: GET /teachers/tc_query
+2026-04-23 11:56:02 - student_management.request - INFO - logger.py:295 - 请求: GET /teachers/tc_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.00ms
+2026-04-23 11:56:02 - student_management.main - INFO - main.py:140 - 请求结束: GET /teachers/tc_query - 200 - 4.00ms
+2026-04-23 11:56:03 - student_management.main - INFO - main.py:122 - 请求开始: POST /students/stu_query
+2026-04-23 11:56:03 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 7.00ms
+2026-04-23 11:56:03 - student_management.main - INFO - main.py:140 - 请求结束: POST /students/stu_query - 200 - 7.00ms
+2026-04-23 12:06:39 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 12:06:39 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI项目课\student_management\logs\app.log
+2026-04-23 12:06:39 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI项目课\student_management\logs\error.log
+2026-04-23 12:08:13 - student_management.main - INFO - main.py:122 - 请求开始: GET /docs
+2026-04-23 12:08:13 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 1.00ms
+2026-04-23 12:08:13 - student_management.main - INFO - main.py:140 - 请求结束: GET /docs - 200 - 1.00ms
+2026-04-23 12:08:13 - student_management.main - INFO - main.py:122 - 请求开始: GET /docs
+2026-04-23 12:08:13 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 1.00ms
+2026-04-23 12:08:13 - student_management.main - INFO - main.py:140 - 请求结束: GET /docs - 200 - 1.00ms
+2026-04-23 12:08:13 - student_management.main - INFO - main.py:122 - 请求开始: GET /openapi.json
+2026-04-23 12:08:13 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 2.99ms
+2026-04-23 12:08:13 - student_management.main - INFO - main.py:140 - 请求结束: GET /openapi.json - 200 - 2.99ms
+2026-04-23 12:08:15 - student_management.main - INFO - main.py:122 - 请求开始: GET /docs
+2026-04-23 12:08:15 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.00ms
+2026-04-23 12:08:15 - student_management.main - INFO - main.py:140 - 请求结束: GET /docs - 200 - 0.00ms
+2026-04-23 12:08:15 - student_management.main - INFO - main.py:122 - 请求开始: GET /openapi.json
+2026-04-23 12:08:15 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.00ms
+2026-04-23 12:08:15 - student_management.main - INFO - main.py:140 - 请求结束: GET /openapi.json - 200 - 3.00ms
+2026-04-23 12:08:25 - student_management.main - INFO - main.py:122 - 请求开始: GET /docs
+2026-04-23 12:08:25 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.99ms
+2026-04-23 12:08:25 - student_management.main - INFO - main.py:140 - 请求结束: GET /docs - 200 - 0.99ms
+2026-04-23 12:08:25 - student_management.main - INFO - main.py:122 - 请求开始: GET /openapi.json
+2026-04-23 12:08:25 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.22ms
+2026-04-23 12:08:25 - student_management.main - INFO - main.py:140 - 请求结束: GET /openapi.json - 200 - 3.22ms
+2026-04-23 12:08:58 - student_management.main - INFO - main.py:122 - 请求开始: GET /docs
+2026-04-23 12:08:58 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.00ms
+2026-04-23 12:08:58 - student_management.main - INFO - main.py:140 - 请求结束: GET /docs - 200 - 0.00ms
+2026-04-23 12:08:58 - student_management.main - INFO - main.py:122 - 请求开始: GET /openapi.json
+2026-04-23 12:08:58 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 2.00ms
+2026-04-23 12:08:58 - student_management.main - INFO - main.py:140 - 请求结束: GET /openapi.json - 200 - 2.00ms
+2026-04-23 12:09:21 - student_management.main - INFO - main.py:122 - 请求开始: POST /login/login
+2026-04-23 12:09:21 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 319.20ms
+2026-04-23 12:09:21 - student_management.main - INFO - main.py:140 - 请求结束: POST /login/login - 200 - 319.20ms
+2026-04-23 12:12:58 - student_management.main - INFO - main.py:122 - 请求开始: GET /docs
+2026-04-23 12:12:58 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 1.24ms
+2026-04-23 12:12:58 - student_management.main - INFO - main.py:140 - 请求结束: GET /docs - 200 - 1.24ms
+2026-04-23 12:12:58 - student_management.main - INFO - main.py:122 - 请求开始: GET /openapi.json
+2026-04-23 12:12:58 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.00ms
+2026-04-23 12:12:58 - student_management.main - INFO - main.py:140 - 请求结束: GET /openapi.json - 200 - 3.00ms
+2026-04-23 12:13:16 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 12:13:16 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI项目课\student_management\logs\app.log
+2026-04-23 12:13:16 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI项目课\student_management\logs\error.log
+2026-04-23 12:13:41 - student_management.main - INFO - main.py:160 - 请求开始: GET /docs
+2026-04-23 12:13:41 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 1.00ms
+2026-04-23 12:13:41 - student_management.main - INFO - main.py:178 - 请求结束: GET /docs - 200 - 1.00ms
+2026-04-23 12:13:41 - student_management.main - INFO - main.py:160 - 请求开始: GET /openapi.json
+2026-04-23 12:13:41 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 202.22ms
+2026-04-23 12:13:41 - student_management.main - INFO - main.py:178 - 请求结束: GET /openapi.json - 200 - 202.22ms
+2026-04-23 12:14:02 - student_management.main - INFO - main.py:160 - 请求开始: GET /docs
+2026-04-23 12:14:02 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.00ms
+2026-04-23 12:14:02 - student_management.main - INFO - main.py:178 - 请求结束: GET /docs - 200 - 0.00ms
+2026-04-23 12:14:02 - student_management.main - INFO - main.py:160 - 请求开始: GET /openapi.json
+2026-04-23 12:14:02 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.00ms
+2026-04-23 12:14:02 - student_management.main - INFO - main.py:178 - 请求结束: GET /openapi.json - 200 - 3.00ms
+2026-04-23 12:14:03 - student_management.main - INFO - main.py:160 - 请求开始: GET /docs
+2026-04-23 12:14:03 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.00ms
+2026-04-23 12:14:03 - student_management.main - INFO - main.py:178 - 请求结束: GET /docs - 200 - 0.00ms
+2026-04-23 12:14:03 - student_management.main - INFO - main.py:160 - 请求开始: GET /openapi.json
+2026-04-23 12:14:03 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 2.00ms
+2026-04-23 12:14:03 - student_management.main - INFO - main.py:178 - 请求结束: GET /openapi.json - 200 - 2.00ms
+2026-04-23 12:14:03 - student_management.main - INFO - main.py:160 - 请求开始: GET /docs
+2026-04-23 12:14:03 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 1.00ms
+2026-04-23 12:14:03 - student_management.main - INFO - main.py:178 - 请求结束: GET /docs - 200 - 1.00ms
+2026-04-23 12:14:04 - student_management.main - INFO - main.py:160 - 请求开始: GET /openapi.json
+2026-04-23 12:14:04 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.00ms
+2026-04-23 12:14:04 - student_management.main - INFO - main.py:178 - 请求结束: GET /openapi.json - 200 - 3.00ms
+2026-04-23 12:14:04 - student_management.main - INFO - main.py:160 - 请求开始: GET /docs
+2026-04-23 12:14:04 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.00ms
+2026-04-23 12:14:04 - student_management.main - INFO - main.py:178 - 请求结束: GET /docs - 200 - 0.00ms
+2026-04-23 12:14:04 - student_management.main - INFO - main.py:160 - 请求开始: GET /openapi.json
+2026-04-23 12:14:04 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 1.52ms
+2026-04-23 12:14:04 - student_management.main - INFO - main.py:178 - 请求结束: GET /openapi.json - 200 - 1.52ms
+2026-04-23 12:14:30 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 12:14:30 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI项目课\student_management\logs\app.log
+2026-04-23 12:14:30 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI项目课\student_management\logs\error.log
+2026-04-23 12:14:34 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 12:14:34 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI项目课\student_management\logs\app.log
+2026-04-23 12:14:34 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI项目课\student_management\logs\error.log
+2026-04-23 12:14:45 - student_management.main - INFO - main.py:160 - 请求开始: GET /docs
+2026-04-23 12:14:45 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.00ms
+2026-04-23 12:14:45 - student_management.main - INFO - main.py:178 - 请求结束: GET /docs - 200 - 0.00ms
+2026-04-23 12:14:46 - student_management.main - INFO - main.py:160 - 请求开始: GET /openapi.json
+2026-04-23 12:14:46 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 2.09ms
+2026-04-23 12:14:46 - student_management.main - INFO - main.py:178 - 请求结束: GET /openapi.json - 200 - 2.09ms
+2026-04-23 12:14:47 - student_management.main - INFO - main.py:160 - 请求开始: GET /docs
+2026-04-23 12:14:47 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.00ms
+2026-04-23 12:14:47 - student_management.main - INFO - main.py:178 - 请求结束: GET /docs - 200 - 0.00ms
+2026-04-23 12:14:47 - student_management.main - INFO - main.py:160 - 请求开始: GET /openapi.json
+2026-04-23 12:14:47 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.00ms
+2026-04-23 12:14:47 - student_management.main - INFO - main.py:178 - 请求结束: GET /openapi.json - 200 - 3.00ms
+2026-04-23 12:14:47 - student_management.main - INFO - main.py:160 - 请求开始: GET /docs
+2026-04-23 12:14:47 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.00ms
+2026-04-23 12:14:47 - student_management.main - INFO - main.py:178 - 请求结束: GET /docs - 200 - 0.00ms
+2026-04-23 12:14:47 - student_management.main - INFO - main.py:160 - 请求开始: GET /openapi.json
+2026-04-23 12:14:47 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.00ms
+2026-04-23 12:14:47 - student_management.main - INFO - main.py:178 - 请求结束: GET /openapi.json - 200 - 3.00ms
+2026-04-23 12:14:48 - student_management.main - INFO - main.py:160 - 请求开始: GET /docs
+2026-04-23 12:14:48 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 1.00ms
+2026-04-23 12:14:48 - student_management.main - INFO - main.py:178 - 请求结束: GET /docs - 200 - 1.00ms
+2026-04-23 12:14:48 - student_management.main - INFO - main.py:160 - 请求开始: GET /openapi.json
+2026-04-23 12:14:48 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 2.00ms
+2026-04-23 12:14:48 - student_management.main - INFO - main.py:178 - 请求结束: GET /openapi.json - 200 - 2.00ms
+2026-04-23 12:15:13 - student_management.main - INFO - main.py:160 - 请求开始: GET /
+2026-04-23 12:15:13 - student_management.request - INFO - logger.py:295 - 请求: GET / | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.00ms
+2026-04-23 12:15:13 - student_management.main - INFO - main.py:178 - 请求结束: GET / - 200 - 0.00ms
+2026-04-23 12:15:23 - student_management.main - INFO - main.py:160 - 请求开始: GET /classes/cls_query
+2026-04-23 12:15:23 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 67.20ms
+2026-04-23 12:15:23 - student_management.main - INFO - main.py:178 - 请求结束: GET /classes/cls_query - 200 - 67.20ms
+2026-04-23 12:15:33 - student_management.main - INFO - main.py:160 - 请求开始: GET /docs
+2026-04-23 12:15:33 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 1.00ms
+2026-04-23 12:15:33 - student_management.main - INFO - main.py:178 - 请求结束: GET /docs - 200 - 1.00ms
+2026-04-23 12:15:33 - student_management.main - INFO - main.py:160 - 请求开始: GET /docs
+2026-04-23 12:15:33 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.00ms
+2026-04-23 12:15:33 - student_management.main - INFO - main.py:178 - 请求结束: GET /docs - 200 - 0.00ms
+2026-04-23 12:15:34 - student_management.main - INFO - main.py:160 - 请求开始: GET /openapi.json
+2026-04-23 12:15:34 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 2.99ms
+2026-04-23 12:15:34 - student_management.main - INFO - main.py:178 - 请求结束: GET /openapi.json - 200 - 2.99ms
+2026-04-23 12:22:33 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 12:22:33 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI项目课\student_management\logs\app.log
+2026-04-23 12:22:33 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI项目课\student_management\logs\error.log
+2026-04-23 12:26:15 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 12:26:15 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI项目课\student_management\logs\app.log
+2026-04-23 12:26:15 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI项目课\student_management\logs\error.log
+2026-04-23 12:26:19 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 12:26:19 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI项目课\student_management\logs\app.log
+2026-04-23 12:26:19 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI项目课\student_management\logs\error.log
+2026-04-23 12:26:23 - student_management.main - INFO - main.py:160 - 请求开始: GET /docs
+2026-04-23 12:26:23 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.00ms
+2026-04-23 12:26:23 - student_management.main - INFO - main.py:178 - 请求结束: GET /docs - 200 - 0.00ms
+2026-04-23 12:26:23 - student_management.main - INFO - main.py:160 - 请求开始: GET /openapi.json
+2026-04-23 12:26:23 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.05ms
+2026-04-23 12:26:23 - student_management.main - INFO - main.py:178 - 请求结束: GET /openapi.json - 200 - 3.05ms
+2026-04-23 12:26:48 - student_management.main - INFO - main.py:160 - 请求开始: GET /docs
+2026-04-23 12:26:48 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.00ms
+2026-04-23 12:26:48 - student_management.main - INFO - main.py:178 - 请求结束: GET /docs - 200 - 0.00ms
+2026-04-23 12:26:48 - student_management.main - INFO - main.py:160 - 请求开始: GET /openapi.json
+2026-04-23 12:26:48 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.01ms
+2026-04-23 12:26:48 - student_management.main - INFO - main.py:178 - 请求结束: GET /openapi.json - 200 - 3.01ms
+2026-04-23 14:04:16 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 14:04:16 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 14:04:16 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 14:04:18 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 14:04:18 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 14:04:18 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 14:04:29 - student_management.main - INFO - main.py:195 - 请求开始: GET /docs
+2026-04-23 14:04:29 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.40ms
+2026-04-23 14:04:29 - student_management.main - INFO - main.py:213 - 请求结束: GET /docs - 200 - 0.40ms
+2026-04-23 14:04:29 - student_management.main - INFO - main.py:195 - 请求开始: GET /openapi.json
+2026-04-23 14:04:29 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 167.42ms
+2026-04-23 14:04:29 - student_management.main - INFO - main.py:213 - 请求结束: GET /openapi.json - 200 - 167.42ms
+2026-04-23 14:04:43 - student_management.main - INFO - main.py:195 - 请求开始: POST /login/login
+2026-04-23 14:04:44 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 242.99ms
+2026-04-23 14:04:44 - student_management.main - INFO - main.py:213 - 请求结束: POST /login/login - 200 - 242.99ms
+2026-04-23 14:04:50 - student_management.main - INFO - main.py:195 - 请求开始: POST /login/api_key
+2026-04-23 14:04:50 - student_management.request - WARNING - logger.py:293 - 请求: POST /login/api_key | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 401 | 耗时: 2.02ms
+2026-04-23 14:04:50 - student_management.main - INFO - main.py:213 - 请求结束: POST /login/api_key - 401 - 2.02ms
+2026-04-23 14:04:57 - student_management.main - INFO - main.py:195 - 请求开始: POST /login/api_key
+2026-04-23 14:04:57 - student_management.request - WARNING - logger.py:293 - 请求: POST /login/api_key | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 401 | 耗时: 1.58ms
+2026-04-23 14:04:57 - student_management.main - INFO - main.py:213 - 请求结束: POST /login/api_key - 401 - 1.58ms
+2026-04-23 14:05:33 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/1
+2026-04-23 14:05:33 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/1 | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 19.92ms
+2026-04-23 14:05:33 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/1 - 200 - 19.92ms
+2026-04-23 14:08:15 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 14:08:15 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 14:08:15 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 14:08:18 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 14:08:18 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 14:08:18 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 14:08:22 - student_management.main - INFO - main.py:195 - 请求开始: POST /login/login
+2026-04-23 14:08:22 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 246.33ms
+2026-04-23 14:08:22 - student_management.main - INFO - main.py:213 - 请求结束: POST /login/login - 200 - 246.33ms
+2026-04-23 14:08:44 - student_management.main - INFO - main.py:195 - 请求开始: POST /login/api_key
+2026-04-23 14:08:44 - student_management.request - WARNING - logger.py:293 - 请求: POST /login/api_key | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 401 | 耗时: 1.82ms
+2026-04-23 14:08:44 - student_management.main - INFO - main.py:213 - 请求结束: POST /login/api_key - 401 - 1.82ms
+2026-04-23 14:09:03 - student_management.main - INFO - main.py:195 - 请求开始: POST /login/api_key
+2026-04-23 14:09:03 - student_management.request - WARNING - logger.py:293 - 请求: POST /login/api_key | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 401 | 耗时: 1.34ms
+2026-04-23 14:09:03 - student_management.main - INFO - main.py:213 - 请求结束: POST /login/api_key - 401 - 1.34ms
+2026-04-23 14:14:39 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 14:14:39 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 14:14:39 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 14:14:42 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 14:14:42 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 14:14:42 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 14:14:45 - student_management.main - INFO - main.py:195 - 请求开始: POST /login/api_key
+2026-04-23 14:14:45 - student_management.request - WARNING - logger.py:293 - 请求: POST /login/api_key | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 401 | 耗时: 2.82ms
+2026-04-23 14:14:45 - student_management.main - INFO - main.py:213 - 请求结束: POST /login/api_key - 401 - 2.82ms
+2026-04-23 14:19:49 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 14:19:49 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 14:19:49 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 14:19:52 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 14:19:52 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 14:19:52 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 14:20:23 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/cls_query
+2026-04-23 14:20:23 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 54.11ms
+2026-04-23 14:20:23 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/cls_query - 200 - 54.11ms
+2026-04-23 14:20:23 - student_management.main - INFO - main.py:195 - 请求开始: GET /favicon.ico
+2026-04-23 14:20:23 - student_management.request - WARNING - logger.py:293 - 请求: GET /favicon.ico | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 404 | 耗时: 0.68ms
+2026-04-23 14:20:23 - student_management.main - INFO - main.py:213 - 请求结束: GET /favicon.ico - 404 - 0.68ms
+2026-04-23 14:20:26 - student_management.main - INFO - main.py:195 - 请求开始: GET /teachers/tc_query
+2026-04-23 14:20:26 - student_management.request - INFO - logger.py:295 - 请求: GET /teachers/tc_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 17.22ms
+2026-04-23 14:20:26 - student_management.main - INFO - main.py:213 - 请求结束: GET /teachers/tc_query - 200 - 17.22ms
+2026-04-23 14:20:27 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/cls_query
+2026-04-23 14:20:27 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.79ms
+2026-04-23 14:20:27 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/cls_query - 200 - 3.79ms
+2026-04-23 14:20:27 - student_management.main - INFO - main.py:195 - 请求开始: GET /employment/emp_info
+2026-04-23 14:20:27 - student_management.request - INFO - logger.py:295 - 请求: GET /employment/emp_info | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 28.08ms
+2026-04-23 14:20:27 - student_management.main - INFO - main.py:213 - 请求结束: GET /employment/emp_info - 200 - 28.08ms
+2026-04-23 14:20:28 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/cls_query
+2026-04-23 14:20:28 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.79ms
+2026-04-23 14:20:28 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/cls_query - 200 - 3.79ms
+2026-04-23 14:20:29 - student_management.main - INFO - main.py:195 - 请求开始: POST /students/stu_query
+2026-04-23 14:20:29 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 8.68ms
+2026-04-23 14:20:29 - student_management.main - INFO - main.py:213 - 请求结束: POST /students/stu_query - 200 - 8.68ms
+2026-04-23 14:20:30 - student_management.main - INFO - main.py:195 - 请求开始: GET /teachers/tc_query
+2026-04-23 14:20:30 - student_management.request - INFO - logger.py:295 - 请求: GET /teachers/tc_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.01ms
+2026-04-23 14:20:30 - student_management.main - INFO - main.py:213 - 请求结束: GET /teachers/tc_query - 200 - 4.01ms
+2026-04-23 14:20:30 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/cls_query
+2026-04-23 14:20:30 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.06ms
+2026-04-23 14:20:30 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/cls_query - 200 - 4.06ms
+2026-04-23 14:20:31 - student_management.main - INFO - main.py:195 - 请求开始: GET /employment/emp_info
+2026-04-23 14:20:31 - student_management.request - INFO - logger.py:295 - 请求: GET /employment/emp_info | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 9.18ms
+2026-04-23 14:20:31 - student_management.main - INFO - main.py:213 - 请求结束: GET /employment/emp_info - 200 - 9.18ms
+2026-04-23 14:20:31 - student_management.main - INFO - main.py:195 - 请求开始: GET /employment/emp_info
+2026-04-23 14:20:31 - student_management.request - INFO - logger.py:295 - 请求: GET /employment/emp_info | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 8.82ms
+2026-04-23 14:20:31 - student_management.main - INFO - main.py:213 - 请求结束: GET /employment/emp_info - 200 - 8.82ms
+2026-04-23 14:20:32 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/cls_query
+2026-04-23 14:20:32 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.71ms
+2026-04-23 14:20:32 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/cls_query - 200 - 3.71ms
+2026-04-23 14:20:33 - student_management.main - INFO - main.py:195 - 请求开始: POST /students/stu_query
+2026-04-23 14:20:33 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.70ms
+2026-04-23 14:20:33 - student_management.main - INFO - main.py:213 - 请求结束: POST /students/stu_query - 200 - 5.70ms
+2026-04-23 14:20:34 - student_management.main - INFO - main.py:195 - 请求开始: GET /teachers/tc_query
+2026-04-23 14:20:34 - student_management.request - INFO - logger.py:295 - 请求: GET /teachers/tc_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.15ms
+2026-04-23 14:20:34 - student_management.main - INFO - main.py:213 - 请求结束: GET /teachers/tc_query - 200 - 4.15ms
+2026-04-23 14:20:34 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/cls_query
+2026-04-23 14:20:34 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.14ms
+2026-04-23 14:20:34 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/cls_query - 200 - 4.14ms
+2026-04-23 14:20:35 - student_management.main - INFO - main.py:195 - 请求开始: GET /employment/emp_info
+2026-04-23 14:20:35 - student_management.request - INFO - logger.py:295 - 请求: GET /employment/emp_info | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 9.16ms
+2026-04-23 14:20:35 - student_management.main - INFO - main.py:213 - 请求结束: GET /employment/emp_info - 200 - 9.16ms
+2026-04-23 14:25:31 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 14:25:31 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 14:25:31 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 14:25:34 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 14:25:34 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 14:25:34 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 14:28:04 - student_management.main - INFO - main.py:195 - 请求开始: GET /frontend
+2026-04-23 14:28:04 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 41.23ms
+2026-04-23 14:28:04 - student_management.main - INFO - main.py:213 - 请求结束: GET /frontend - 200 - 41.23ms
+2026-04-23 14:28:04 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/cls_query
+2026-04-23 14:28:04 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 82.01ms
+2026-04-23 14:28:04 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/cls_query - 200 - 82.01ms
+2026-04-23 14:28:14 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/cls_query
+2026-04-23 14:28:14 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.19ms
+2026-04-23 14:28:14 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/cls_query - 200 - 4.19ms
+2026-04-23 14:28:14 - student_management.main - INFO - main.py:195 - 请求开始: POST /students/stu_query
+2026-04-23 14:28:14 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 9.32ms
+2026-04-23 14:28:14 - student_management.main - INFO - main.py:213 - 请求结束: POST /students/stu_query - 200 - 9.32ms
+2026-04-23 14:29:04 - student_management.main - INFO - main.py:195 - 请求开始: POST /login/login
+2026-04-23 14:29:04 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 290.21ms
+2026-04-23 14:29:04 - student_management.main - INFO - main.py:213 - 请求结束: POST /login/login - 200 - 290.21ms
+2026-04-23 14:29:04 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/cls_query
+2026-04-23 14:29:04 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.77ms
+2026-04-23 14:29:04 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/cls_query - 200 - 5.77ms
+2026-04-23 14:31:06 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 14:31:06 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 14:31:06 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 14:31:10 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 14:31:10 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 14:31:10 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 14:31:11 - student_management.main - INFO - main.py:195 - 请求开始: GET /frontend
+2026-04-23 14:31:11 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 25.39ms
+2026-04-23 14:31:11 - student_management.main - INFO - main.py:213 - 请求结束: GET /frontend - 200 - 25.39ms
+2026-04-23 14:31:11 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/cls_query
+2026-04-23 14:31:11 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 74.75ms
+2026-04-23 14:31:11 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/cls_query - 200 - 74.75ms
+2026-04-23 14:31:30 - student_management.main - INFO - main.py:195 - 请求开始: POST /login/login
+2026-04-23 14:31:30 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 217.13ms
+2026-04-23 14:31:30 - student_management.main - INFO - main.py:213 - 请求结束: POST /login/login - 200 - 217.13ms
+2026-04-23 14:31:30 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/cls_query
+2026-04-23 14:31:31 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.86ms
+2026-04-23 14:31:31 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/cls_query - 200 - 4.86ms
+2026-04-23 14:31:37 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/cls_query
+2026-04-23 14:31:37 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.37ms
+2026-04-23 14:31:37 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/cls_query - 200 - 4.37ms
+2026-04-23 14:31:37 - student_management.main - INFO - main.py:195 - 请求开始: POST /students/stu_query
+2026-04-23 14:31:37 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 9.46ms
+2026-04-23 14:31:37 - student_management.main - INFO - main.py:213 - 请求结束: POST /students/stu_query - 200 - 9.46ms
+2026-04-23 14:32:13 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 14:32:13 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 14:32:13 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 14:32:15 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 14:32:15 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 14:32:15 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 14:32:17 - student_management.main - INFO - main.py:195 - 请求开始: GET /frontend
+2026-04-23 14:32:17 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 25.20ms
+2026-04-23 14:32:17 - student_management.main - INFO - main.py:213 - 请求结束: GET /frontend - 200 - 25.20ms
+2026-04-23 14:32:17 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/cls_query
+2026-04-23 14:32:17 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 54.28ms
+2026-04-23 14:32:17 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/cls_query - 200 - 54.28ms
+2026-04-23 14:32:22 - student_management.main - INFO - main.py:195 - 请求开始: GET /frontend
+2026-04-23 14:32:22 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.98ms
+2026-04-23 14:32:22 - student_management.main - INFO - main.py:213 - 请求结束: GET /frontend - 200 - 0.98ms
+2026-04-23 14:32:22 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/cls_query
+2026-04-23 14:32:22 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 6.24ms
+2026-04-23 14:32:22 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/cls_query - 200 - 6.24ms
+2026-04-23 14:33:13 - student_management.main - INFO - main.py:195 - 请求开始: POST /login/login
+2026-04-23 14:33:13 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 213.86ms
+2026-04-23 14:33:13 - student_management.main - INFO - main.py:213 - 请求结束: POST /login/login - 200 - 213.86ms
+2026-04-23 14:33:13 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/cls_query
+2026-04-23 14:33:13 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.42ms
+2026-04-23 14:33:13 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/cls_query - 200 - 5.42ms
+2026-04-23 14:33:16 - student_management.main - INFO - main.py:195 - 请求开始: GET /teachers/tc_query
+2026-04-23 14:33:16 - student_management.request - INFO - logger.py:295 - 请求: GET /teachers/tc_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 7.26ms
+2026-04-23 14:33:16 - student_management.main - INFO - main.py:213 - 请求结束: GET /teachers/tc_query - 200 - 7.26ms
+2026-04-23 14:33:16 - student_management.main - INFO - main.py:195 - 请求开始: POST /students/stu_query
+2026-04-23 14:33:16 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 8.80ms
+2026-04-23 14:33:16 - student_management.main - INFO - main.py:213 - 请求结束: POST /students/stu_query - 200 - 8.80ms
+2026-04-23 14:44:18 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 14:44:18 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 14:44:18 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 14:44:22 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 14:44:22 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 14:44:22 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 14:44:25 - student_management.main - INFO - main.py:195 - 请求开始: GET /frontend
+2026-04-23 14:44:25 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 46.91ms
+2026-04-23 14:44:25 - student_management.main - INFO - main.py:213 - 请求结束: GET /frontend - 200 - 46.91ms
+2026-04-23 14:44:25 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/cls_query
+2026-04-23 14:44:25 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 60.98ms
+2026-04-23 14:44:25 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/cls_query - 200 - 60.98ms
+2026-04-23 14:44:26 - student_management.main - INFO - main.py:195 - 请求开始: GET /teachers/tc_query
+2026-04-23 14:44:27 - student_management.request - INFO - logger.py:295 - 请求: GET /teachers/tc_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 48.00ms
+2026-04-23 14:44:27 - student_management.main - INFO - main.py:213 - 请求结束: GET /teachers/tc_query - 200 - 48.00ms
+2026-04-23 14:44:27 - student_management.main - INFO - main.py:195 - 请求开始: POST /students/stu_query
+2026-04-23 14:44:27 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 15.28ms
+2026-04-23 14:44:27 - student_management.main - INFO - main.py:213 - 请求结束: POST /students/stu_query - 200 - 15.28ms
+2026-04-23 14:44:29 - student_management.main - INFO - main.py:195 - 请求开始: GET /employment/emp_info
+2026-04-23 14:44:29 - student_management.request - INFO - logger.py:295 - 请求: GET /employment/emp_info | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 12.39ms
+2026-04-23 14:44:29 - student_management.main - INFO - main.py:213 - 请求结束: GET /employment/emp_info - 200 - 12.39ms
+2026-04-23 14:44:31 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/cls_query
+2026-04-23 14:44:31 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.89ms
+2026-04-23 14:44:31 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/cls_query - 200 - 3.89ms
+2026-04-23 14:44:33 - student_management.main - INFO - main.py:195 - 请求开始: GET /teachers/tc_query
+2026-04-23 14:44:33 - student_management.request - INFO - logger.py:295 - 请求: GET /teachers/tc_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.84ms
+2026-04-23 14:44:33 - student_management.main - INFO - main.py:213 - 请求结束: GET /teachers/tc_query - 200 - 3.84ms
+2026-04-23 14:44:33 - student_management.main - INFO - main.py:195 - 请求开始: POST /students/stu_query
+2026-04-23 14:44:33 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.55ms
+2026-04-23 14:44:33 - student_management.main - INFO - main.py:213 - 请求结束: POST /students/stu_query - 200 - 5.55ms
+2026-04-23 14:44:42 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/cls_query
+2026-04-23 14:44:42 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.90ms
+2026-04-23 14:44:42 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/cls_query - 200 - 3.90ms
+2026-04-23 14:44:49 - student_management.main - INFO - main.py:195 - 请求开始: POST /login/login
+2026-04-23 14:44:49 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 215.32ms
+2026-04-23 14:44:49 - student_management.main - INFO - main.py:213 - 请求结束: POST /login/login - 200 - 215.32ms
+2026-04-23 14:44:49 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/cls_query
+2026-04-23 14:44:49 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.53ms
+2026-04-23 14:44:49 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/cls_query - 200 - 4.53ms
+2026-04-23 14:51:55 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 14:51:55 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 14:51:55 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 14:51:58 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 14:51:58 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 14:51:58 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 14:52:14 - student_management.main - INFO - main.py:195 - 请求开始: GET /frontend
+2026-04-23 14:52:14 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 42.29ms
+2026-04-23 14:52:14 - student_management.main - INFO - main.py:213 - 请求结束: GET /frontend - 200 - 42.29ms
+2026-04-23 14:52:14 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/cls_query
+2026-04-23 14:52:14 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 72.14ms
+2026-04-23 14:52:14 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/cls_query - 200 - 72.14ms
+2026-04-23 14:52:18 - student_management.main - INFO - main.py:195 - 请求开始: GET /teachers/tc_query
+2026-04-23 14:52:18 - student_management.request - INFO - logger.py:295 - 请求: GET /teachers/tc_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 7.62ms
+2026-04-23 14:52:18 - student_management.main - INFO - main.py:213 - 请求结束: GET /teachers/tc_query - 200 - 7.62ms
+2026-04-23 14:52:19 - student_management.main - INFO - main.py:195 - 请求开始: POST /students/stu_query
+2026-04-23 14:52:19 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 8.84ms
+2026-04-23 14:52:19 - student_management.main - INFO - main.py:213 - 请求结束: POST /students/stu_query - 200 - 8.84ms
+2026-04-23 14:52:20 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/cls_query
+2026-04-23 14:52:20 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.88ms
+2026-04-23 14:52:20 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/cls_query - 200 - 3.88ms
+2026-04-23 14:52:21 - student_management.main - INFO - main.py:195 - 请求开始: GET /teachers/tc_query
+2026-04-23 14:52:21 - student_management.request - INFO - logger.py:295 - 请求: GET /teachers/tc_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.19ms
+2026-04-23 14:52:21 - student_management.main - INFO - main.py:213 - 请求结束: GET /teachers/tc_query - 200 - 4.19ms
+2026-04-23 14:52:22 - student_management.main - INFO - main.py:195 - 请求开始: POST /students/stu_query
+2026-04-23 14:52:22 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.68ms
+2026-04-23 14:52:22 - student_management.main - INFO - main.py:213 - 请求结束: POST /students/stu_query - 200 - 5.68ms
+2026-04-23 14:52:35 - student_management.main - INFO - main.py:195 - 请求开始: POST /login/login
+2026-04-23 14:52:35 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 215.80ms
+2026-04-23 14:52:35 - student_management.main - INFO - main.py:213 - 请求结束: POST /login/login - 200 - 215.80ms
+2026-04-23 14:52:35 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/cls_query
+2026-04-23 14:52:35 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.08ms
+2026-04-23 14:52:35 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/cls_query - 200 - 4.08ms
+2026-04-23 14:55:55 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 14:55:55 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 14:55:55 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 14:55:58 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 14:55:58 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 14:55:58 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 14:56:02 - student_management.main - INFO - main.py:195 - 请求开始: GET /docs
+2026-04-23 14:56:02 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.54ms
+2026-04-23 14:56:02 - student_management.main - INFO - main.py:213 - 请求结束: GET /docs - 200 - 0.54ms
+2026-04-23 14:56:02 - student_management.main - INFO - main.py:195 - 请求开始: GET /openapi.json
+2026-04-23 14:56:02 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 265.36ms
+2026-04-23 14:56:02 - student_management.main - INFO - main.py:213 - 请求结束: GET /openapi.json - 200 - 265.36ms
+2026-04-23 14:56:14 - student_management.main - INFO - main.py:195 - 请求开始: POST /login/login
+2026-04-23 14:56:14 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 255.91ms
+2026-04-23 14:56:14 - student_management.main - INFO - main.py:213 - 请求结束: POST /login/login - 200 - 255.91ms
+2026-04-23 14:56:31 - student_management.main - INFO - main.py:195 - 请求开始: GET /students/4
+2026-04-23 14:56:31 - student_management.request - INFO - logger.py:295 - 请求: GET /students/4 | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 10.06ms
+2026-04-23 14:56:31 - student_management.main - INFO - main.py:213 - 请求结束: GET /students/4 - 200 - 10.06ms
+2026-04-23 14:56:43 - student_management.main - INFO - main.py:195 - 请求开始: POST /login/api_key
+2026-04-23 14:56:43 - student_management.request - WARNING - logger.py:293 - 请求: POST /login/api_key | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 401 | 耗时: 2.27ms
+2026-04-23 14:56:43 - student_management.main - INFO - main.py:213 - 请求结束: POST /login/api_key - 401 - 2.27ms
+2026-04-23 14:57:00 - student_management.main - INFO - main.py:195 - 请求开始: POST /login/login
+2026-04-23 14:57:00 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 364.84ms
+2026-04-23 14:57:00 - student_management.main - INFO - main.py:213 - 请求结束: POST /login/login - 200 - 364.84ms
+2026-04-23 14:57:12 - student_management.main - INFO - main.py:195 - 请求开始: POST /login/api_key
+2026-04-23 14:57:12 - student_management.request - WARNING - logger.py:293 - 请求: POST /login/api_key | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 401 | 耗时: 1.67ms
+2026-04-23 14:57:12 - student_management.main - INFO - main.py:213 - 请求结束: POST /login/api_key - 401 - 1.67ms
+2026-04-23 14:57:32 - student_management.main - INFO - main.py:195 - 请求开始: POST /login/api_key
+2026-04-23 14:57:32 - student_management.request - WARNING - logger.py:293 - 请求: POST /login/api_key | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 401 | 耗时: 1.59ms
+2026-04-23 14:57:32 - student_management.main - INFO - main.py:213 - 请求结束: POST /login/api_key - 401 - 1.59ms
+2026-04-23 14:58:43 - student_management.main - INFO - main.py:195 - 请求开始: GET /frontend
+2026-04-23 14:58:43 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 27.04ms
+2026-04-23 14:58:43 - student_management.main - INFO - main.py:213 - 请求结束: GET /frontend - 200 - 27.04ms
+2026-04-23 14:58:43 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/cls_query
+2026-04-23 14:58:43 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 14.49ms
+2026-04-23 14:58:43 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/cls_query - 200 - 14.49ms
+2026-04-23 14:58:47 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/cls_query
+2026-04-23 14:58:47 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.87ms
+2026-04-23 14:58:47 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/cls_query - 200 - 3.87ms
+2026-04-23 14:58:47 - student_management.main - INFO - main.py:195 - 请求开始: POST /students/stu_query
+2026-04-23 14:58:47 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 8.09ms
+2026-04-23 14:58:47 - student_management.main - INFO - main.py:213 - 请求结束: POST /students/stu_query - 200 - 8.09ms
+2026-04-23 14:58:48 - student_management.main - INFO - main.py:195 - 请求开始: GET /teachers/tc_query
+2026-04-23 14:58:48 - student_management.request - INFO - logger.py:295 - 请求: GET /teachers/tc_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 7.02ms
+2026-04-23 14:58:48 - student_management.main - INFO - main.py:213 - 请求结束: GET /teachers/tc_query - 200 - 7.02ms
+2026-04-23 14:58:48 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/cls_query
+2026-04-23 14:58:48 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.96ms
+2026-04-23 14:58:48 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/cls_query - 200 - 3.96ms
+2026-04-23 14:58:48 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/cls_query
+2026-04-23 14:58:49 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.88ms
+2026-04-23 14:58:49 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/cls_query - 200 - 5.88ms
+2026-04-23 14:58:50 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/cls_query
+2026-04-23 14:58:50 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.28ms
+2026-04-23 14:58:50 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/cls_query - 200 - 4.28ms
+2026-04-23 14:58:51 - student_management.main - INFO - main.py:195 - 请求开始: GET /employment/emp_info
+2026-04-23 14:58:51 - student_management.request - INFO - logger.py:295 - 请求: GET /employment/emp_info | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 12.91ms
+2026-04-23 14:58:51 - student_management.main - INFO - main.py:213 - 请求结束: GET /employment/emp_info - 200 - 12.91ms
+2026-04-23 14:58:52 - student_management.main - INFO - main.py:195 - 请求开始: GET /employment/emp_info
+2026-04-23 14:58:52 - student_management.request - INFO - logger.py:295 - 请求: GET /employment/emp_info | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 9.00ms
+2026-04-23 14:58:52 - student_management.main - INFO - main.py:213 - 请求结束: GET /employment/emp_info - 200 - 9.00ms
+2026-04-23 14:58:52 - student_management.main - INFO - main.py:195 - 请求开始: GET /teachers/tc_query
+2026-04-23 14:58:52 - student_management.request - INFO - logger.py:295 - 请求: GET /teachers/tc_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.46ms
+2026-04-23 14:58:52 - student_management.main - INFO - main.py:213 - 请求结束: GET /teachers/tc_query - 200 - 4.46ms
+2026-04-23 14:58:53 - student_management.main - INFO - main.py:195 - 请求开始: POST /students/stu_query
+2026-04-23 14:58:53 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.52ms
+2026-04-23 14:58:53 - student_management.main - INFO - main.py:213 - 请求结束: POST /students/stu_query - 200 - 5.52ms
+2026-04-23 14:59:34 - student_management.main - INFO - main.py:195 - 请求开始: POST /login/api_key
+2026-04-23 14:59:34 - student_management.request - WARNING - logger.py:293 - 请求: POST /login/api_key | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 401 | 耗时: 1.72ms
+2026-04-23 14:59:34 - student_management.main - INFO - main.py:213 - 请求结束: POST /login/api_key - 401 - 1.72ms
+2026-04-23 15:00:05 - student_management.main - INFO - main.py:195 - 请求开始: POST /login/login
+2026-04-23 15:00:05 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 262.98ms
+2026-04-23 15:00:05 - student_management.main - INFO - main.py:213 - 请求结束: POST /login/login - 200 - 262.98ms
+2026-04-23 15:00:43 - student_management.main - INFO - main.py:195 - 请求开始: POST /login/login
+2026-04-23 15:00:43 - student_management.request - WARNING - logger.py:293 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 422 | 耗时: 2.89ms
+2026-04-23 15:00:43 - student_management.main - INFO - main.py:213 - 请求结束: POST /login/login - 422 - 2.89ms
+2026-04-23 15:00:48 - student_management.main - INFO - main.py:195 - 请求开始: POST /login/login
+2026-04-23 15:00:48 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 316.04ms
+2026-04-23 15:00:48 - student_management.main - INFO - main.py:213 - 请求结束: POST /login/login - 200 - 316.04ms
+2026-04-23 15:01:10 - student_management.main - INFO - main.py:195 - 请求开始: POST /login/api_key
+2026-04-23 15:01:10 - student_management.request - WARNING - logger.py:293 - 请求: POST /login/api_key | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 401 | 耗时: 1.68ms
+2026-04-23 15:01:10 - student_management.main - INFO - main.py:213 - 请求结束: POST /login/api_key - 401 - 1.68ms
+2026-04-23 15:10:42 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 15:10:42 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 15:10:42 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 15:10:45 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 15:10:45 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 15:10:45 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 15:10:47 - student_management.main - INFO - main.py:195 - 请求开始: GET /docs
+2026-04-23 15:10:47 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.47ms
+2026-04-23 15:10:47 - student_management.main - INFO - main.py:213 - 请求结束: GET /docs - 200 - 0.47ms
+2026-04-23 15:10:47 - student_management.main - INFO - main.py:195 - 请求开始: GET /openapi.json
+2026-04-23 15:10:48 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 261.77ms
+2026-04-23 15:10:48 - student_management.main - INFO - main.py:213 - 请求结束: GET /openapi.json - 200 - 261.77ms
+2026-04-23 15:11:03 - student_management.main - INFO - main.py:195 - 请求开始: POST /login/login
+2026-04-23 15:11:03 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 298.65ms
+2026-04-23 15:11:03 - student_management.main - INFO - main.py:213 - 请求结束: POST /login/login - 200 - 298.65ms
+2026-04-23 15:11:23 - student_management.main - INFO - main.py:195 - 请求开始: POST /login/api_key
+2026-04-23 15:11:23 - student_management.request - INFO - logger.py:295 - 请求: POST /login/api_key | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 23.91ms
+2026-04-23 15:11:23 - student_management.main - INFO - main.py:213 - 请求结束: POST /login/api_key - 200 - 23.91ms
+2026-04-23 15:15:58 - student_management.main - INFO - main.py:195 - 请求开始: GET /frontend
+2026-04-23 15:15:58 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 31.00ms
+2026-04-23 15:15:58 - student_management.main - INFO - main.py:213 - 请求结束: GET /frontend - 200 - 31.00ms
+2026-04-23 15:15:58 - student_management.main - INFO - main.py:195 - 请求开始: GET /classes/cls_query
+2026-04-23 15:15:58 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 10.35ms
+2026-04-23 15:15:58 - student_management.main - INFO - main.py:213 - 请求结束: GET /classes/cls_query - 200 - 10.35ms
+2026-04-23 15:24:32 - student_management.main - INFO - main.py:195 - 请求开始: POST /ai/text2sql
+2026-04-23 15:24:32 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 192.168.184.1 | 用户: 匿名 | 状态: 401 | 耗时: 3.06ms
+2026-04-23 15:24:32 - student_management.main - INFO - main.py:213 - 请求结束: POST /ai/text2sql - 401 - 3.06ms
+2026-04-23 15:24:32 - student_management.main - INFO - main.py:195 - 请求开始: POST /ai/text2sql
+2026-04-23 15:24:32 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 192.168.184.1 | 用户: 匿名 | 状态: 401 | 耗时: 1.83ms
+2026-04-23 15:24:32 - student_management.main - INFO - main.py:213 - 请求结束: POST /ai/text2sql - 401 - 1.83ms
+2026-04-23 15:24:33 - student_management.main - INFO - main.py:195 - 请求开始: POST /ai/text2sql
+2026-04-23 15:24:33 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 192.168.184.1 | 用户: 匿名 | 状态: 401 | 耗时: 1.80ms
+2026-04-23 15:24:33 - student_management.main - INFO - main.py:213 - 请求结束: POST /ai/text2sql - 401 - 1.80ms
+2026-04-23 15:24:33 - student_management.main - INFO - main.py:195 - 请求开始: POST /ai/text2sql
+2026-04-23 15:24:33 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 192.168.184.1 | 用户: 匿名 | 状态: 401 | 耗时: 4.98ms
+2026-04-23 15:24:33 - student_management.main - INFO - main.py:213 - 请求结束: POST /ai/text2sql - 401 - 4.98ms
+2026-04-23 15:29:12 - student_management.main - INFO - main.py:195 - 请求开始: GET /docs
+2026-04-23 15:29:12 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.69ms
+2026-04-23 15:29:12 - student_management.main - INFO - main.py:213 - 请求结束: GET /docs - 200 - 0.69ms
+2026-04-23 15:29:12 - student_management.main - INFO - main.py:195 - 请求开始: GET /openapi.json
+2026-04-23 15:29:12 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.08ms
+2026-04-23 15:29:12 - student_management.main - INFO - main.py:213 - 请求结束: GET /openapi.json - 200 - 3.08ms
+2026-04-23 15:33:24 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 15:33:24 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 15:33:24 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 15:33:28 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 15:33:28 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 15:33:28 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 15:33:35 - student_management.main - INFO - main.py:195 - 请求开始: POST /ai/text2sql
+2026-04-23 15:33:35 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 172.18.0.9 | 用户: 匿名 | 状态: 401 | 耗时: 3.08ms
+2026-04-23 15:33:35 - student_management.main - INFO - main.py:213 - 请求结束: POST /ai/text2sql - 401 - 3.08ms
+2026-04-23 15:33:35 - student_management.main - INFO - main.py:195 - 请求开始: POST /ai/text2sql
+2026-04-23 15:33:35 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 172.18.0.9 | 用户: 匿名 | 状态: 401 | 耗时: 1.63ms
+2026-04-23 15:33:35 - student_management.main - INFO - main.py:213 - 请求结束: POST /ai/text2sql - 401 - 1.63ms
+2026-04-23 15:33:35 - student_management.main - INFO - main.py:195 - 请求开始: POST /ai/text2sql
+2026-04-23 15:33:35 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 172.18.0.9 | 用户: 匿名 | 状态: 401 | 耗时: 2.59ms
+2026-04-23 15:33:35 - student_management.main - INFO - main.py:213 - 请求结束: POST /ai/text2sql - 401 - 2.59ms
+2026-04-23 15:33:35 - student_management.main - INFO - main.py:195 - 请求开始: POST /ai/text2sql
+2026-04-23 15:33:35 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 172.18.0.9 | 用户: 匿名 | 状态: 401 | 耗时: 2.17ms
+2026-04-23 15:33:35 - student_management.main - INFO - main.py:213 - 请求结束: POST /ai/text2sql - 401 - 2.17ms
+2026-04-23 15:35:04 - student_management.main - INFO - main.py:195 - 请求开始: POST /ai/text2sql
+2026-04-23 15:35:04 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 172.18.0.9 | 用户: 匿名 | 状态: 401 | 耗时: 1.62ms
+2026-04-23 15:35:04 - student_management.main - INFO - main.py:213 - 请求结束: POST /ai/text2sql - 401 - 1.62ms
+2026-04-23 15:35:04 - student_management.main - INFO - main.py:195 - 请求开始: POST /ai/text2sql
+2026-04-23 15:35:04 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 172.18.0.9 | 用户: 匿名 | 状态: 401 | 耗时: 1.57ms
+2026-04-23 15:35:04 - student_management.main - INFO - main.py:213 - 请求结束: POST /ai/text2sql - 401 - 1.57ms
+2026-04-23 15:35:04 - student_management.main - INFO - main.py:195 - 请求开始: POST /ai/text2sql
+2026-04-23 15:35:04 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 172.18.0.9 | 用户: 匿名 | 状态: 401 | 耗时: 2.07ms
+2026-04-23 15:35:04 - student_management.main - INFO - main.py:213 - 请求结束: POST /ai/text2sql - 401 - 2.07ms
+2026-04-23 15:35:04 - student_management.main - INFO - main.py:195 - 请求开始: POST /ai/text2sql
+2026-04-23 15:35:04 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 172.18.0.9 | 用户: 匿名 | 状态: 401 | 耗时: 1.43ms
+2026-04-23 15:35:04 - student_management.main - INFO - main.py:213 - 请求结束: POST /ai/text2sql - 401 - 1.43ms
+2026-04-23 15:38:03 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 15:38:03 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 15:38:03 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 15:38:09 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 15:38:09 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 15:38:09 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 15:38:14 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 15:38:14 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 15:38:14 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 15:38:19 - student_management.main - INFO - main.py:206 - 请求开始: POST /ai/text2sql
+2026-04-23 15:38:19 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 172.18.0.9 | 用户: 匿名 | 状态: 401 | 耗时: 2.72ms
+2026-04-23 15:38:19 - student_management.main - INFO - main.py:224 - 请求结束: POST /ai/text2sql - 401 - 2.72ms
+2026-04-23 15:38:19 - student_management.main - INFO - main.py:206 - 请求开始: POST /ai/text2sql
+2026-04-23 15:38:19 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 172.18.0.9 | 用户: 匿名 | 状态: 401 | 耗时: 1.73ms
+2026-04-23 15:38:19 - student_management.main - INFO - main.py:224 - 请求结束: POST /ai/text2sql - 401 - 1.73ms
+2026-04-23 15:38:19 - student_management.main - INFO - main.py:206 - 请求开始: POST /ai/text2sql
+2026-04-23 15:38:19 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 172.18.0.9 | 用户: 匿名 | 状态: 401 | 耗时: 1.50ms
+2026-04-23 15:38:19 - student_management.main - INFO - main.py:224 - 请求结束: POST /ai/text2sql - 401 - 1.50ms
+2026-04-23 15:38:19 - student_management.main - INFO - main.py:206 - 请求开始: POST /ai/text2sql
+2026-04-23 15:38:19 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 172.18.0.9 | 用户: 匿名 | 状态: 401 | 耗时: 1.72ms
+2026-04-23 15:38:19 - student_management.main - INFO - main.py:224 - 请求结束: POST /ai/text2sql - 401 - 1.72ms
+2026-04-23 15:39:32 - student_management.main - INFO - main.py:206 - 请求开始: POST /ai/text2sql
+2026-04-23 15:39:32 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 172.18.0.9 | 用户: 匿名 | 状态: 401 | 耗时: 2.18ms
+2026-04-23 15:39:32 - student_management.main - INFO - main.py:224 - 请求结束: POST /ai/text2sql - 401 - 2.18ms
+2026-04-23 15:39:32 - student_management.main - INFO - main.py:206 - 请求开始: POST /ai/text2sql
+2026-04-23 15:39:32 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 172.18.0.9 | 用户: 匿名 | 状态: 401 | 耗时: 1.23ms
+2026-04-23 15:39:32 - student_management.main - INFO - main.py:224 - 请求结束: POST /ai/text2sql - 401 - 1.23ms
+2026-04-23 15:39:32 - student_management.main - INFO - main.py:206 - 请求开始: POST /ai/text2sql
+2026-04-23 15:39:32 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 172.18.0.9 | 用户: 匿名 | 状态: 401 | 耗时: 1.30ms
+2026-04-23 15:39:32 - student_management.main - INFO - main.py:224 - 请求结束: POST /ai/text2sql - 401 - 1.30ms
+2026-04-23 15:39:32 - student_management.main - INFO - main.py:206 - 请求开始: POST /ai/text2sql
+2026-04-23 15:39:32 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 172.18.0.9 | 用户: 匿名 | 状态: 401 | 耗时: 1.64ms
+2026-04-23 15:39:32 - student_management.main - INFO - main.py:224 - 请求结束: POST /ai/text2sql - 401 - 1.64ms
+2026-04-23 16:15:05 - student_management.main - INFO - main.py:206 - 请求开始: POST /ai/text2sql
+2026-04-23 16:15:05 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 172.18.0.9 | 用户: 匿名 | 状态: 401 | 耗时: 1.21ms
+2026-04-23 16:15:05 - student_management.main - INFO - main.py:224 - 请求结束: POST /ai/text2sql - 401 - 1.21ms
+2026-04-23 16:15:05 - student_management.main - INFO - main.py:206 - 请求开始: POST /ai/text2sql
+2026-04-23 16:15:05 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 172.18.0.9 | 用户: 匿名 | 状态: 401 | 耗时: 3.26ms
+2026-04-23 16:15:05 - student_management.main - INFO - main.py:224 - 请求结束: POST /ai/text2sql - 401 - 3.26ms
+2026-04-23 16:15:05 - student_management.main - INFO - main.py:206 - 请求开始: POST /ai/text2sql
+2026-04-23 16:15:05 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 172.18.0.9 | 用户: 匿名 | 状态: 401 | 耗时: 1.47ms
+2026-04-23 16:15:05 - student_management.main - INFO - main.py:224 - 请求结束: POST /ai/text2sql - 401 - 1.47ms
+2026-04-23 16:15:05 - student_management.main - INFO - main.py:206 - 请求开始: POST /ai/text2sql
+2026-04-23 16:15:05 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 172.18.0.9 | 用户: 匿名 | 状态: 401 | 耗时: 1.40ms
+2026-04-23 16:15:05 - student_management.main - INFO - main.py:224 - 请求结束: POST /ai/text2sql - 401 - 1.40ms
+2026-04-23 16:25:23 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 16:25:23 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 16:25:23 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 16:25:29 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 16:25:29 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 16:25:29 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 16:26:47 - student_management.main - INFO - main.py:218 - 请求开始: POST /ai/text2sql
+2026-04-23 16:26:47 - student_management.services.ai - INFO - __init__.py:72 - Text2SQL请求 - 用户: api_user, 角色: teacher
+2026-04-23 16:26:51 - student_management.services.text2sql_service - INFO - text2sql_service.py:181 - 生成的SQL: SELECT s.name, AVG(sc.score) AS avg_score, e.salary, e.company
+FROM student s
+JOIN score sc ON s.stu_id = sc.stu_id
+JOIN employment e ON s.stu_id = e.stu_id
+WHERE s.is_deleted = 0 AND sc.is_deleted = 0 AND e.is_deleted = 0
+GROUP BY s.stu_id, s.name, e.salary, e.company
+HAVING AVG(sc.score) > 70 AND e.salary > 20000
+2026-04-23 16:26:51 - student_management.request - INFO - logger.py:295 - 请求: POST /ai/text2sql | 客户端: 192.168.222.1 | 用户: 匿名 | 状态: 200 | 耗时: 4044.58ms
+2026-04-23 16:26:51 - student_management.main - INFO - main.py:236 - 请求结束: POST /ai/text2sql - 200 - 4044.58ms
+2026-04-23 16:27:02 - student_management.main - INFO - main.py:218 - 请求开始: GET /docs
+2026-04-23 16:27:02 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.50ms
+2026-04-23 16:27:02 - student_management.main - INFO - main.py:236 - 请求结束: GET /docs - 200 - 0.50ms
+2026-04-23 16:27:02 - student_management.main - INFO - main.py:218 - 请求开始: GET /openapi.json
+2026-04-23 16:27:03 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 303.11ms
+2026-04-23 16:27:03 - student_management.main - INFO - main.py:236 - 请求结束: GET /openapi.json - 200 - 303.11ms
+2026-04-23 16:27:11 - student_management.main - INFO - main.py:218 - 请求开始: POST /login/login
+2026-04-23 16:27:12 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 370.44ms
+2026-04-23 16:27:12 - student_management.main - INFO - main.py:236 - 请求结束: POST /login/login - 200 - 370.44ms
+2026-04-23 17:45:09 - student_management.main - INFO - main.py:218 - 请求开始: POST /login/register
+2026-04-23 17:45:09 - student_management.request - INFO - logger.py:295 - 请求: POST /login/register | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 321.86ms
+2026-04-23 17:45:09 - student_management.main - INFO - main.py:236 - 请求结束: POST /login/register - 200 - 321.86ms
+2026-04-23 17:45:23 - student_management.main - INFO - main.py:218 - 请求开始: GET /students/4
+2026-04-23 17:45:23 - student_management.request - WARNING - logger.py:293 - 请求: GET /students/4 | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 401 | 耗时: 1.74ms
+2026-04-23 17:45:23 - student_management.main - INFO - main.py:236 - 请求结束: GET /students/4 - 401 - 1.74ms
+2026-04-23 17:45:44 - student_management.main - INFO - main.py:218 - 请求开始: POST /login/login
+2026-04-23 17:45:44 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.71ms
+2026-04-23 17:45:44 - student_management.main - INFO - main.py:236 - 请求结束: POST /login/login - 200 - 3.71ms
+2026-04-23 17:45:58 - student_management.main - INFO - main.py:218 - 请求开始: GET /students/4
+2026-04-23 17:45:58 - student_management.request - WARNING - logger.py:293 - 请求: GET /students/4 | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 401 | 耗时: 0.94ms
+2026-04-23 17:45:58 - student_management.main - INFO - main.py:236 - 请求结束: GET /students/4 - 401 - 0.94ms
+2026-04-23 17:50:05 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 17:50:05 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 17:50:05 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 17:50:08 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 17:50:08 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 17:50:08 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 17:50:13 - student_management.main - INFO - main.py:204 - 请求开始: GET /docs
+2026-04-23 17:50:13 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.59ms
+2026-04-23 17:50:13 - student_management.main - INFO - main.py:222 - 请求结束: GET /docs - 200 - 0.59ms
+2026-04-23 17:50:14 - student_management.main - INFO - main.py:204 - 请求开始: GET /openapi.json
+2026-04-23 17:50:14 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 273.91ms
+2026-04-23 17:50:14 - student_management.main - INFO - main.py:222 - 请求结束: GET /openapi.json - 200 - 273.91ms
+2026-04-23 17:50:45 - student_management.main - INFO - main.py:204 - 请求开始: GET /students/
+2026-04-23 17:50:45 - student_management.request - WARNING - logger.py:293 - 请求: GET /students/ | 客户端: 192.168.222.1 | 用户: 匿名 | 状态: 404 | 耗时: 0.44ms
+2026-04-23 17:50:45 - student_management.main - INFO - main.py:222 - 请求结束: GET /students/ - 404 - 0.44ms
+2026-04-23 17:50:46 - student_management.main - INFO - main.py:204 - 请求开始: GET /students/
+2026-04-23 17:50:46 - student_management.request - WARNING - logger.py:293 - 请求: GET /students/ | 客户端: 192.168.222.1 | 用户: 匿名 | 状态: 404 | 耗时: 0.46ms
+2026-04-23 17:50:46 - student_management.main - INFO - main.py:222 - 请求结束: GET /students/ - 404 - 0.46ms
+2026-04-23 17:50:46 - student_management.main - INFO - main.py:204 - 请求开始: GET /students/
+2026-04-23 17:50:46 - student_management.request - WARNING - logger.py:293 - 请求: GET /students/ | 客户端: 192.168.222.1 | 用户: 匿名 | 状态: 404 | 耗时: 0.54ms
+2026-04-23 17:50:46 - student_management.main - INFO - main.py:222 - 请求结束: GET /students/ - 404 - 0.54ms
+2026-04-23 17:50:46 - student_management.main - INFO - main.py:204 - 请求开始: GET /students/
+2026-04-23 17:50:46 - student_management.request - WARNING - logger.py:293 - 请求: GET /students/ | 客户端: 192.168.222.1 | 用户: 匿名 | 状态: 404 | 耗时: 0.48ms
+2026-04-23 17:50:46 - student_management.main - INFO - main.py:222 - 请求结束: GET /students/ - 404 - 0.48ms
+2026-04-23 17:52:32 - student_management.main - INFO - main.py:204 - 请求开始: POST /ai/text2sql
+2026-04-23 17:52:32 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 192.168.222.1 | 用户: 匿名 | 状态: 401 | 耗时: 4.34ms
+2026-04-23 17:52:32 - student_management.main - INFO - main.py:222 - 请求结束: POST /ai/text2sql - 401 - 4.34ms
+2026-04-23 17:52:32 - student_management.main - INFO - main.py:204 - 请求开始: POST /ai/text2sql
+2026-04-23 17:52:32 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 192.168.222.1 | 用户: 匿名 | 状态: 401 | 耗时: 1.50ms
+2026-04-23 17:52:32 - student_management.main - INFO - main.py:222 - 请求结束: POST /ai/text2sql - 401 - 1.50ms
+2026-04-23 17:52:32 - student_management.main - INFO - main.py:204 - 请求开始: POST /ai/text2sql
+2026-04-23 17:52:32 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 192.168.222.1 | 用户: 匿名 | 状态: 401 | 耗时: 1.34ms
+2026-04-23 17:52:32 - student_management.main - INFO - main.py:222 - 请求结束: POST /ai/text2sql - 401 - 1.34ms
+2026-04-23 17:52:32 - student_management.main - INFO - main.py:204 - 请求开始: POST /ai/text2sql
+2026-04-23 17:52:32 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 192.168.222.1 | 用户: 匿名 | 状态: 401 | 耗时: 1.24ms
+2026-04-23 17:52:32 - student_management.main - INFO - main.py:222 - 请求结束: POST /ai/text2sql - 401 - 1.24ms
+2026-04-23 17:53:20 - student_management.main - INFO - main.py:204 - 请求开始: POST /login/login
+2026-04-23 17:53:21 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 360.60ms
+2026-04-23 17:53:21 - student_management.main - INFO - main.py:222 - 请求结束: POST /login/login - 200 - 360.60ms
+2026-04-23 17:53:36 - student_management.main - INFO - main.py:204 - 请求开始: POST /students/stu_query
+2026-04-23 17:53:36 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 13.22ms
+2026-04-23 17:53:36 - student_management.main - INFO - main.py:222 - 请求结束: POST /students/stu_query - 200 - 13.22ms
+2026-04-23 17:53:43 - student_management.main - INFO - main.py:204 - 请求开始: POST /students/stu_query
+2026-04-23 17:53:43 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 8.03ms
+2026-04-23 17:53:43 - student_management.main - INFO - main.py:222 - 请求结束: POST /students/stu_query - 200 - 8.03ms
+2026-04-23 17:53:50 - student_management.main - INFO - main.py:204 - 请求开始: POST /login/api_key
+2026-04-23 17:53:50 - student_management.request - INFO - logger.py:295 - 请求: POST /login/api_key | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 12.62ms
+2026-04-23 17:53:50 - student_management.main - INFO - main.py:222 - 请求结束: POST /login/api_key - 200 - 12.62ms
+2026-04-23 17:54:20 - student_management.main - INFO - main.py:204 - 请求开始: POST /ai/text2sql
+2026-04-23 17:54:20 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 192.168.222.1 | 用户: 匿名 | 状态: 401 | 耗时: 3.98ms
+2026-04-23 17:54:20 - student_management.main - INFO - main.py:222 - 请求结束: POST /ai/text2sql - 401 - 3.98ms
+2026-04-23 17:54:20 - student_management.main - INFO - main.py:204 - 请求开始: POST /ai/text2sql
+2026-04-23 17:54:20 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 192.168.222.1 | 用户: 匿名 | 状态: 401 | 耗时: 3.96ms
+2026-04-23 17:54:20 - student_management.main - INFO - main.py:222 - 请求结束: POST /ai/text2sql - 401 - 3.96ms
+2026-04-23 17:54:20 - student_management.main - INFO - main.py:204 - 请求开始: POST /ai/text2sql
+2026-04-23 17:54:20 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 192.168.222.1 | 用户: 匿名 | 状态: 401 | 耗时: 1.58ms
+2026-04-23 17:54:20 - student_management.main - INFO - main.py:222 - 请求结束: POST /ai/text2sql - 401 - 1.58ms
+2026-04-23 17:54:20 - student_management.main - INFO - main.py:204 - 请求开始: POST /ai/text2sql
+2026-04-23 17:54:20 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 192.168.222.1 | 用户: 匿名 | 状态: 401 | 耗时: 1.84ms
+2026-04-23 17:54:20 - student_management.main - INFO - main.py:222 - 请求结束: POST /ai/text2sql - 401 - 1.84ms
+2026-04-23 18:47:11 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 18:47:11 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 18:47:11 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 18:47:14 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 18:47:14 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 18:47:14 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 18:47:21 - student_management.main - INFO - main.py:204 - 请求开始: GET /docs
+2026-04-23 18:47:21 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.50ms
+2026-04-23 18:47:21 - student_management.main - INFO - main.py:222 - 请求结束: GET /docs - 200 - 0.50ms
+2026-04-23 18:47:21 - student_management.main - INFO - main.py:204 - 请求开始: GET /openapi.json
+2026-04-23 18:47:21 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 212.94ms
+2026-04-23 18:47:21 - student_management.main - INFO - main.py:222 - 请求结束: GET /openapi.json - 200 - 212.94ms
+2026-04-23 18:47:57 - student_management.main - INFO - main.py:204 - 请求开始: POST /ai/text2sql
+2026-04-23 18:47:57 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 192.168.222.1 | 用户: 匿名 | 状态: 401 | 耗时: 3.48ms
+2026-04-23 18:47:57 - student_management.main - INFO - main.py:222 - 请求结束: POST /ai/text2sql - 401 - 3.48ms
+2026-04-23 18:47:57 - student_management.main - INFO - main.py:204 - 请求开始: POST /ai/text2sql
+2026-04-23 18:47:57 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 192.168.222.1 | 用户: 匿名 | 状态: 401 | 耗时: 1.62ms
+2026-04-23 18:47:57 - student_management.main - INFO - main.py:222 - 请求结束: POST /ai/text2sql - 401 - 1.62ms
+2026-04-23 18:47:57 - student_management.main - INFO - main.py:204 - 请求开始: POST /ai/text2sql
+2026-04-23 18:47:57 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 192.168.222.1 | 用户: 匿名 | 状态: 401 | 耗时: 1.56ms
+2026-04-23 18:47:57 - student_management.main - INFO - main.py:222 - 请求结束: POST /ai/text2sql - 401 - 1.56ms
+2026-04-23 18:47:57 - student_management.main - INFO - main.py:204 - 请求开始: POST /ai/text2sql
+2026-04-23 18:47:57 - student_management.request - WARNING - logger.py:293 - 请求: POST /ai/text2sql | 客户端: 192.168.222.1 | 用户: 匿名 | 状态: 401 | 耗时: 1.79ms
+2026-04-23 18:47:57 - student_management.main - INFO - main.py:222 - 请求结束: POST /ai/text2sql - 401 - 1.79ms
+2026-04-23 18:52:11 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 18:52:11 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 18:52:11 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 18:52:13 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 18:52:13 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 18:52:13 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 18:54:51 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 18:54:51 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 18:54:51 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 18:57:16 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 18:57:16 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 18:57:16 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 18:57:18 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 18:57:18 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 18:57:18 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 18:57:32 - student_management.main - INFO - main.py:161 - 请求开始: POST /ai/text2sql
+2026-04-23 18:57:32 - student_management.services.ai - INFO - __init__.py:45 - Text2SQL请求 - 用户: api_user, 角色: teacher
+2026-04-23 18:57:35 - student_management.services.text2sql_service - INFO - text2sql_service.py:181 - 生成的SQL: SELECT s.name, AVG(sc.score) AS avg_score, e.salary, e.company
+FROM student s
+JOIN score sc ON s.stu_id = sc.stu_id
+JOIN employment e ON s.stu_id = e.stu_id
+WHERE s.is_deleted = 0 AND sc.is_deleted = 0 AND e.is_deleted = 0
+GROUP BY s.stu_id, s.name, e.salary, e.company
+HAVING AVG(sc.score) > 70 AND e.salary > 20000
+2026-04-23 18:57:35 - student_management.request - INFO - logger.py:295 - 请求: POST /ai/text2sql | 客户端: 192.168.222.1 | 用户: 匿名 | 状态: 200 | 耗时: 3474.06ms
+2026-04-23 18:57:35 - student_management.main - INFO - main.py:179 - 请求结束: POST /ai/text2sql - 200 - 3474.06ms
+2026-04-23 18:57:40 - student_management.main - INFO - main.py:161 - 请求开始: GET /docs
+2026-04-23 18:57:40 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.38ms
+2026-04-23 18:57:40 - student_management.main - INFO - main.py:179 - 请求结束: GET /docs - 200 - 0.38ms
+2026-04-23 18:57:41 - student_management.main - INFO - main.py:161 - 请求开始: GET /openapi.json
+2026-04-23 18:57:41 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 172.71ms
+2026-04-23 18:57:41 - student_management.main - INFO - main.py:179 - 请求结束: GET /openapi.json - 200 - 172.71ms
+2026-04-23 18:58:23 - student_management.main - INFO - main.py:161 - 请求开始: POST /login/login
+2026-04-23 18:58:24 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 242.46ms
+2026-04-23 18:58:24 - student_management.main - INFO - main.py:179 - 请求结束: POST /login/login - 200 - 242.46ms
+2026-04-23 18:58:31 - student_management.main - INFO - main.py:161 - 请求开始: GET /students/3
+2026-04-23 18:58:31 - student_management.request - WARNING - logger.py:293 - 请求: GET /students/3 | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 401 | 耗时: 2.01ms
+2026-04-23 18:58:31 - student_management.main - INFO - main.py:179 - 请求结束: GET /students/3 - 401 - 2.01ms
+2026-04-23 19:03:10 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 19:03:10 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 19:03:10 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 19:05:00 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 19:05:00 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 19:05:00 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 19:05:03 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-04-23 19:05:03 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-04-23 19:05:03 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-04-23 19:05:07 - student_management.main - INFO - main.py:161 - 请求开始: GET /docs
+2026-04-23 19:05:07 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.62ms
+2026-04-23 19:05:07 - student_management.main - INFO - main.py:179 - 请求结束: GET /docs - 200 - 0.62ms
+2026-04-23 19:05:07 - student_management.main - INFO - main.py:161 - 请求开始: GET /openapi.json
+2026-04-23 19:05:08 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 204.78ms
+2026-04-23 19:05:08 - student_management.main - INFO - main.py:179 - 请求结束: GET /openapi.json - 200 - 204.78ms
+2026-04-23 19:05:30 - student_management.main - INFO - main.py:161 - 请求开始: POST /ai/text2sql
+2026-04-23 19:05:30 - student_management.services.ai - INFO - __init__.py:45 - Text2SQL请求 - 用户: api_user, 角色: teacher
+2026-04-23 19:05:33 - student_management.services.text2sql_service - INFO - text2sql_service.py:181 - 生成的SQL: SELECT s.name, AVG(sc.score) AS avg_score, e.salary, e.company
+FROM student s
+JOIN score sc ON s.stu_id = sc.stu_id
+JOIN employment e ON s.stu_id = e.stu_id
+WHERE s.is_deleted = 0 AND sc.is_deleted = 0 AND e.is_deleted = 0
+GROUP BY s.stu_id, s.name, e.salary, e.company
+HAVING AVG(sc.score) > 70 AND e.salary > 20000
+2026-04-23 19:05:33 - student_management.request - INFO - logger.py:295 - 请求: POST /ai/text2sql | 客户端: 192.168.222.1 | 用户: 匿名 | 状态: 200 | 耗时: 3392.26ms
+2026-04-23 19:05:33 - student_management.main - INFO - main.py:179 - 请求结束: POST /ai/text2sql - 200 - 3392.26ms

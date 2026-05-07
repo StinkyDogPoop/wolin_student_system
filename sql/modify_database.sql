@@ -260,10 +260,35 @@ WHILE @stu_id <= (SELECT MAX(stu_id) FROM student) DO
 END WHILE;
 
 -- ========================================
--- 清理临时表
+-- 5. 创建林黛玉会话相关表
 -- ========================================
 
-DROP TEMPORARY TABLE IF EXISTS temp_chinese_names;
+-- 创建会话表
+CREATE TABLE IF NOT EXISTS lin_daiyu_sessions (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    session_id VARCHAR(64) UNIQUE NOT NULL COMMENT '会话ID',
+    user_id VARCHAR(64) NOT NULL COMMENT '用户账号',
+    summary TEXT COMMENT '上下文摘要',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP NOT NULL,
+    expires_at DATETIME NOT NULL COMMENT '过期时间',
+    INDEX idx_session_id (session_id),
+    INDEX idx_user_id (user_id),
+    INDEX idx_user_session (user_id, session_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='林黛玉会话表';
+
+-- 创建消息表
+CREATE TABLE IF NOT EXISTS lin_daiyu_messages (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    session_id VARCHAR(64) NOT NULL COMMENT '会话ID',
+    role VARCHAR(20) NOT NULL COMMENT '角色: user/assistant',
+    content TEXT NOT NULL COMMENT '消息内容',
+    emotion_status VARCHAR(20) DEFAULT '中性' COMMENT '情感状态',
+    warning VARCHAR(255) DEFAULT NULL COMMENT '警告信息',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    INDEX idx_session_id (session_id),
+    FOREIGN KEY (session_id) REFERENCES lin_daiyu_sessions(session_id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='林黛玉消息表';
 
 -- ========================================
 -- 修改完成

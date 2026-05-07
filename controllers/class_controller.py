@@ -9,8 +9,9 @@ from repositories.class_repository import (
     delete_class as repo_delete_class
 )
 from dtos.class_ import ClassCreate, ClassListResponse, ClassResponse
-from dtos.token import CurrentUser, get_current_user_with_api_key
+from dtos.token import CurrentUser
 from middleware.permission import require_teacher
+from security import require_auth_or_api_key
 from datetime import date
 from models.teacher import Teacher
 from models.class_ import ClassInfo
@@ -28,7 +29,7 @@ def get_class(
         skip: int = Query(0, ge=0, description='跳过行数'),
         limit: int = Query(10, ge=1, description='获取班级数'),
         db=Depends(get_db),
-        current_user: CurrentUser = Depends(get_current_user_with_api_key)):
+        current_user: CurrentUser = Depends(require_auth_or_api_key)):
     try:
         filters = {
             'class_name': class_name,
@@ -74,7 +75,7 @@ def create_class(
 def get_class_by_id(
         class_id: int = Path(..., ge=0, description='班级ID'),
         db: Session = Depends(get_db),
-        current_user: CurrentUser = Depends(get_current_user_with_api_key)):
+        current_user: CurrentUser = Depends(require_auth_or_api_key)):
     data = repo_get_class_by_id(db, class_id=class_id)
     if not data:
         return {"code": 404, "message": "班级不存在", "data": []}

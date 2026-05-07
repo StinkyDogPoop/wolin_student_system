@@ -18,6 +18,7 @@ const CONFIG = {
         // 认证模块
         LOGIN: '/login/login',
         REGISTER: '/login/register',
+        API_KEY: '/login/api_key',
 
         // 学生模块
         STUDENT_QUERY: '/students/stu_query',
@@ -65,8 +66,10 @@ const CONFIG = {
 
         // AI模块
         AI_CHAT: '/ai/chat',
-        AI_IMAGE: '/ai/image',
-        AI_TEXT2SQL: '/ai/text2sql'
+        AI_LIN_DAIYU: '/ai/lin-daiyu/chat',
+        AI_TEXT2SQL: '/ai/text2sql',
+        AI_RAG_ASK: '/ai/rag/ask',
+        AI_RAG_HEALTH: '/ai/rag/health'
     }
 };
 

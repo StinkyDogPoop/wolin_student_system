@@ -70,6 +70,9 @@
                     <i class="icon-user"></i>
                     <span id="current-user">未登录</span>
                 </span>
+                <button class="btn btn-outline btn-sm" id="btn-api-key" title="API Key管理">
+                    <i class="icon-key"></i> API Key
+                </button>
                 <button class="btn btn-outline btn-sm" id="logout-btn">退出登录</button>
             </div>
         </header>
@@ -106,9 +109,17 @@
                         <i class="icon-ai"></i>
                         <span>AI助手</span>
                     </a>
+                    <a href="#" class="nav-item" data-page="lin-daiyu">
+                        <i class="icon-daiyu"></i>
+                        <span>林黛玉</span>
+                    </a>
                     <a href="#" class="nav-item" data-page="text2sql">
                         <i class="icon-sql"></i>
                         <span>数据查询</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="rag">
+                        <i class="icon-rag"></i>
+                        <span>知识库问答</span>
                     </a>
                 </nav>
             </aside>
@@ -548,14 +559,36 @@
                             <textarea id="ai-input" placeholder="请输入问题..." rows="3"></textarea>
                             <button class="btn btn-primary" id="ai-send-btn">发送</button>
                         </div>
+                    </div>
+                </div>
 
-                        <div class="ai-tools">
-                            <h4>AI绘图</h4>
-                            <div class="ai-image-input">
-                                <input type="text" id="ai-image-prompt" placeholder="描述您想生成的图片...">
-                                <button class="btn btn-secondary" id="ai-image-btn">生成图片</button>
+                <!-- 林黛玉对话页面 -->
+                <div class="page" id="page-lin-daiyu">
+                    <div class="page-header">
+                        <h2>黛玉吟诗</h2>
+                        <div class="page-actions">
+                            <button class="btn btn-outline btn-sm" id="btn-new-daiyu-session">新对话</button>
+                        </div>
+                    </div>
+
+                    <div class="daiyu-container">
+                        <div class="daiyu-chat-box" id="daiyu-chat-box">
+                            <div class="daiyu-message daiyu-welcome">
+                                <div class="daiyu-avatar">
+                                    <div class="daiyu-avatar-img">黛</div>
+                                </div>
+                                <div class="daiyu-content">
+                                    <p>黛玉轻声道：</p>
+                                    <p>"宝哥哥，你来了。"</p>
+                                    <p>"我这里有一本《西厢记》，不知你可曾读过？"</p>
+                                    <p class="daiyu-hint">她微微垂眸，似有千言万语，却又欲说还休...</p>
+                                </div>
                             </div>
-                            <div class="ai-image-result" id="ai-image-result"></div>
+                        </div>
+
+                        <div class="daiyu-input-box">
+                            <textarea id="daiyu-input" placeholder="与黛玉对诗..." rows="3"></textarea>
+                            <button class="btn btn-daiyu" id="daiyu-send-btn">吟诵</button>
                         </div>
                     </div>
                 </div>
@@ -591,6 +624,55 @@
                         </div>
 
                         <div class="text2sql-pagination" id="text2sql-pagination"></div>
+                    </div>
+                </div>
+
+                <!-- RAG知识库问答页面 -->
+                <div class="page" id="page-rag">
+                    <div class="page-header">
+                        <h2>知识库问答</h2>
+                        <div class="page-actions">
+                            <button class="btn btn-secondary" id="btn-clear-rag">清空对话</button>
+                        </div>
+                    </div>
+
+                    <div class="rag-container">
+                        <div class="rag-intro">
+                            <p>基于RAG（检索增强生成）技术，从知识库中检索相关内容并智能回答</p>
+                            <div class="rag-examples">
+                                <span>试试问：</span>
+                                <button class="example-btn" onclick="setRAGQuestion('三国演义的作者是谁？')">三国演义作者</button>
+                                <button class="example-btn" onclick="setRAGQuestion('刘备的主要事迹有哪些？')">刘备事迹</button>
+                                <button class="example-btn" onclick="setRAGQuestion('诸葛亮的空城计是怎么回事？')">空城计</button>
+                                <button class="example-btn" onclick="setRAGQuestion('关羽过五关斩六将的故事')">关羽过五关</button>
+                            </div>
+                        </div>
+
+                        <div class="rag-chat-box" id="rag-chat-box">
+                            <div class="ai-message ai-welcome">
+                                <div class="ai-avatar">RAG</div>
+                                <div class="ai-content">
+                                    <p>您好！我是知识库问答助手，基于《三国演义》知识库为您提供准确解答。</p>
+                                    <p>我会从知识库中检索相关文档和问答对，为您提供有依据的回答。</p>
+                                    <ul>
+                                        <li>支持基于文档切片的语义检索</li>
+                                        <li>支持基于问答对的参考匹配</li>
+                                        <li>回答附带引用来源</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rag-input-box">
+                            <textarea id="rag-input" placeholder="请输入关于《三国演义》的问题..." rows="3"></textarea>
+                            <div class="rag-input-actions">
+                                <div class="rag-params">
+                                    <label>文档切片数：<input type="number" id="rag-top-k-chunks" value="3" min="1" max="10"></label>
+                                    <label>问答对数：<input type="number" id="rag-top-k-qa" value="2" min="0" max="10"></label>
+                                </div>
+                                <button class="btn btn-primary" id="rag-send-btn">提问</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </main>
@@ -839,6 +921,49 @@
             <div class="modal-footer">
                 <button class="btn btn-outline" data-modal="modal-employment">取消</button>
                 <button class="btn btn-primary" id="btn-save-employment">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模态框：API Key管理 -->
+    <div class="modal" id="modal-api-key">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3>API Key 管理</h3>
+                <button class="modal-close" data-modal="modal-api-key">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="api-key-info">
+                    <p class="api-key-desc">API Key 用于调用系统API接口，支持以下功能：</p>
+                    <ul class="api-key-permissions">
+                        <li><strong>老师：</strong>完整权限（查询、增删改、全部AI功能）</li>
+                        <li><strong>学生：</strong>受限权限（查询、AI问答、AI生图）</li>
+                    </ul>
+                </div>
+                <div class="form-group">
+                    <label>您的 API Key</label>
+                    <div class="api-key-display">
+                        <input type="text" id="api-key-value" readonly placeholder="点击"生成API Key"按钮获取">
+                        <button class="btn btn-outline btn-sm" id="btn-copy-api-key" title="复制">
+                            <i class="icon-copy"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>身份权限</label>
+                    <div id="api-key-role" class="api-key-role">-</div>
+                </div>
+                <div class="form-group">
+                    <label>使用方法</label>
+                    <div class="api-key-usage">
+                        <p>在请求头中添加：</p>
+                        <code>X-API-Key: &lt;your_api_key&gt;</code>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" data-modal="modal-api-key">关闭</button>
+                <button class="btn btn-primary" id="btn-generate-api-key">生成 API Key</button>
             </div>
         </div>
     </div>

@@ -346,3 +346,841 @@ WHERE user_info.username = %(username_1)s
 (Background on this error at: https://sqlalche.me/e/20/e3q8)
 ========================================
 
+
+========================================
+时间: 2026-05-05 17:12:30
+模块: student_management.main
+级别: ERROR
+文件: main.py:126
+函数: global_exception_handler
+-----------------------------------
+错误信息:
+
+============================================================
+全局异常捕获
+============================================================
+请求方法: POST
+请求路径: /ai/agent
+客户端IP: 127.0.0.1
+用户: 匿名
+错误类型: InvalidUpdateError
+错误信息: Expected dict, got [HumanMessage(content='创建日志，2026年5月5日下午，去吃kfc', additional_kwargs={}, response_metadata={})]
+For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/INVALID_GRAPH_NODE_RETURN_VALUE
+============================================================
+完整堆栈跟踪:
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |                ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\anyio\_backends\_asyncio.py", line 783, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ~~~~~~~~~~~~~~~~~~^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    |     self.gen.throw(value)
+    |     ~~~~~~~~~~~~~~^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "D:\AI80\student_management\main.py", line 206, in auth_middleware
+    |     return await call_next(request)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ~~~~~~~~~~~~~~~~~~^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    |     self.gen.throw(value)
+    |     ~~~~~~~~~~~~~~^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "D:\AI80\student_management\main.py", line 168, in log_middleware
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 115, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 101, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 355, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     ...<3 lines>...
+    |     )
+    |     ^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 245, in run_endpoint_function
+    |     return await run_in_threadpool(dependant.call, **values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\concurrency.py", line 38, in run_in_threadpool
+    |     return await anyio.to_thread.run_sync(func)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    |     return await get_async_backend().run_sync_in_worker_thread(
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |         func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     )
+    |     ^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\anyio\_backends\_asyncio.py", line 2502, in run_sync_in_worker_thread
+    |     return await future
+    |            ^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\anyio\_backends\_asyncio.py", line 986, in run
+    |     result = context.run(func, *args)
+    |   File "D:\AI80\student_management\controllers\ai_controller.py", line 193, in ai_agent
+    |     response=agent.invoke(messages)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\pregel\main.py", line 3365, in invoke
+    |     for chunk in self.stream(
+    |                  ~~~~~~~~~~~^
+    |         input,
+    |         ^^^^^^
+    |     ...<10 lines>...
+    |         **kwargs,
+    |         ^^^^^^^^^
+    |     ):
+    |     ^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\pregel\main.py", line 2759, in stream
+    |     for _ in runner.tick(
+    |              ~~~~~~~~~~~^
+    |         [t for t in loop.tasks.values() if not t.writes],
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     ...<2 lines>...
+    |         schedule_task=loop.accept_push,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     ):
+    |     ^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\pregel\_runner.py", line 167, in tick
+    |     run_with_retry(
+    |     ~~~~~~~~~~~~~~^
+    |         t,
+    |         ^^
+    |     ...<10 lines>...
+    |         },
+    |         ^^
+    |     )
+    |     ^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\pregel\_retry.py", line 126, in run_with_retry
+    |     return task.proc.invoke(task.input, config)
+    |            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\_internal\_runnable.py", line 400, in invoke
+    |     ret = self.func(*args, **kwargs)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\pregel\_write.py", line 84, in _write
+    |     self.do_write(
+    |     ~~~~~~~~~~~~~^
+    |         config,
+    |         ^^^^^^^
+    |         writes,
+    |         ^^^^^^^
+    |     )
+    |     ^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\pregel\_write.py", line 126, in do_write
+    |     write(_assemble_writes(writes))
+    |           ~~~~~~~~~~~~~~~~^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\pregel\_write.py", line 181, in _assemble_writes
+    |     if ww := w.mapper(w.value):
+    |              ~~~~~~~~^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\graph\state.py", line 1284, in _get_updates
+    |     raise InvalidUpdateError(msg)
+    | langgraph.errors.InvalidUpdateError: Expected dict, got [HumanMessage(content='创建日志，2026年5月5日下午，去吃kfc', additional_kwargs={}, response_metadata={})]
+    | For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/INVALID_GRAPH_NODE_RETURN_VALUE
+    | During task with name '__start__' and id '8a26adab-3795-3cd1-acd8-987eccb8a6e1'
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI80\student_management\main.py", line 206, in auth_middleware
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI80\student_management\main.py", line 168, in log_middleware
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 115, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 101, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 355, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 245, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\concurrency.py", line 38, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\anyio\_backends\_asyncio.py", line 2502, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\anyio\_backends\_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "D:\AI80\student_management\controllers\ai_controller.py", line 193, in ai_agent
+    response=agent.invoke(messages)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\pregel\main.py", line 3365, in invoke
+    for chunk in self.stream(
+                 ~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<10 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ):
+    ^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\pregel\main.py", line 2759, in stream
+    for _ in runner.tick(
+             ~~~~~~~~~~~^
+        [t for t in loop.tasks.values() if not t.writes],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        schedule_task=loop.accept_push,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\pregel\_runner.py", line 167, in tick
+    run_with_retry(
+    ~~~~~~~~~~~~~~^
+        t,
+        ^^
+    ...<10 lines>...
+        },
+        ^^
+    )
+    ^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\pregel\_retry.py", line 126, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\_internal\_runnable.py", line 400, in invoke
+    ret = self.func(*args, **kwargs)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\pregel\_write.py", line 84, in _write
+    self.do_write(
+    ~~~~~~~~~~~~~^
+        config,
+        ^^^^^^^
+        writes,
+        ^^^^^^^
+    )
+    ^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\pregel\_write.py", line 126, in do_write
+    write(_assemble_writes(writes))
+          ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\pregel\_write.py", line 181, in _assemble_writes
+    if ww := w.mapper(w.value):
+             ~~~~~~~~^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\graph\state.py", line 1284, in _get_updates
+    raise InvalidUpdateError(msg)
+langgraph.errors.InvalidUpdateError: Expected dict, got [HumanMessage(content='创建日志，2026年5月5日下午，去吃kfc', additional_kwargs={}, response_metadata={})]
+For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/INVALID_GRAPH_NODE_RETURN_VALUE
+During task with name '__start__' and id '8a26adab-3795-3cd1-acd8-987eccb8a6e1'
+
+============================================================
+
+========================================
+
+
+========================================
+时间: 2026-05-05 17:12:31
+模块: student_management.services.email_service
+级别: ERROR
+文件: email_service.py:48
+函数: send_email
+-----------------------------------
+错误信息:
+邮件发送失败: duyikuan666@foxmail.com, 错误: (535, b'Error: authentication failed')
+========================================
+
+
+========================================
+时间: 2026-05-05 17:24:37
+模块: student_management.main
+级别: ERROR
+文件: main.py:126
+函数: global_exception_handler
+-----------------------------------
+错误信息:
+
+============================================================
+全局异常捕获
+============================================================
+请求方法: POST
+请求路径: /ai/agent
+客户端IP: 127.0.0.1
+用户: 匿名
+错误类型: InvalidUpdateError
+错误信息: Expected dict, got [HumanMessage(content='新增日程，2025年5月6日下午，去吃肯德基', additional_kwargs={}, response_metadata={})]
+For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/INVALID_GRAPH_NODE_RETURN_VALUE
+============================================================
+完整堆栈跟踪:
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |                ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\anyio\_backends\_asyncio.py", line 783, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ~~~~~~~~~~~~~~~~~~^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    |     self.gen.throw(value)
+    |     ~~~~~~~~~~~~~~^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "D:\AI80\student_management\main.py", line 206, in auth_middleware
+    |     return await call_next(request)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ~~~~~~~~~~~~~~~~~~^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    |     self.gen.throw(value)
+    |     ~~~~~~~~~~~~~~^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "D:\AI80\student_management\main.py", line 168, in log_middleware
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 115, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 101, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 355, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     ...<3 lines>...
+    |     )
+    |     ^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 245, in run_endpoint_function
+    |     return await run_in_threadpool(dependant.call, **values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\concurrency.py", line 38, in run_in_threadpool
+    |     return await anyio.to_thread.run_sync(func)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    |     return await get_async_backend().run_sync_in_worker_thread(
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |         func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     )
+    |     ^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\anyio\_backends\_asyncio.py", line 2502, in run_sync_in_worker_thread
+    |     return await future
+    |            ^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\anyio\_backends\_asyncio.py", line 986, in run
+    |     result = context.run(func, *args)
+    |   File "D:\AI80\student_management\controllers\ai_controller.py", line 193, in ai_agent
+    |     response=agent.invoke(messages)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\pregel\main.py", line 3365, in invoke
+    |     for chunk in self.stream(
+    |                  ~~~~~~~~~~~^
+    |         input,
+    |         ^^^^^^
+    |     ...<10 lines>...
+    |         **kwargs,
+    |         ^^^^^^^^^
+    |     ):
+    |     ^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\pregel\main.py", line 2759, in stream
+    |     for _ in runner.tick(
+    |              ~~~~~~~~~~~^
+    |         [t for t in loop.tasks.values() if not t.writes],
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     ...<2 lines>...
+    |         schedule_task=loop.accept_push,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     ):
+    |     ^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\pregel\_runner.py", line 167, in tick
+    |     run_with_retry(
+    |     ~~~~~~~~~~~~~~^
+    |         t,
+    |         ^^
+    |     ...<10 lines>...
+    |         },
+    |         ^^
+    |     )
+    |     ^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\pregel\_retry.py", line 126, in run_with_retry
+    |     return task.proc.invoke(task.input, config)
+    |            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\_internal\_runnable.py", line 400, in invoke
+    |     ret = self.func(*args, **kwargs)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\pregel\_write.py", line 84, in _write
+    |     self.do_write(
+    |     ~~~~~~~~~~~~~^
+    |         config,
+    |         ^^^^^^^
+    |         writes,
+    |         ^^^^^^^
+    |     )
+    |     ^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\pregel\_write.py", line 126, in do_write
+    |     write(_assemble_writes(writes))
+    |           ~~~~~~~~~~~~~~~~^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\pregel\_write.py", line 181, in _assemble_writes
+    |     if ww := w.mapper(w.value):
+    |              ~~~~~~~~^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\graph\state.py", line 1284, in _get_updates
+    |     raise InvalidUpdateError(msg)
+    | langgraph.errors.InvalidUpdateError: Expected dict, got [HumanMessage(content='新增日程，2025年5月6日下午，去吃肯德基', additional_kwargs={}, response_metadata={})]
+    | For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/INVALID_GRAPH_NODE_RETURN_VALUE
+    | During task with name '__start__' and id '7221e676-b600-5faa-567c-14b5f16945d6'
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI80\student_management\main.py", line 206, in auth_middleware
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI80\student_management\main.py", line 168, in log_middleware
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 115, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 101, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 355, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 245, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\concurrency.py", line 38, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\anyio\_backends\_asyncio.py", line 2502, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\anyio\_backends\_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "D:\AI80\student_management\controllers\ai_controller.py", line 193, in ai_agent
+    response=agent.invoke(messages)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\pregel\main.py", line 3365, in invoke
+    for chunk in self.stream(
+                 ~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<10 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ):
+    ^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\pregel\main.py", line 2759, in stream
+    for _ in runner.tick(
+             ~~~~~~~~~~~^
+        [t for t in loop.tasks.values() if not t.writes],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        schedule_task=loop.accept_push,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\pregel\_runner.py", line 167, in tick
+    run_with_retry(
+    ~~~~~~~~~~~~~~^
+        t,
+        ^^
+    ...<10 lines>...
+        },
+        ^^
+    )
+    ^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\pregel\_retry.py", line 126, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\_internal\_runnable.py", line 400, in invoke
+    ret = self.func(*args, **kwargs)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\pregel\_write.py", line 84, in _write
+    self.do_write(
+    ~~~~~~~~~~~~~^
+        config,
+        ^^^^^^^
+        writes,
+        ^^^^^^^
+    )
+    ^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\pregel\_write.py", line 126, in do_write
+    write(_assemble_writes(writes))
+          ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\pregel\_write.py", line 181, in _assemble_writes
+    if ww := w.mapper(w.value):
+             ~~~~~~~~^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langgraph\graph\state.py", line 1284, in _get_updates
+    raise InvalidUpdateError(msg)
+langgraph.errors.InvalidUpdateError: Expected dict, got [HumanMessage(content='新增日程，2025年5月6日下午，去吃肯德基', additional_kwargs={}, response_metadata={})]
+For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/INVALID_GRAPH_NODE_RETURN_VALUE
+During task with name '__start__' and id '7221e676-b600-5faa-567c-14b5f16945d6'
+
+============================================================
+
+========================================
+
+
+========================================
+时间: 2026-05-06 20:23:01
+模块: student_management.controllers.lin_daiyu_controller
+级别: ERROR
+文件: lin_daiyu_controller.py:57
+函数: lin_daiyu_chat
+-----------------------------------
+错误信息:
+林黛玉聊天异常: (pymysql.err.ProgrammingError) (1146, "Table 'student_management.lin_daiyu_sessions' doesn't exist")
+[SQL: SELECT lin_daiyu_sessions.id AS lin_daiyu_sessions_id, lin_daiyu_sessions.session_id AS lin_daiyu_sessions_session_id, lin_daiyu_sessions.user_id AS lin_daiyu_sessions_user_id, lin_daiyu_sessions.summary AS lin_daiyu_sessions_summary, lin_daiyu_sessions.created_at AS lin_daiyu_sessions_created_at, lin_daiyu_sessions.updated_at AS lin_daiyu_sessions_updated_at, lin_daiyu_sessions.expires_at AS lin_daiyu_sessions_expires_at 
+FROM lin_daiyu_sessions 
+WHERE lin_daiyu_sessions.session_id = %(session_id_1)s AND lin_daiyu_sessions.user_id = %(user_id_1)s 
+ LIMIT %(param_1)s]
+[parameters: {'session_id_1': 'string', 'user_id_1': 'duyikuan2', 'param_1': 1}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+========================================
+
+
+========================================
+时间: 2026-05-06 20:23:01
+模块: student_management.request
+级别: ERROR
+文件: logger.py:291
+函数: log_request
+-----------------------------------
+错误信息:
+请求: POST /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 500 | 耗时: 16.40ms
+========================================
+
+
+========================================
+时间: 2026-05-06 20:26:32
+模块: student_management.controllers.lin_daiyu_controller
+级别: ERROR
+文件: lin_daiyu_controller.py:57
+函数: lin_daiyu_chat
+-----------------------------------
+错误信息:
+林黛玉聊天异常: (pymysql.err.OperationalError) (1054, "Unknown column 'emotion' in 'field list'")
+[SQL: INSERT INTO lin_daiyu_messages (session_id, `role`, content, emotion, tool_calls, created_at) VALUES (%(session_id)s, %(role)s, %(content)s, %(emotion)s, %(tool_calls)s, now())]
+[parameters: {'session_id': 1, 'role': 'user', 'content': '臭傻逼', 'emotion': '中性', 'tool_calls': None}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+========================================
+
+
+========================================
+时间: 2026-05-06 20:26:32
+模块: student_management.request
+级别: ERROR
+文件: logger.py:291
+函数: log_request
+-----------------------------------
+错误信息:
+请求: POST /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 500 | 耗时: 5325.72ms
+========================================
+
+
+========================================
+时间: 2026-05-06 20:57:08
+模块: student_management.controllers.lin_daiyu_controller
+级别: ERROR
+文件: lin_daiyu_controller.py:48
+函数: generate
+-----------------------------------
+错误信息:
+林黛玉流式输出错误: 'LinDaiyuService' object has no attribute 'chat_stream'
+========================================
+
+
+========================================
+时间: 2026-05-07 11:50:51
+模块: student_management.controllers.lin_daiyu_controller
+级别: ERROR
+文件: lin_daiyu_controller.py:56
+函数: generate
+-----------------------------------
+错误信息:
+林黛玉流式输出错误: 'async for' requires an object with __aiter__ method, got coroutine
+========================================
+
+
+========================================
+时间: 2026-05-07 11:53:11
+模块: student_management.controllers.lin_daiyu_controller
+级别: ERROR
+文件: lin_daiyu_controller.py:56
+函数: generate
+-----------------------------------
+错误信息:
+林黛玉流式输出错误: The api_key client option must be set either by passing api_key to the client or by setting the OPENAI_API_KEY environment variable
+========================================
+
+
+========================================
+时间: 2026-05-07 11:56:10
+模块: student_management.controllers.lin_daiyu_controller
+级别: ERROR
+文件: lin_daiyu_controller.py:56
+函数: generate
+-----------------------------------
+错误信息:
+林黛玉流式输出错误: type object 'LinDaiyuStyleMiddleware' has no attribute 'wrap_tool_call'
+========================================
+
+
+========================================
+时间: 2026-05-07 11:59:08
+模块: student_management.controllers.lin_daiyu_controller
+级别: ERROR
+文件: lin_daiyu_controller.py:56
+函数: generate
+-----------------------------------
+错误信息:
+林黛玉流式输出错误: type object 'LinDaiyuStyleMiddleware' has no attribute 'wrap_tool_call'
+========================================
+
+
+========================================
+时间: 2026-05-07 12:05:24
+模块: student_management.controllers.lin_daiyu_controller
+级别: ERROR
+文件: lin_daiyu_controller.py:56
+函数: generate
+-----------------------------------
+错误信息:
+林黛玉流式输出错误: type object 'RunnableLambda' has no attribute 'wrap_tool_call'
+========================================
+
+
+========================================
+时间: 2026-05-07 12:05:47
+模块: student_management.controllers.lin_daiyu_controller
+级别: ERROR
+文件: lin_daiyu_controller.py:56
+函数: generate
+-----------------------------------
+错误信息:
+林黛玉流式输出错误: type object 'RunnableLambda' has no attribute 'wrap_tool_call'
+========================================
+
+
+========================================
+时间: 2026-05-07 12:10:36
+模块: student_management.services.lin_daiyu_service
+级别: ERROR
+文件: lin_daiyu_service.py:471
+函数: chat_stream
+-----------------------------------
+错误信息:
+[LinDaiyu Agent] 流式执行错误: 'list' object has no attribute 'items'
+========================================
+
+
+========================================
+时间: 2026-05-07 14:14:00
+模块: student_management.services.lin_daiyu_service
+级别: ERROR
+文件: lin_daiyu_service.py:451
+函数: chat_stream
+-----------------------------------
+错误信息:
+[LinDaiyu Agent] 流式执行错误: (pymysql.err.DataError) (1406, "Data too long for column 'content' at row 1")
+[SQL: INSERT INTO lin_daiyu_messages (session_id, `role`, content, emotion, tool_calls, created_at) VALUES (%(session_id)s, %(role)s, %(content)s, %(emotion)s, %(tool_calls)s, now())]
+[parameters: {'session_id': 2, 'role': 'assistant', 'content': '{\'messages\': [SystemMessage(content=\'【对话摘要】用户情绪疏离，反复尝试输入诗词（如“滚滚长江东逝水”“大江东去”）及图片请求；未表露人生困惑；颦儿全程未回应、未鉴赏、未引导。\', additional_kwargs={}, response_metad ... (84207 characters truncated) ... nput_tokens\': 30128, \'output_tokens\': 190, \'total_tokens\': 30318, \'input_token_details\': {\'cache_read\': 0}, \'output_token_details\': {}})]}', 'emotion': '中性', 'tool_calls': None}]
+(Background on this error at: https://sqlalche.me/e/20/9h9h)
+========================================
+

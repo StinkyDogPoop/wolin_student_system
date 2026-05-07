@@ -26,6 +26,9 @@ document.addEventListener('DOMContentLoaded', () => {
     initEmploymentPage();
     initStatisticsPage();
     initAIPage();
+    initLinDaiyuPage();
+    initRAGPage();
+    initApiKeyPage();
 });
 
 // ==================== 认证相关 ====================
@@ -84,6 +87,7 @@ function initAuth() {
     // 退出登录
     logoutBtn.addEventListener('click', () => {
         TokenManager.remove();
+        ApiKeyManager.remove();
         showAuthPage();
         showToast('已退出登录', 'info');
     });
@@ -128,6 +132,20 @@ function showAppPage() {
     document.getElementById('auth-page').style.display = 'none';
     document.getElementById('app-page').style.display = 'block';
     document.getElementById('current-user').textContent = AppState.currentUser;
+    
+    // 检查林黛玉页面用户是否变化，变化则重置
+    const currentUser = TokenManager.getUser();
+    if (daiYuLastUser !== null && daiYuLastUser !== currentUser) {
+        daiYuSessionId = null;
+        daiYuLastUser = currentUser;
+        const chatBox = document.getElementById('daiyu-chat-box');
+        if (chatBox) {
+            // 只清空用户和助手消息，保留问候语
+            const welcomeMsg = chatBox.querySelector('.daiyu-welcome');
+            chatBox.innerHTML = '';
+            if (welcomeMsg) chatBox.appendChild(welcomeMsg);
+        }
+    }
 }
 
 // ==================== 侧边栏 ====================
@@ -187,35 +205,41 @@ function switchPage(pageName) {
         case 'text2sql':
             initText2SQLPage();
             break;
+        case 'rag':
+            break;
     }
 }
 
-// ==================== 模态框 ====================
+// ==================== 模态框管理 ====================
 function initModals() {
-    // 点击关闭按钮
-    document.querySelectorAll('.modal-close, [data-modal]').forEach(btn => {
+    // 关闭按钮
+    document.querySelectorAll('.modal-close').forEach(btn => {
         btn.addEventListener('click', () => {
-            const modalId = btn.dataset.modal || btn.dataset.toggle;
-            closeModal(modalId);
+            const modal = btn.closest('.modal');
+            if (modal) closeModal(modal.id);
         });
     });
 
-    // 点击遮罩关闭
+    // 点击背景关闭
     document.querySelectorAll('.modal').forEach(modal => {
         modal.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                modal.classList.remove('active');
-            }
+            if (e.target === modal) closeModal(modal.id);
         });
     });
 }
 
 function openModal(modalId) {
-    document.getElementById(modalId).classList.add('active');
+    const modal = document.getElementById(modalId);
+    if (modal) {
+        modal.classList.add('active');
+    }
 }
 
 function closeModal(modalId) {
-    document.getElementById(modalId).classList.remove('active');
+    const modal = document.getElementById(modalId);
+    if (modal) {
+        modal.classList.remove('active');
+    }
 }
 
 // ==================== 学生管理 ====================
@@ -1154,22 +1178,281 @@ async function loadClassListForStats() {
     }
 }
 
-// ==================== AI助手 ====================
-function initAIPage() {
-    const sendBtn = document.getElementById('ai-send-btn');
-    const input = document.getElementById('ai-input');
-    const imageBtn = document.getElementById('ai-image-btn');
-    const imagePrompt = document.getElementById('ai-image-prompt');
+// ==================== API Key 管理 ====================
+function initApiKeyPage() {
+    // 打开 API Key 弹窗
+    const btnApiKey = document.getElementById('btn-api-key');
+    const btnGenerate = document.getElementById('btn-generate-api-key');
+    const btnCopy = document.getElementById('btn-copy-api-key');
 
-    sendBtn.addEventListener('click', sendAIMessage);
-    input.addEventListener('keypress', (e) => {
+    if (btnApiKey) {
+        btnApiKey.addEventListener('click', async () => {
+            // 清空之前的数据
+            document.getElementById('api-key-value').value = '';
+            document.getElementById('api-key-role').textContent = '-';
+            document.getElementById('api-key-role').className = 'api-key-role';
+
+            openModal('modal-api-key');
+
+            // 检查本地存储是否有保存的 API Key
+            const savedApiKey = ApiKeyManager.get();
+            if (savedApiKey) {
+                document.getElementById('api-key-value').value = savedApiKey.key;
+                document.getElementById('api-key-role').textContent =
+                    savedApiKey.role === 'teacher' ? '老师（完整权限）' : '学生（受限权限）';
+                document.getElementById('api-key-role').className = 'api-key-role role-' + savedApiKey.role;
+            }
+        });
+    }
+
+    if (btnGenerate) {
+        btnGenerate.addEventListener('click', async () => {
+            const apiKeyValue = document.getElementById('api-key-value');
+            const apiKeyRole = document.getElementById('api-key-role');
+
+            btnGenerate.disabled = true;
+            btnGenerate.textContent = '生成中...';
+
+            try {
+                const result = await AuthAPI.getApiKey();
+                if (result.code === 200) {
+                    apiKeyValue.value = result.api_key;
+
+                    const role = result.data?.role || 'student';
+                    apiKeyRole.textContent = role === 'teacher' ? '老师（完整权限）' : '学生（受限权限）';
+                    apiKeyRole.className = 'api-key-role role-' + role;
+
+                    // 保存到本地存储
+                    ApiKeyManager.save(result.api_key, role);
+
+                    showToast('API Key 生成成功', 'success');
+                } else {
+                    showToast(result.message || '生成失败', 'error');
+                }
+            } catch (error) {
+                showToast(error.message, 'error');
+            } finally {
+                btnGenerate.disabled = false;
+                btnGenerate.textContent = '生成 API Key';
+            }
+        });
+    }
+
+    if (btnCopy) {
+        btnCopy.addEventListener('click', () => {
+            const apiKeyValue = document.getElementById('api-key-value').value;
+            if (!apiKeyValue) {
+                showToast('请先生成 API Key', 'warning');
+                return;
+            }
+
+            navigator.clipboard.writeText(apiKeyValue).then(() => {
+                showToast('已复制到剪贴板', 'success');
+            }).catch(() => {
+                // 降级方案
+                const textarea = document.createElement('textarea');
+                textarea.value = apiKeyValue;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast('已复制到剪贴板', 'success');
+            });
+        });
+    }
+}
+
+// API Key 管理器
+const ApiKeyManager = {
+    API_KEY: 'student_system_api_key',
+    API_ROLE: 'student_system_api_role',
+
+    save(key, role) {
+        localStorage.setItem(this.API_KEY, key);
+        localStorage.setItem(this.API_ROLE, role);
+    },
+
+    get() {
+        const key = localStorage.getItem(this.API_KEY);
+        const role = localStorage.getItem(this.API_ROLE);
+        return key ? { key, role } : null;
+    },
+
+    remove() {
+        localStorage.removeItem(this.API_KEY);
+        localStorage.removeItem(this.API_ROLE);
+    }
+};
+
+// ==================== RAG知识库问答 ====================
+let ragIsLoading = false;
+
+function initRAGPage() {
+    const sendBtn = document.getElementById('rag-send-btn');
+    const inputArea = document.getElementById('rag-input');
+    const clearBtn = document.getElementById('btn-clear-rag');
+
+    sendBtn.addEventListener('click', sendRAGQuestion);
+    inputArea.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' && !e.shiftKey) {
             e.preventDefault();
-            sendAIMessage();
+            sendRAGQuestion();
         }
     });
 
-    imageBtn.addEventListener('click', generateImage);
+    clearBtn.addEventListener('click', () => {
+        const chatBox = document.getElementById('rag-chat-box');
+        chatBox.innerHTML = `
+            <div class="ai-message ai-welcome">
+                <div class="ai-avatar">RAG</div>
+                <div class="ai-content">
+                    <p>您好！我是知识库问答助手，基于《三国演义》知识库为您提供准确解答。</p>
+                    <p>我会从知识库中检索相关文档和问答对，为您提供有依据的回答。</p>
+                    <ul>
+                        <li>支持基于文档切片的语义检索</li>
+                        <li>支持基于问答对的参考匹配</li>
+                        <li>回答附带引用来源</li>
+                    </ul>
+                </div>
+            </div>
+        `;
+    });
+}
+
+function setRAGQuestion(question) {
+    document.getElementById('rag-input').value = question;
+    sendRAGQuestion();
+}
+
+async function sendRAGQuestion() {
+    if (ragIsLoading) return;
+
+    const inputArea = document.getElementById('rag-input');
+    const question = inputArea.value.trim();
+    const chatBox = document.getElementById('rag-chat-box');
+    const sendBtn = document.getElementById('rag-send-btn');
+
+    if (!question) {
+        showToast('请输入问题', 'warning');
+        return;
+    }
+
+    const topKChunks = parseInt(document.getElementById('rag-top-k-chunks').value) || 3;
+    const topKQa = parseInt(document.getElementById('rag-top-k-qa').value) || 2;
+
+    // 添加用户消息
+    addRAGMessage('user', question);
+    inputArea.value = '';
+
+    // 添加加载提示
+    const loadingDiv = document.createElement('div');
+    loadingDiv.className = 'ai-message ai-assistant';
+    loadingDiv.id = 'rag-loading';
+    loadingDiv.innerHTML = `
+        <div class="ai-avatar">RAG</div>
+        <div class="ai-content">
+            <div class="loading">正在检索知识库并生成回答...</div>
+        </div>
+    `;
+    chatBox.appendChild(loadingDiv);
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    ragIsLoading = true;
+    sendBtn.disabled = true;
+    inputArea.disabled = true;
+
+    try {
+        const result = await AIAPI.ragAsk(question, topKChunks, topKQa);
+
+        // 移除加载提示
+        const loadingEl = document.getElementById('rag-loading');
+        if (loadingEl) loadingEl.remove();
+
+        // 构建回答消息
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'ai-message ai-assistant';
+        msgDiv.innerHTML = `
+            <div class="ai-avatar">RAG</div>
+            <div class="ai-content">
+                <div class="rag-answer">${formatRAGAnswer(result.answer)}</div>
+                ${renderRAGReferences(result.references, result.chunks_count, result.qa_pairs_count)}
+            </div>
+        `;
+        chatBox.appendChild(msgDiv);
+    } catch (error) {
+        const loadingEl = document.getElementById('rag-loading');
+        if (loadingEl) loadingEl.remove();
+
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'ai-message ai-assistant';
+        msgDiv.innerHTML = `
+            <div class="ai-avatar">RAG</div>
+            <div class="ai-content">
+                <p style="color:var(--danger-color)">${error.message}</p>
+            </div>
+        `;
+        chatBox.appendChild(msgDiv);
+    } finally {
+        ragIsLoading = false;
+        sendBtn.disabled = false;
+        inputArea.disabled = false;
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+}
+
+function addRAGMessage(role, content) {
+    const chatBox = document.getElementById('rag-chat-box');
+    const msgDiv = document.createElement('div');
+    msgDiv.className = `ai-message ai-${role}`;
+    msgDiv.innerHTML = `
+        <div class="ai-avatar">${role === 'user' ? '我' : 'RAG'}</div>
+        <div class="ai-content">
+            <p>${content.replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>')}</p>
+        </div>
+    `;
+    chatBox.appendChild(msgDiv);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function formatRAGAnswer(text) {
+    if (!text) return '';
+    return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/\n/g, '<br>');
+}
+
+function renderRAGReferences(references, chunksCount, qaPairsCount) {
+    if (!references || references.length === 0) return '';
+
+    let html = `<div class="rag-references">
+        <div class="rag-refs-header" onclick="this.parentElement.classList.toggle('collapsed')">
+            <span>引用来源（${chunksCount} 个文档切片，${qaPairsCount} 个问答对）</span>
+            <span class="rag-refs-toggle">展开/收起</span>
+        </div>
+        <div class="rag-refs-body">`;
+
+    references.forEach((ref, index) => {
+        if (ref.type === 'document') {
+            html += `<div class="rag-ref-item rag-ref-doc">
+                <div class="rag-ref-label">文档切片 #${index + 1}</div>
+                <div class="rag-ref-title">${escapeHtml(ref.title || '无标题')}</div>
+                <div class="rag-ref-content">${escapeHtml(ref.content || '')}</div>
+                ${ref.source ? `<div class="rag-ref-source">来源：${escapeHtml(ref.source)}</div>` : ''}
+            </div>`;
+        } else if (ref.type === 'qa_pair') {
+            html += `<div class="rag-ref-item rag-ref-qa">
+                <div class="rag-ref-label">问答对 #${index + 1}</div>
+                <div class="rag-ref-qa-q">问：${escapeHtml(ref.question || '')}</div>
+                <div class="rag-ref-qa-a">答：${escapeHtml(ref.answer || '')}</div>
+                ${ref.reasoning ? `<div class="rag-ref-qa-r">推理：${escapeHtml(ref.reasoning)}</div>` : ''}
+            </div>`;
+        }
+    });
+
+    html += '</div></div>';
+    return html;
 }
 
 // ==================== 数据查询页面 ====================
@@ -1311,92 +1594,285 @@ function text2sqlGoPage(page) {
     fetchText2SQLResult();
 }
 
-async function sendAIMessage() {
-    const input = document.getElementById('ai-input');
-    const message = input.value.trim();
-    const model = document.getElementById('ai-model-select').value;
+// ==================== AI助手页面 ====================
+function initAIPage() {
+    const sendBtn = document.getElementById('ai-send-btn');
+    const inputArea = document.getElementById('ai-input');
     const chatBox = document.getElementById('ai-chat-box');
+    const modelSelect = document.getElementById('ai-model-select');
 
-    if (!message) return;
+    let isGenerating = false;
 
-    // 添加用户消息
-    chatBox.innerHTML += `
-        <div class="ai-message user">
-            <div class="ai-avatar">我</div>
-            <div class="ai-content"><p>${escapeHtml(message)}</p></div>
-        </div>
-    `;
+    async function sendMessage() {
+        if (isGenerating) return;
 
-    input.value = '';
-    chatBox.scrollTop = chatBox.scrollHeight;
-
-    // 添加加载提示
-    const loadingHtml = `
-        <div class="ai-message" id="ai-loading">
-            <div class="ai-avatar">AI</div>
-            <div class="ai-content"><p>思考中...</p></div>
-        </div>
-    `;
-    chatBox.innerHTML += loadingHtml;
-    chatBox.scrollTop = chatBox.scrollHeight;
-
-    try {
-        const result = await AIAPI.chat(message, model);
-        document.getElementById('ai-loading').remove();
-
-        if (result.code === 200) {
-            chatBox.innerHTML += `
-                <div class="ai-message">
-                    <div class="ai-avatar">AI</div>
-                    <div class="ai-content"><p>${formatAIResponse(result.data)}</p></div>
-                </div>
-            `;
-        } else {
-            chatBox.innerHTML += `
-                <div class="ai-message">
-                    <div class="ai-avatar">AI</div>
-                    <div class="ai-content"><p style="color:var(--danger-color)">${result.message || '请求失败'}</p></div>
-                </div>
-            `;
+        const message = inputArea.value.trim();
+        if (!message) {
+            showToast('请输入问题', 'warning');
+            return;
         }
-    } catch (error) {
-        document.getElementById('ai-loading').remove();
-        chatBox.innerHTML += `
-            <div class="ai-message">
-                <div class="ai-avatar">AI</div>
-                <div class="ai-content"><p style="color:var(--danger-color)">${error.message}</p></div>
+
+        const model = modelSelect.value;
+
+        // 添加用户消息
+        addAIMessage('user', message);
+        inputArea.value = '';
+
+        // 创建AI消息区域
+        const aiMessage = createAIMessageElement();
+        const reasoningDiv = document.createElement('div');
+        reasoningDiv.className = 'ai-reasoning';
+        reasoningDiv.style.display = 'none';
+
+        const reasoningContent = document.createElement('div');
+        reasoningContent.className = 'ai-reasoning-content';
+        reasoningContent.style.display = 'none';
+
+        const contentDiv = document.createElement('div');
+        contentDiv.className = 'ai-content-text';
+
+        aiMessage.querySelector('.ai-content').appendChild(reasoningDiv);
+        aiMessage.querySelector('.ai-content').appendChild(reasoningContent);
+        aiMessage.querySelector('.ai-content').appendChild(contentDiv);
+
+        chatBox.appendChild(aiMessage);
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        isGenerating = true;
+        sendBtn.disabled = true;
+        inputArea.disabled = true;
+
+        try {
+            await AIAPI.chat(message, model, {
+                onReasoning: (content) => {
+                    reasoningDiv.style.display = 'block';
+                    reasoningContent.style.display = 'block';
+                    reasoningContent.innerHTML += content;
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                },
+                onReasoningEnd: () => {
+                    reasoningContent.innerHTML += '<span class="reasoning-end">思考完成</span>';
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                },
+                onContent: (content) => {
+                    const escaped = content
+                        .replace(/&/g, '&amp;')
+                        .replace(/</g, '&lt;')
+                        .replace(/>/g, '&gt;')
+                        .replace(/\n/g, '<br>');
+                    contentDiv.innerHTML += escaped;
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                },
+                onDone: () => {
+                    console.log('AI回复完成');
+                },
+                onError: (error) => {
+                    contentDiv.innerHTML = `<span style="color: #ff4d4f;">错误: ${error}</span>`;
+                    showToast('AI回复出错', 'error');
+                }
+            });
+        } catch (error) {
+            contentDiv.innerHTML = `<span style="color: #ff4d4f;">错误: ${error.message}</span>`;
+            showToast(error.message, 'error');
+        } finally {
+            isGenerating = false;
+            sendBtn.disabled = false;
+            inputArea.disabled = false;
+        }
+    }
+
+    function addAIMessage(role, content) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `ai-message ai-${role}`;
+        msgDiv.innerHTML = `
+            <div class="ai-avatar">${role === 'user' ? '我' : 'AI'}</div>
+            <div class="ai-content">
+                <p>${content.replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>')}</p>
             </div>
         `;
+        chatBox.appendChild(msgDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
     }
 
-    chatBox.scrollTop = chatBox.scrollHeight;
-}
-
-async function generateImage() {
-    const prompt = document.getElementById('ai-image-prompt').value.trim();
-    const resultDiv = document.getElementById('ai-image-result');
-
-    if (!prompt) {
-        showToast('请输入图片描述', 'error');
-        return;
+    function createAIMessageElement() {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'ai-message ai-assistant';
+        msgDiv.innerHTML = `
+            <div class="ai-avatar">AI</div>
+            <div class="ai-content"></div>
+        `;
+        return msgDiv;
     }
 
-    resultDiv.innerHTML = '<p style="color:var(--text-muted)">正在生成图片...</p>';
+    sendBtn.addEventListener('click', sendMessage);
 
-    try {
-        const result = await AIAPI.image(prompt);
-        if (result.code === 200 && result.data && result.data.image_url) {
-            resultDiv.innerHTML = `<img src="${result.data.image_url}" alt="AI生成的图片" style="max-width:100%;border-radius:8px;margin-top:12px">`;
-        } else {
-            resultDiv.innerHTML = '<p style="color:var(--danger-color)">生成失败</p>';
+    inputArea.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendMessage();
         }
-    } catch (error) {
-        resultDiv.innerHTML = `<p style="color:var(--danger-color)">${error.message}</p>`;
-    }
+    });
 }
 
-function formatAIResponse(text) {
-    return escapeHtml(text).replace(/\n/g, '<br>');
+// ==================== 林黛玉页面初始化 ====================
+let daiYuSessionId = null;
+let daiYuLastUser = null;  // 记录上一个用户
+
+function initLinDaiyuPage() {
+    const sendBtn = document.getElementById('daiyu-send-btn');
+    const inputArea = document.getElementById('daiyu-input');
+    const chatBox = document.getElementById('daiyu-chat-box');
+    const newSessionBtn = document.getElementById('btn-new-daiyu-session');
+
+    const currentUser = TokenManager.getUser();
+
+    // 检查用户是否变化，变化则重置会话（只清空有实际对话的，不清空初始问候）
+    if (daiYuLastUser !== null && daiYuLastUser !== currentUser) {
+        daiYuSessionId = null;
+        daiYuLastUser = currentUser;
+        // 只清空用户和助手消息，保留问候语
+        const welcomeMsg = chatBox.querySelector('.daiyu-welcome');
+        chatBox.innerHTML = '';
+        if (welcomeMsg) chatBox.appendChild(welcomeMsg);
+    } else if (daiYuLastUser === null) {
+        daiYuLastUser = currentUser;
+    }
+
+    let isGenerating = false;
+
+    async function sendMessage() {
+        if (isGenerating) return;
+
+        const message = inputArea.value.trim();
+        if (!message) {
+            showToast('请输入内容', 'warning');
+            return;
+        }
+
+        // 添加用户消息
+        addDaiyuMessage('user', message);
+        inputArea.value = '';
+
+        // 创建黛玉回复区域
+        const daiYuMsg = createDaiyuMessageElement();
+        const contentDiv = daiYuMsg.querySelector('.daiyu-content');
+        contentDiv.innerHTML = '<div class="loading">颦儿正在思索...</div>';
+
+        chatBox.appendChild(daiYuMsg);
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        isGenerating = true;
+        sendBtn.disabled = true;
+        inputArea.disabled = true;
+
+        try {
+            const result = await LinDaiyuAPI.chat(message, daiYuSessionId);
+            
+            // 构建回复内容（文本 + 图片）
+            let replyHtml = result.content
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/\n/g, '<br>');
+            
+            // 如果有生成的图片，添加到回复中
+            if (result.images && result.images.length > 0) {
+                replyHtml += '<div class="daiyu-images">';
+                result.images.forEach(img => {
+                    replyHtml += `
+                        <div class="daiyu-image-item">
+                            <img src="${img.url}" alt="林黛玉生成的图片" 
+                                 onclick="window.open('${img.url}', '_blank')"
+                                 title="点击查看大图">
+                        </div>
+                    `;
+                });
+                replyHtml += '</div>';
+            }
+            
+            contentDiv.innerHTML = replyHtml;
+            
+            chatBox.scrollTop = chatBox.scrollHeight;
+            console.log('林黛玉回复完成，emotion:', result.emotion, 'images:', result.images);
+            
+        } catch (error) {
+            contentDiv.innerHTML = `<p style="color: #c0392b;">错误: ${escapeHtml(error.message)}</p>`;
+            showToast('回复出错: ' + error.message, 'error');
+        } finally {
+            isGenerating = false;
+            sendBtn.disabled = false;
+            inputArea.disabled = false;
+            inputArea.focus();
+        }
+    }
+
+    function addDaiyuMessage(role, content) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `daiyu-message ${role}`;
+        msgDiv.innerHTML = `
+            <div class="daiyu-avatar">
+                <div class="daiyu-avatar-img">${role === 'user' ? '我' : '黛'}</div>
+            </div>
+            <div class="daiyu-content">
+                <p>${content.replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>')}</p>
+            </div>
+        `;
+        chatBox.appendChild(msgDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function createDaiyuMessageElement() {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'daiyu-message assistant';
+        msgDiv.innerHTML = `
+            <div class="daiyu-avatar">
+                <div class="daiyu-avatar-img">黛</div>
+            </div>
+            <div class="daiyu-content"></div>
+        `;
+        return msgDiv;
+    }
+
+    // 新对话按钮
+    newSessionBtn.addEventListener('click', () => {
+        daiYuSessionId = null;
+        chatBox.innerHTML = `
+            <div class="daiyu-message daiyu-welcome">
+                <div class="daiyu-avatar">
+                    <div class="daiyu-avatar-img">黛</div>
+                </div>
+                <div class="daiyu-content">
+                    <p>黛玉轻声道：</p>
+                    <p>"宝哥哥，你来了。"</p>
+                    <p>"我这里有一本《西厢记》，不知你可曾读过？"</p>
+                    <p class="daiyu-hint">她微微垂眸，似有千言万语，却又欲说还休...</p>
+                </div>
+            </div>
+        `;
+        showToast('已开启新对话', 'success');
+    });
+
+    sendBtn.addEventListener('click', sendMessage);
+
+    inputArea.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendMessage();
+        }
+    });
+}
+
+// 获取工具图标
+function getToolIcon(toolName) {
+    const iconMap = {
+        '图像生成': '🎨',
+        '飞花令': '🌸',
+        '对联': '📜',
+        '作文点评': '✍️',
+        '文学分析': '📚',
+        '情绪识别': '💭'
+    };
+    return iconMap[toolName] || '⚙️';
 }
 
 function escapeHtml(text) {
@@ -1464,165 +1940,6 @@ function renderPagination(containerId, totalPages, currentPage, onPageChange) {
 
     // 保存回调函数供按钮使用
     window._pageCallback = onPageChange;
-}
-
-// ==================== AI助手页面 ====================
-function initAIPage() {
-    const sendBtn = document.getElementById('ai-send-btn');
-    const inputArea = document.getElementById('ai-input');
-    const chatBox = document.getElementById('ai-chat-box');
-    const modelSelect = document.getElementById('ai-model-select');
-    const imageBtn = document.getElementById('ai-image-btn');
-    const imagePrompt = document.getElementById('ai-image-prompt');
-    const imageResult = document.getElementById('ai-image-result');
-
-    // 发送消息
-    let isGenerating = false;
-
-    async function sendMessage() {
-        if (isGenerating) return;
-
-        const message = inputArea.value.trim();
-        if (!message) {
-            showToast('请输入问题', 'warning');
-            return;
-        }
-
-        const model = modelSelect.value;
-
-        // 添加用户消息
-        addAIMessage('user', message);
-        inputArea.value = '';
-
-        // 创建AI消息区域
-        const aiMessage = createAIMessageElement();
-        const reasoningDiv = document.createElement('div');
-        reasoningDiv.className = 'ai-reasoning';
-        reasoningDiv.style.display = 'none';
-
-        const reasoningContent = document.createElement('div');
-        reasoningContent.className = 'ai-reasoning-content';
-        reasoningContent.style.display = 'none';
-
-        const contentDiv = document.createElement('div');
-        contentDiv.className = 'ai-content-text';
-
-        aiMessage.querySelector('.ai-content').appendChild(reasoningDiv);
-        aiMessage.querySelector('.ai-content').appendChild(reasoningContent);
-        aiMessage.querySelector('.ai-content').appendChild(contentDiv);
-
-        chatBox.appendChild(aiMessage);
-        chatBox.scrollTop = chatBox.scrollHeight;
-
-        isGenerating = true;
-        sendBtn.disabled = true;
-        inputArea.disabled = true;
-
-        try {
-            await AIAPI.chat(message, model, {
-                onReasoning: (content) => {
-                    reasoningDiv.style.display = 'block';
-                    reasoningContent.style.display = 'block';
-                    reasoningContent.innerHTML += content;
-                    chatBox.scrollTop = chatBox.scrollHeight;
-                },
-                onReasoningEnd: () => {
-                    reasoningContent.innerHTML += '<span class="reasoning-end">思考完成</span>';
-                    chatBox.scrollTop = chatBox.scrollHeight;
-                },
-                onContent: (content) => {
-                    // 转义HTML
-                    const escaped = content
-                        .replace(/&/g, '&amp;')
-                        .replace(/</g, '&lt;')
-                        .replace(/>/g, '&gt;')
-                        .replace(/\n/g, '<br>');
-                    contentDiv.innerHTML += escaped;
-                    chatBox.scrollTop = chatBox.scrollHeight;
-                },
-                onDone: () => {
-                    console.log('AI回复完成');
-                },
-                onError: (error) => {
-                    contentDiv.innerHTML = `<span style="color: #ff4d4f;">错误: ${error}</span>`;
-                    showToast('AI回复出错', 'error');
-                }
-            });
-        } catch (error) {
-            contentDiv.innerHTML = `<span style="color: #ff4d4f;">错误: ${error.message}</span>`;
-            showToast(error.message, 'error');
-        } finally {
-            isGenerating = false;
-            sendBtn.disabled = false;
-            inputArea.disabled = false;
-        }
-    }
-
-    // 添加用户消息
-    function addAIMessage(role, content) {
-        const msgDiv = document.createElement('div');
-        msgDiv.className = `ai-message ai-${role}`;
-        msgDiv.innerHTML = `
-            <div class="ai-avatar">${role === 'user' ? '我' : 'AI'}</div>
-            <div class="ai-content">
-                <p>${content.replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>')}</p>
-            </div>
-        `;
-        chatBox.appendChild(msgDiv);
-        chatBox.scrollTop = chatBox.scrollHeight;
-    }
-
-    // 创建AI消息元素
-    function createAIMessageElement() {
-        const msgDiv = document.createElement('div');
-        msgDiv.className = 'ai-message ai-assistant';
-        msgDiv.innerHTML = `
-            <div class="ai-avatar">AI</div>
-            <div class="ai-content"></div>
-        `;
-        return msgDiv;
-    }
-
-    // 发送按钮点击
-    sendBtn.addEventListener('click', sendMessage);
-
-    // 回车发送（Shift+回车换行）
-    inputArea.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && !e.shiftKey) {
-            e.preventDefault();
-            sendMessage();
-        }
-    });
-
-    // AI绘图
-    imageBtn.addEventListener('click', async () => {
-        const prompt = imagePrompt.value.trim();
-        if (!prompt) {
-            showToast('请输入图片描述', 'warning');
-            return;
-        }
-
-        imageBtn.disabled = true;
-        imageResult.innerHTML = '<div class="loading">生成中...</div>';
-
-        try {
-            const result = await AIAPI.image(prompt);
-            if (result.code === 200) {
-                imageResult.innerHTML = `
-                    <div class="image-success">
-                        <p>生成成功!</p>
-                        <img src="${result.data.image_url}" alt="AI生成的图片" style="max-width: 100%; border-radius: 8px;">
-                    </div>
-                `;
-            } else {
-                imageResult.innerHTML = `<div class="image-error">生成失败: ${result.message}</div>`;
-            }
-        } catch (error) {
-            imageResult.innerHTML = `<div class="image-error">生成失败: ${error.message}</div>`;
-        } finally {
-            imageBtn.disabled = false;
-        }
-    });
 }
 
 async function loadClassList() {

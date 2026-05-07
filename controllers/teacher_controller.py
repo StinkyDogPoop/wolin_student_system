@@ -17,8 +17,9 @@ from dtos.teacher import (
     TeacherResponse, TeacherListResponse, CreateRes,
     MessageResponse, TeacherListItem
 )
-from dtos.token import CurrentUser, get_current_user_with_api_key
+from dtos.token import CurrentUser
 from middleware.permission import require_teacher
+from security import require_auth_or_api_key
 
 teacher_router = APIRouter()
 
@@ -32,7 +33,7 @@ async def get_teachers(
         page: int = Query(1, ge=1, description='页码，默认为1'),
         size: int = Query(3, ge=1, description='每页数量，默认为3'),
         db=Depends(get_db),
-        current_user: CurrentUser = Depends(get_current_user_with_api_key)):
+        current_user: CurrentUser = Depends(require_auth_or_api_key)):
     try:
         teachers_list = repo_get_teachers(
             db, phone_search, gender_search, position_search, name_search, page, size
@@ -163,7 +164,7 @@ async def update_teacher(
 async def get_teacher(
         teacher_id: int = Path(..., title='请输入教师编号', description='老师编号'),
         db=Depends(get_db),
-        current_user: CurrentUser = Depends(get_current_user_with_api_key)):
+        current_user: CurrentUser = Depends(require_auth_or_api_key)):
     try:
         teacher_info = repo_get_teacher_by_id(db, teacher_id)
         if teacher_info and len(teacher_info) > 0:

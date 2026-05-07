@@ -164,6 +164,16 @@ const AuthAPI = {
 
     async register(username, password) {
         return API.postJson(CONFIG.API.REGISTER, { username, password });
+    },
+
+    async getApiKey() {
+        const response = await fetch(CONFIG.API.API_KEY, {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${TokenManager.get()}`
+            }
+        });
+        return API.handleResponse(response);
     }
 };
 
@@ -398,17 +408,6 @@ const AIAPI = {
         }
     },
 
-    async image(prompt) {
-        const url = CONFIG.API.AI_IMAGE + '?prompt=' + encodeURIComponent(prompt);
-        const response = await fetch(url, {
-            method: 'POST',
-            headers: {
-                'Authorization': `Bearer ${TokenManager.get()}`
-            }
-        });
-        return API.handleResponse(response);
-    },
-
     /**
      * Text2SQL - 自然语言查询数据库
      * @param {string} question - 用户问题
@@ -422,5 +421,60 @@ const AIAPI = {
             page,
             page_size: pageSize
         });
+    },
+
+    /**
+     * RAG知识库问答
+     * @param {string} question - 用户问题
+     * @param {number} topKChunks - 检索文档切片数
+     * @param {number} topKQa - 检索问答对数
+     * @returns {Promise}
+     */
+    async ragAsk(question, topKChunks = 3, topKQa = 2) {
+        return API.postJson(CONFIG.API.AI_RAG_ASK, {
+            question,
+            top_k_chunks: topKChunks,
+            top_k_qa: topKQa
+        });
+    },
+
+    /**
+     * RAG服务健康检查
+     * @returns {Promise}
+     */
+    async ragHealth() {
+        return API.get(CONFIG.API.AI_RAG_HEALTH);
+    }
+};
+
+// ==================== 林黛玉 API ====================
+const LinDaiyuAPI = {
+    /**
+     * 林黛玉聊天 - 普通响应
+     * @param {string} message - 用户消息
+     * @param {string} sessionId - 会话ID
+     * @returns {Promise<{content: string, emotion: string, images: Array}>}
+     */
+    async chat(message, sessionId = null) {
+        const url = CONFIG.API.AI_LIN_DAIYU + '?message=' + encodeURIComponent(message);
+        if (sessionId) url += '&session_id=' + encodeURIComponent(sessionId);
+
+        const response = await fetch(url, {
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${TokenManager.get()}`
+            }
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.message || data.detail || '请求失败');
+        }
+        
+        return { 
+            content: data.content, 
+            emotion: data.emotion,
+            images: data.images || []
+        };
     }
 };

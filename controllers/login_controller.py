@@ -6,7 +6,7 @@ from dtos.login import (
     LoginRespond, LoginRegistration, RegisterRespond,
     ApiKeyRespond, UserInfo, LoginRequest
 )
-from dtos.token import create_access_token, ACCESS_TOKEN_EXPIRE_MINUTES, get_current_user_with_api_key, CurrentUser
+from dtos.token import create_access_token, ACCESS_TOKEN_EXPIRE_MINUTES, require_token_auth, CurrentUser
 from datetime import timedelta
 
 login_router = APIRouter()
@@ -78,7 +78,7 @@ async def register(user: LoginRegistration, db=Depends(get_db)):
 @login_router.post("/api_key", response_model=ApiKeyRespond, summary='生成API Key')
 async def create_api_key(
         db=Depends(get_db),
-        current_user: CurrentUser = Depends(get_current_user_with_api_key)):
+        current_user: CurrentUser = Depends(require_token_auth)):
     """
     生成用户专属 API Key
     - 老师：完整权限（查询、增删改、全部AI功能）

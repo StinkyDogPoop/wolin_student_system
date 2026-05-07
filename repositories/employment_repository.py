@@ -1,7 +1,7 @@
 from models.employment import Employment
 from models.student import Student
 from models.class_ import ClassInfo
-from dtos.employment import ReqEmpstu, ResEmpstu
+from dtos.employment import ReqEmpstu
 from sqlalchemy.orm import Session
 
 

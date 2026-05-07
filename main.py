@@ -6,52 +6,20 @@ from controllers import score_controller
 from controllers import statistics_controller
 from controllers import login_controller
 from controllers import ai_controller
+from controllers import ai_rag_controller
+from controllers import lin_daiyu_controller
 from services.ai import ai_sql_router
 from fastapi import FastAPI, Depends, Request, Security
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
-from fastapi.security import OAuth2PasswordBearer
+from security import oauth2_scheme
 from dtos.token import get_current_user_with_api_key, WHITE_LIST, CurrentUser
 from utils.logger import get_logger, RequestLogger
 import os
 
-# OAuth2 安全方案 - 用于 Swagger 显示 Authorize 按钮
-oauth2_scheme = OAuth2PasswordBearer(
-    tokenUrl="/login/login",
-    scopes={
-        "student": "学生权限",
-        "teacher": "老师权限"
-    }
-)
-
 # 初始化日志
 logger = get_logger('main')
-
-# ==================== 组合认证依赖 ====================
-def combined_auth(
-    request: Request,
-    token: str = Security(oauth2_scheme)
-) -> CurrentUser:
-    """
-    组合认证依赖：同时支持 JWT Token 和 API Key
-    """
-    from fastapi import HTTPException
-    from dtos.token import decode_token
-
-    # 检查是否有 API Key
-    api_key = request.headers.get("X-API-Key")
-    if api_key:
-        if api_key.startswith("wolin_t_"):
-            return CurrentUser(username="api_user", role="teacher")
-        elif api_key.startswith("wolin_s_"):
-            return CurrentUser(username="api_user", role="student")
-        else:
-            raise HTTPException(status_code=403, detail="无效的 API Key")
-
-    # 否则使用 JWT Token
-    token_data = decode_token(token)
-    return CurrentUser(username=token_data.username, role=token_data.role)
 
 app = FastAPI(
     title='沃林学生管理系统',
@@ -247,16 +215,24 @@ async def root():
 # ==================== 组合认证依赖 ====================
 def combined_auth(
     request: Request,
-    token: str = Security(oauth2_scheme)
+    token: str = Security(oauth2_scheme, scopes=[])
 ) -> CurrentUser:
     """
     组合认证依赖：同时支持 JWT Token 和 API Key
+    用于 Swagger 显示锁图标，同时支持 API Key 认证
+    优先级：API Key > JWT Token
     """
     from fastapi import HTTPException
-    from dtos.token import decode_token
 
-    # 检查是否有 API Key
-    api_key = request.headers.get("X-API-Key")
+    # 优先检查 API Key (header 或 query params)
+    api_key = (
+        request.headers.get("X-API-Key") or
+        request.headers.get("x-api-key") or
+        request.headers.get("api-key") or
+        request.query_params.get("api_key") or
+        request.query_params.get("api-key")
+    )
+
     if api_key:
         if api_key.startswith("wolin_t_"):
             return CurrentUser(username="api_user", role="teacher")
@@ -265,7 +241,8 @@ def combined_auth(
         else:
             raise HTTPException(status_code=403, detail="无效的 API Key")
 
-    # 否则使用 JWT Token
+    # 没有 API Key，使用 JWT Token（由 Security(oauth2_scheme) 提供）
+    from dtos.token import decode_token
     token_data = decode_token(token)
     return CurrentUser(username=token_data.username, role=token_data.role)
 
@@ -274,60 +251,18 @@ def combined_auth(
 # 登录/注册路由：不需要认证（由中间件白名单控制）
 app.include_router(login_controller.login_router, prefix='/login', tags=['登入模块'])
 
-# 以下路由需要认证：通过全局 dependencies 挂载认证依赖
+# 以下路由通过各 controller 内部的 require_auth_or_api_key 依赖进行认证
 # 支持 JWT Token (OAuth2) 和 API Key 两种认证方式
-app.include_router(
-    student_controller.stu_router,
-    prefix='/students',
-    tags=["学生模块"],
-    dependencies=[Depends(combined_auth)]
-)
-app.include_router(
-    class_controller.cla_router,
-    prefix='/classes',
-    tags=["班级模块"],
-    dependencies=[Depends(combined_auth)]
-)
-app.include_router(
-    teacher_controller.teacher_router,
-    prefix='/teachers',
-    tags=["老师模块"],
-    dependencies=[Depends(combined_auth)]
-)
-app.include_router(
-    score_controller.score_router,
-    prefix='/scores',
-    tags=["成绩模块"],
-    dependencies=[Depends(combined_auth)]
-)
-app.include_router(
-    employment_controller.router,
-    prefix='/employment',
-    tags=["就业信息模块"],
-    dependencies=[Depends(combined_auth)]
-)
-app.include_router(
-    statistics_controller.statistics_router,
-    prefix='/statistics',
-    tags=["统计分析模块"],
-    dependencies=[Depends(combined_auth)]
-)
-
-# AI问答路由（需要认证）
-app.include_router(
-    ai_controller.ai_router,
-    prefix='/ai',
-    tags=["AI问答模块"],
-    dependencies=[Depends(combined_auth)]
-)
-
-# AI Text2SQL路由（需要认证）
-app.include_router(
-    ai_sql_router,
-    prefix='/ai',
-    tags=["AI问答模块"],
-    dependencies=[Depends(combined_auth)]
-)
+app.include_router(student_controller.stu_router, prefix='/students', tags=["学生模块"])
+app.include_router(class_controller.cla_router, prefix='/classes', tags=["班级模块"])
+app.include_router(teacher_controller.teacher_router, prefix='/teachers', tags=["老师模块"])
+app.include_router(score_controller.score_router, prefix='/scores', tags=["成绩模块"])
+app.include_router(employment_controller.router, prefix='/employment', tags=["就业信息模块"])
+app.include_router(statistics_controller.statistics_router, prefix='/statistics', tags=["统计分析模块"])
+app.include_router(ai_controller.ai_router, prefix='/ai', tags=["AI问答模块"])
+app.include_router(ai_sql_router, prefix='/ai', tags=["AI问答模块"])
+app.include_router(ai_rag_controller.rag_router, prefix='/ai', tags=["AI问答模块"])
+app.include_router(lin_daiyu_controller.lin_daiyu_router, prefix='/ai', tags=["林黛玉Agent模块"])
 
 if __name__ == '__main__':
     import uvicorn

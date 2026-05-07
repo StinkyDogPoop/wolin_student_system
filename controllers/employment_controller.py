@@ -6,8 +6,9 @@ from repositories.employment_repository import (
     delete_employment_data, restore_employment_data, add_employment_data
 )
 from dtos.employment import ReqEmpstu, ResEmpstu, ResEmp, GetEmp, GetEmpstuinfo
-from dtos.token import CurrentUser, get_current_user_with_api_key
+from dtos.token import CurrentUser
 from middleware.permission import require_teacher
+from security import require_auth_or_api_key
 
 router = APIRouter()
 
@@ -16,7 +17,7 @@ router = APIRouter()
 def stu_info(stu_id: int = None, name: str = None, company: str = None,
              salary: float = None, class_id: int = None, class_name: str = None,
              db: Session = Depends(get_db),
-             current_user: CurrentUser = Depends(get_current_user_with_api_key)):
+             current_user: CurrentUser = Depends(require_auth_or_api_key)):
     try:
         info = get_employment_data(db, stu_id, name, company, salary, class_id, class_name)
         if not info:

@@ -7,8 +7,9 @@ from repositories.statistics_repository import (
     get_stu_employ_time, get_class_employment
 )
 from dtos.statistics import StatisticsRespond, StudentOver18Response
-from dtos.token import CurrentUser, get_current_user_with_api_key
+from dtos.token import CurrentUser
 from middleware.permission import require_teacher
+from security import require_auth_or_api_key
 
 statistics_router = APIRouter()
 
