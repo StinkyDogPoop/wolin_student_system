@@ -171,6 +171,57 @@ class LinDaiyuRepository:
             })
         return result
 
+    def get_recent_conversation_rounds(self, session_id: str, user_id: str, rounds: int = 10) -> list[dict]:
+        """
+        获取最近N轮对话（每轮 = 1条user消息 + 1条assistant回复）
+
+        Args:
+            session_id: 会话ID
+            user_id: 用户账号
+            rounds: 轮数（默认10轮 = 20条消息）
+
+        Returns:
+            [{round_num, user_msg, assistant_msg, user_emotion}, ...]
+        """
+        messages = self.get_messages(session_id, user_id, limit=rounds * 2 + 4)
+        if not messages:
+            return []
+
+        # 按时间排序（已经是ASC），取最后 rounds*2 条并配对为轮次
+        recent = messages[-(rounds * 2):]
+        conversation_rounds = []
+        round_num = 0
+
+        i = 0
+        while i < len(recent):
+            user_msg = None
+            assistant_msg = None
+            user_emotion = None
+
+            if recent[i].role == "user":
+                user_msg = recent[i].content
+                user_emotion = recent[i].emotion
+                # 找紧随其后的assistant消息
+                if i + 1 < len(recent) and recent[i + 1].role == "assistant":
+                    assistant_msg = recent[i + 1].content
+                    i += 2
+                else:
+                    i += 1
+                round_num += 1
+                conversation_rounds.append({
+                    "round_num": round_num,
+                    "user_msg": user_msg,
+                    "assistant_msg": assistant_msg or "",
+                    "user_emotion": user_emotion
+                })
+            elif recent[i].role == "assistant":
+                # assistant消息前面没有user消息（可能是首条），跳过
+                i += 1
+            else:
+                i += 1
+
+        return conversation_rounds[-rounds:] if len(conversation_rounds) > rounds else conversation_rounds
+
     def cleanup_expired_sessions(self):
         """清理过期会话"""
         expired = self.db.query(LinDaiyuSession).filter(

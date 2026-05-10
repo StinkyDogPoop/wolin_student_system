@@ -7,6 +7,7 @@
 const AppState = {
     currentPage: 'students',
     currentUser: null,
+    currentRole: null,
     studentPage: 1,
     teacherPage: 1,
     classPage: 0,
@@ -25,7 +26,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initScorePage();
     initEmploymentPage();
     initStatisticsPage();
-    initAIPage();
     initLinDaiyuPage();
     initRAGPage();
     initApiKeyPage();
@@ -38,29 +38,33 @@ function initAuth() {
     const logoutBtn = document.getElementById('logout-btn');
 
     // 登录
-    loginForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const username = document.getElementById('login-username').value;
-        const password = document.getElementById('login-password').value;
+    if (loginForm) {
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
 
-        try {
-            const result = await AuthAPI.login(username, password);
-            if (result.access_token) {
-                TokenManager.save(result.access_token, username);
-                AppState.currentUser = username;
-                showAppPage();
-                showToast('登录成功', 'success');
-                loadClassList();
-            } else {
-                showToast(result.message || '登录失败', 'error');
+            try {
+                const result = await AuthAPI.login(username, password);
+                if (result.access_token) {
+                    TokenManager.save(result.access_token, username, result.data?.role);
+                    AppState.currentUser = username;
+                    AppState.currentRole = result.data?.role;
+                    showAppPage();
+                    showToast('登录成功', 'success');
+                    loadClassList();
+                } else {
+                    showToast(result.message || '登录失败', 'error');
+                }
+            } catch (error) {
+                showToast(error.message, 'error');
             }
-        } catch (error) {
-            showToast(error.message, 'error');
-        }
-    });
+        });
+    }
 
     // 注册
-    registerForm.addEventListener('submit', async (e) => {
+    if (registerForm) {
+        registerForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const username = document.getElementById('reg-username').value;
         const password = document.getElementById('reg-password').value;
@@ -83,29 +87,38 @@ function initAuth() {
             showToast(error.message, 'error');
         }
     });
+    }
 
     // 退出登录
-    logoutBtn.addEventListener('click', () => {
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', () => {
         TokenManager.remove();
         ApiKeyManager.remove();
         showAuthPage();
         showToast('已退出登录', 'info');
     });
+    }
 
     // 切换登录/注册
-    document.getElementById('show-register').addEventListener('click', (e) => {
-        e.preventDefault();
-        showRegisterForm();
-    });
-
-    document.getElementById('show-login').addEventListener('click', (e) => {
-        e.preventDefault();
-        showLoginForm();
-    });
+    const showRegisterLink = document.getElementById('show-register');
+    const showLoginLink = document.getElementById('show-login');
+    if (showRegisterLink) {
+        showRegisterLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showRegisterForm();
+        });
+    }
+    if (showLoginLink) {
+        showLoginLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showLoginForm();
+        });
+    }
 
     // 检查登录状态
     if (TokenManager.isLoggedIn()) {
         AppState.currentUser = TokenManager.getUser();
+        AppState.currentRole = TokenManager.getRole();
         showAppPage();
         loadClassList();
     } else {
@@ -132,7 +145,13 @@ function showAppPage() {
     document.getElementById('auth-page').style.display = 'none';
     document.getElementById('app-page').style.display = 'block';
     document.getElementById('current-user').textContent = AppState.currentUser;
-    
+
+    // 教师角色显示 Agent 切换按钮
+    const switchBtn = document.getElementById('btn-agent-switch');
+    if (switchBtn) {
+        switchBtn.style.display = AppState.currentRole === 'teacher' ? 'inline-block' : 'none';
+    }
+
     // 检查林黛玉页面用户是否变化，变化则重置
     const currentUser = TokenManager.getUser();
     if (daiYuLastUser !== null && daiYuLastUser !== currentUser) {
@@ -199,8 +218,6 @@ function switchPage(pageName) {
             break;
         case 'statistics':
             loadClassListForStats();
-            break;
-        case 'ai':
             break;
         case 'text2sql':
             initText2SQLPage();
@@ -1594,131 +1611,95 @@ function text2sqlGoPage(page) {
     fetchText2SQLResult();
 }
 
-// ==================== AI助手页面 ====================
-function initAIPage() {
-    const sendBtn = document.getElementById('ai-send-btn');
-    const inputArea = document.getElementById('ai-input');
-    const chatBox = document.getElementById('ai-chat-box');
-    const modelSelect = document.getElementById('ai-model-select');
-
-    let isGenerating = false;
-
-    async function sendMessage() {
-        if (isGenerating) return;
-
-        const message = inputArea.value.trim();
-        if (!message) {
-            showToast('请输入问题', 'warning');
-            return;
-        }
-
-        const model = modelSelect.value;
-
-        // 添加用户消息
-        addAIMessage('user', message);
-        inputArea.value = '';
-
-        // 创建AI消息区域
-        const aiMessage = createAIMessageElement();
-        const reasoningDiv = document.createElement('div');
-        reasoningDiv.className = 'ai-reasoning';
-        reasoningDiv.style.display = 'none';
-
-        const reasoningContent = document.createElement('div');
-        reasoningContent.className = 'ai-reasoning-content';
-        reasoningContent.style.display = 'none';
-
-        const contentDiv = document.createElement('div');
-        contentDiv.className = 'ai-content-text';
-
-        aiMessage.querySelector('.ai-content').appendChild(reasoningDiv);
-        aiMessage.querySelector('.ai-content').appendChild(reasoningContent);
-        aiMessage.querySelector('.ai-content').appendChild(contentDiv);
-
-        chatBox.appendChild(aiMessage);
-        chatBox.scrollTop = chatBox.scrollHeight;
-
-        isGenerating = true;
-        sendBtn.disabled = true;
-        inputArea.disabled = true;
-
-        try {
-            await AIAPI.chat(message, model, {
-                onReasoning: (content) => {
-                    reasoningDiv.style.display = 'block';
-                    reasoningContent.style.display = 'block';
-                    reasoningContent.innerHTML += content;
-                    chatBox.scrollTop = chatBox.scrollHeight;
-                },
-                onReasoningEnd: () => {
-                    reasoningContent.innerHTML += '<span class="reasoning-end">思考完成</span>';
-                    chatBox.scrollTop = chatBox.scrollHeight;
-                },
-                onContent: (content) => {
-                    const escaped = content
-                        .replace(/&/g, '&amp;')
-                        .replace(/</g, '&lt;')
-                        .replace(/>/g, '&gt;')
-                        .replace(/\n/g, '<br>');
-                    contentDiv.innerHTML += escaped;
-                    chatBox.scrollTop = chatBox.scrollHeight;
-                },
-                onDone: () => {
-                    console.log('AI回复完成');
-                },
-                onError: (error) => {
-                    contentDiv.innerHTML = `<span style="color: #ff4d4f;">错误: ${error}</span>`;
-                    showToast('AI回复出错', 'error');
-                }
-            });
-        } catch (error) {
-            contentDiv.innerHTML = `<span style="color: #ff4d4f;">错误: ${error.message}</span>`;
-            showToast(error.message, 'error');
-        } finally {
-            isGenerating = false;
-            sendBtn.disabled = false;
-            inputArea.disabled = false;
-        }
-    }
-
-    function addAIMessage(role, content) {
-        const msgDiv = document.createElement('div');
-        msgDiv.className = `ai-message ai-${role}`;
-        msgDiv.innerHTML = `
-            <div class="ai-avatar">${role === 'user' ? '我' : 'AI'}</div>
-            <div class="ai-content">
-                <p>${content.replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>')}</p>
-            </div>
-        `;
-        chatBox.appendChild(msgDiv);
-        chatBox.scrollTop = chatBox.scrollHeight;
-    }
-
-    function createAIMessageElement() {
-        const msgDiv = document.createElement('div');
-        msgDiv.className = 'ai-message ai-assistant';
-        msgDiv.innerHTML = `
-            <div class="ai-avatar">AI</div>
-            <div class="ai-content"></div>
-        `;
-        return msgDiv;
-    }
-
-    sendBtn.addEventListener('click', sendMessage);
-
-    inputArea.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && !e.shiftKey) {
-            e.preventDefault();
-            sendMessage();
-        }
-    });
-}
-
-// ==================== 林黛玉页面初始化 ====================
+// ==================== 林黛玉/教学助手页面初始化 ====================
 let daiYuSessionId = null;
 let daiYuLastUser = null;  // 记录上一个用户
+let currentAgent = 'lin-daiyu';  // 'lin-daiyu' 或 'teaching'
+let teachingSessionId = null;    // 教学助手独立 session
+let daiYuChatSaved = null;       // 保存林黛玉对话 HTML（切换时用）
+let teachingChatSaved = null;    // 保存教学助手对话 HTML（切换时用）
+
+// Agent 切换按钮更新
+function updateSwitchButton() {
+    const switchBtn = document.getElementById('btn-agent-switch');
+    const titleEl = document.getElementById('daiyu-page-title');
+    if (!switchBtn || !titleEl) return;
+
+    if (currentAgent === 'lin-daiyu') {
+        switchBtn.textContent = '切换到教学助手';
+        switchBtn.className = 'btn btn-outline btn-sm';
+        titleEl.textContent = '黛玉吟诗';
+    } else {
+        switchBtn.textContent = '切换到黛玉吟诗';
+        switchBtn.className = 'btn btn-primary btn-sm';
+        titleEl.textContent = '教学助手';
+    }
+}
+
+// 切换 Agent
+function toggleAgent() {
+    const chatBox = document.getElementById('daiyu-chat-box');
+    const inputArea = document.getElementById('daiyu-input');
+    const sendBtn = document.getElementById('daiyu-send-btn');
+
+    // 保存当前对话 HTML
+    if (currentAgent === 'lin-daiyu') {
+        daiYuChatSaved = chatBox.innerHTML;
+        currentAgent = 'teaching';
+        // 恢复教学助手对话或显示欢迎消息
+        if (teachingChatSaved) {
+            chatBox.innerHTML = teachingChatSaved;
+        } else {
+            chatBox.innerHTML = `
+                <div class="daiyu-message daiyu-welcome">
+                    <div class="daiyu-avatar">教</div>
+                    <div class="daiyu-content">
+                        <p>您好！我是<b>智能教学助手</b>，专注于辅助您的教学工作。</p>
+                        <p>我可以帮您：</p>
+                        <ul>
+                            <li><b>备课支持</b>：教案设计、PPT大纲、课堂案例</li>
+                            <li><b>资源生成</b>：练习题、互动游戏、板书设计</li>
+                            <li><b>学情分析</b>：学生数据查询、班级统计</li>
+                            <li><b>行政辅助</b>：家长信、班级通知、期末评语</li>
+                            <li><b>批量导入</b>：上传Excel/CSV表格批量导入学生/成绩/就业数据</li>
+                        </ul>
+                        <p>请告诉我您的教学需求吧！</p>
+                    </div>
+                </div>`;
+        }
+        if (inputArea) inputArea.placeholder = '请输入教学问题，或上传文件...';
+        if (sendBtn) sendBtn.textContent = '发送';
+    } else {
+        teachingChatSaved = chatBox.innerHTML;
+        currentAgent = 'lin-daiyu';
+        // 恢复林黛玉对话
+        if (daiYuChatSaved) {
+            chatBox.innerHTML = daiYuChatSaved;
+        } else {
+            chatBox.innerHTML = `
+                <div class="daiyu-message daiyu-welcome">
+                    <div class="daiyu-avatar">黛玉</div>
+                    <div class="daiyu-content">
+                        <p><b>这位同学，你来了。</b></p>
+                        <p>颦儿这厢有礼了。你想与我说些什么？</p>
+                    </div>
+                </div>`;
+        }
+        if (inputArea) inputArea.placeholder = '与颦儿说些什么...';
+        if (sendBtn) sendBtn.textContent = '吟诵';
+    }
+
+    updateSwitchButton();
+    if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
+}
 
 function initLinDaiyuPage() {
+    const switchBtn = document.getElementById('btn-agent-switch');
+    if (switchBtn) {
+        updateSwitchButton();
+        switchBtn.addEventListener('click', toggleAgent);
+    }
+
     const sendBtn = document.getElementById('daiyu-send-btn');
     const inputArea = document.getElementById('daiyu-input');
     const chatBox = document.getElementById('daiyu-chat-box');
@@ -1972,7 +1953,8 @@ function initLinDaiyuPage() {
         // 创建黛玉回复区域
         const daiYuMsg = createDaiyuMessageElement();
         const contentDiv = daiYuMsg.querySelector('.daiyu-content');
-        contentDiv.innerHTML = '<div class="loading">颦儿正在思索...</div>';
+        const loadingText = currentAgent === 'teaching' ? '教学助手正在思考...' : '颦儿正在思索...';
+        contentDiv.innerHTML = `<div class="loading">${loadingText}</div>`;
 
         chatBox.appendChild(daiYuMsg);
         chatBox.scrollTop = chatBox.scrollHeight;
@@ -1982,48 +1964,108 @@ function initLinDaiyuPage() {
         inputArea.disabled = true;
 
         try {
-            let result;
-            if (hasMedia) {
-                // 使用多媒体接口
-                const fileList = new DataTransfer();
-                filesToUpload.forEach(file => fileList.items.add(file));
+            let replyHtml;
 
-                result = await LinDaiyuAPI.chatWithMedia(
-                    message || '',
-                    filesToUpload,
-                    daiYuSessionId
-                );
+            if (currentAgent === 'teaching') {
+                // === 教学助手模式 ===
+                let result;
+                if (hasMedia) {
+                    result = await TeachingAPI.chatWithMedia(
+                        message || '', filesToUpload, teachingSessionId
+                    );
+                } else {
+                    result = await TeachingAPI.chat(message, teachingSessionId);
+                }
+
+                replyHtml = result.content
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/\n/g, '<br>');
+
+                // 显示工具调用标签
+                if (result.tool_calls && result.tool_calls.length > 0) {
+                    replyHtml += '<div class="daiyu-tools" style="margin-top:8px;opacity:0.7;font-size:12px;">';
+                    replyHtml += '工具调用：' + result.tool_calls.map(t => `<span style="background:#e6f7ff;padding:2px 6px;border-radius:3px;margin:0 2px;">${escapeHtml(t)}</span>`).join('');
+                    replyHtml += '</div>';
+                }
+
+                // 显示解析文件信息
+                if (result.parsed_files && result.parsed_files.length > 0) {
+                    result.parsed_files.forEach(pf => {
+                        if (pf.success && pf.preview_md) {
+                            replyHtml += '<div style="margin-top:8px;"><b>文件预览：</b><pre style="background:#f5f5f5;padding:8px;overflow-x:auto;font-size:12px;white-space:pre-wrap;">' + escapeHtml(pf.preview_md) + '</pre></div>';
+                        }
+                    });
+                }
+
+                // 显示可下载的生成文件
+                if (result.download_files && result.download_files.length > 0) {
+                    replyHtml += '<div class="daiyu-downloads" style="margin-top:12px;padding:12px;background:#f0f7ff;border-radius:8px;border:1px solid #d0e3f7;">';
+                    replyHtml += '<div style="font-weight:600;margin-bottom:8px;font-size:14px;">下载生成的文件：</div>';
+                    result.download_files.forEach(df => {
+                        const safeFileId = escapeHtml(df.file_id);
+                        const safeFilename = escapeHtml(df.filename);
+                        replyHtml += `<button class="download-file-btn" data-file-id="${safeFileId}" data-filename="${safeFilename}" style="display:inline-block;margin:4px;padding:8px 14px;background:#4A90D9;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px;">${safeFilename}</button>`;
+                    });
+                    replyHtml += '</div>';
+                }
+
             } else {
-                // 普通文本接口
-                result = await LinDaiyuAPI.chat(message, daiYuSessionId);
-            }
+                // === 林黛玉模式 ===
+                let result;
+                if (hasMedia) {
+                    result = await LinDaiyuAPI.chatWithMedia(
+                        message || '', filesToUpload, daiYuSessionId
+                    );
+                } else {
+                    result = await LinDaiyuAPI.chat(message, daiYuSessionId);
+                }
 
-            // 构建回复内容（文本 + 图片）
-            let replyHtml = result.content
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/\n/g, '<br>');
+                replyHtml = result.content
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/\n/g, '<br>');
 
-            // 如果有生成的图片，添加到回复中
-            if (result.images && result.images.length > 0) {
-                replyHtml += '<div class="daiyu-images">';
-                result.images.forEach(img => {
-                    replyHtml += `
-                        <div class="daiyu-image-item">
-                            <img src="${img.url}" alt="林黛玉生成的图片"
-                                 onclick="window.open('${img.url}', '_blank')"
-                                 title="点击查看大图">
-                        </div>
-                    `;
-                });
-                replyHtml += '</div>';
+                // 如果有生成的图片，添加到回复中
+                if (result.images && result.images.length > 0) {
+                    replyHtml += '<div class="daiyu-images">';
+                    result.images.forEach(img => {
+                        replyHtml += `
+                            <div class="daiyu-image-item">
+                                <img src="${img.url}" alt="图片"
+                                     onclick="window.open('${img.url}', '_blank')"
+                                     title="点击查看大图">
+                            </div>
+                        `;
+                    });
+                    replyHtml += '</div>';
+                }
             }
 
             contentDiv.innerHTML = replyHtml;
-
             chatBox.scrollTop = chatBox.scrollHeight;
-            console.log('林黛玉回复完成，emotion:', result.emotion, 'images:', result.images);
+
+            // 绑定下载按钮事件
+            contentDiv.querySelectorAll('.download-file-btn').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const fileId = btn.dataset.fileId;
+                    const filename = btn.dataset.filename;
+                    try {
+                        btn.textContent = '下载中...';
+                        btn.disabled = true;
+                        await TeachingAPI.downloadFile(fileId, filename);
+                        btn.textContent = filename;
+                        btn.disabled = false;
+                        showToast('下载完成', 'success');
+                    } catch (err) {
+                        btn.textContent = filename;
+                        btn.disabled = false;
+                        showToast('下载失败: ' + err.message, 'error');
+                    }
+                });
+            });
 
         } catch (error) {
             contentDiv.innerHTML = `<p style="color: #c0392b;">错误: ${escapeHtml(error.message)}</p>`;
@@ -2075,9 +2117,10 @@ function initLinDaiyuPage() {
     function createDaiyuMessageElement() {
         const msgDiv = document.createElement('div');
         msgDiv.className = 'daiyu-message assistant';
+        const avatarChar = currentAgent === 'teaching' ? '教' : '黛';
         msgDiv.innerHTML = `
             <div class="daiyu-avatar">
-                <div class="daiyu-avatar-img">黛</div>
+                <div class="daiyu-avatar-img">${avatarChar}</div>
             </div>
             <div class="daiyu-content"></div>
         `;
@@ -2086,22 +2129,35 @@ function initLinDaiyuPage() {
 
     // 新对话按钮
     newSessionBtn.addEventListener('click', () => {
-        daiYuSessionId = null;
         selectedFiles = [];
         renderFilePreview();
-        chatBox.innerHTML = `
-            <div class="daiyu-message daiyu-welcome">
-                <div class="daiyu-avatar">
-                    <div class="daiyu-avatar-img">黛</div>
-                </div>
-                <div class="daiyu-content">
-                    <p>黛玉轻声道：</p>
-                    <p>"宝哥哥，你来了。"</p>
-                    <p>"我这里有一本《西厢记》，不知你可曾读过？"</p>
-                    <p class="daiyu-hint">她微微垂眸，似有千言万语，却又欲说还休...</p>
-                </div>
-            </div>
-        `;
+
+        if (currentAgent === 'teaching') {
+            teachingSessionId = null;
+            teachingChatSaved = null;
+            chatBox.innerHTML = `
+                <div class="daiyu-message daiyu-welcome">
+                    <div class="daiyu-avatar">教</div>
+                    <div class="daiyu-content">
+                        <p>您好！我是<b>智能教学助手</b>，请告诉我您的教学需求。</p>
+                    </div>
+                </div>`;
+        } else {
+            daiYuSessionId = null;
+            daiYuChatSaved = null;
+            chatBox.innerHTML = `
+                <div class="daiyu-message daiyu-welcome">
+                    <div class="daiyu-avatar">
+                        <div class="daiyu-avatar-img">黛</div>
+                    </div>
+                    <div class="daiyu-content">
+                        <p>黛玉轻声道：</p>
+                        <p>"宝哥哥，你来了。"</p>
+                        <p>"我这里有一本《西厢记》，不知你可曾读过？"</p>
+                        <p class="daiyu-hint">她微微垂眸，似有千言万语，却又欲说还休...</p>
+                    </div>
+                </div>`;
+        }
         showToast('已开启新对话', 'success');
     });
 

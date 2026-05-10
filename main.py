@@ -8,8 +8,10 @@ from controllers import login_controller
 from controllers import ai_controller
 from controllers import ai_rag_controller
 from controllers import lin_daiyu_controller
+from controllers import teaching_controller
+from controllers import rag_kb_controller
 from controllers import file_controller
-from services.ai import ai_sql_router
+from services.ai.text2sql_router import ai_sql_router
 from fastapi import FastAPI, Depends, Request, Security
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -65,9 +67,10 @@ X-API-Key: <your_api_key>
 # 获取前端目录的绝对路径
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 FRONTEND_DIR = os.path.join(BASE_DIR, 'Frontend')
+VUE_DIR = os.path.join(BASE_DIR, 'Frontend', 'vue')
 
 
-# ==================== 前端页面路由 ====================
+# ==================== 前端页面路由（传统版本） ====================
 @app.get('/frontend', tags=['前端目录'])
 async def frontend_index():
     """前端首页"""
@@ -92,11 +95,31 @@ async def frontend_js(file_path: str):
     return FileResponse(os.path.join(FRONTEND_DIR, 'js', file_path))
 
 
-# 更新白名单，允许访问前端页面和静态资源
+# ==================== 前端页面路由（Vue 3 版本） ====================
+@app.get('/frontend/v2', tags=['前端目录'])
+async def frontend_vue_index():
+    """Vue 3 前端首页"""
+    return FileResponse(os.path.join(VUE_DIR, 'index.html'))
+
+
+@app.get('/frontend/v2/', tags=['前端目录'])
+async def frontend_vue_index_slash():
+    """Vue 3 前端首页（带斜杠）"""
+    return FileResponse(os.path.join(VUE_DIR, 'index.html'))
+
+
+@app.get('/frontend/v2/js/{file_path:path}', tags=['前端目录'])
+async def frontend_vue_js(file_path: str):
+    """Vue 3 前端 JS 脚本"""
+    return FileResponse(os.path.join(VUE_DIR, 'js', file_path))
+
+
+# 更新白名单
 WHITE_LIST.extend([
     '/frontend', '/frontend/', '/frontend/index.html',
     '/frontend/css/style.css',
-    '/frontend/js/config.js', '/frontend/js/api.js', '/frontend/js/app.js'
+    '/frontend/js/config.js', '/frontend/js/api.js', '/frontend/js/app.js',
+    '/frontend/v2', '/frontend/v2/',
 ])
 
 
@@ -197,7 +220,8 @@ async def auth_middleware(request: Request, call_next):
     # 前端页面和静态资源白名单
     frontend_whitelist = [
         '/frontend', '/frontend/', '/frontend/index.html',
-        '/frontend/css/', '/frontend/js/'
+        '/frontend/css/', '/frontend/js/',
+        '/frontend/v2', '/frontend/v2/', '/frontend/v2/js/',
     ]
     is_frontend = any(path.startswith(p) for p in frontend_whitelist)
 
@@ -264,7 +288,11 @@ app.include_router(ai_controller.ai_router, prefix='/ai', tags=["AI问答模块"
 app.include_router(ai_sql_router, prefix='/ai', tags=["AI问答模块"])
 app.include_router(ai_rag_controller.rag_router, prefix='/ai', tags=["AI问答模块"])
 app.include_router(lin_daiyu_controller.lin_daiyu_router, prefix='/ai', tags=["林黛玉Agent模块"])
+app.include_router(teaching_controller.teaching_router, prefix='/ai', tags=["教学助手模块"])
+app.include_router(rag_kb_controller.rag_kb_router, prefix='/ai', tags=["知识库管理模块"])
 app.include_router(file_controller.file_router, tags=["文件管理模块"])
+
+
 
 if __name__ == '__main__':
     import uvicorn

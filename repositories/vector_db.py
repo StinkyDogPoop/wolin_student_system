@@ -77,6 +77,18 @@ class VectorDatabase:
         )
         return True
 
+    def ensure_file_chunk_collection(self, collection_name="file_chunks", with_sparse=False):
+        """安全创建文件切片集合：仅当不存在时创建，不删除已有数据"""
+        if self.client.has_collection(collection_name):
+            return False
+        return self.create_file_chunk_collection(collection_name, with_sparse)
+
+    def ensure_qa_collection(self, collection_name="qa_pairs", with_sparse=False):
+        """安全创建QA集合：仅当不存在时创建，不删除已有数据"""
+        if self.client.has_collection(collection_name):
+            return False
+        return self.create_qa_collection(collection_name, with_sparse)
+
     def create_index(self, collection_name, field_name="vector", index_type="IVF_FLAT", metric_type="IP"):
         try:
             self.client.release_collection(collection_name=collection_name)
@@ -138,6 +150,40 @@ class VectorDatabase:
             print(f"创建混合索引失败: {e}")
         return True
 
+    def ensure_hybrid_indexes(self, collection_name):
+        """确保混合索引存在（已存在则跳过）。用于首次数据入库后建索引。"""
+        existing = self.client.list_indexes(collection_name)
+        if "vector" in existing and "sparse_vector" in existing:
+            return False  # 索引已存在，新数据会被自动索引
+
+        # 必须先释放才能操作索引
+        try:
+            self.client.release_collection(collection_name)
+        except Exception:
+            pass
+
+        # 创建 dense + sparse 索引（不加载，否则 sparse 未建时报错）
+        try:
+            if "vector" not in existing:
+                idx_dense = IndexParams()
+                idx_dense.add_index(field_name="vector", index_type="IVF_FLAT",
+                                    metric_type="IP", params={"nlist": 128})
+                self.client.create_index(collection_name=collection_name, index_params=idx_dense)
+        except Exception as e:
+            print(f"创建 dense 索引失败: {e}")
+
+        try:
+            if "sparse_vector" not in existing:
+                idx_sparse = IndexParams()
+                idx_sparse.add_index(field_name="sparse_vector", index_type="SPARSE_INVERTED_INDEX",
+                                     metric_type="IP", params={})
+                self.client.create_index(collection_name=collection_name, index_params=idx_sparse)
+        except Exception as e:
+            print(f"创建 sparse 索引失败: {e}")
+
+        self.client.load_collection(collection_name=collection_name)
+        return True
+
     def get_collection_stats(self, collection_name):
         return self.client.get_collection_stats(collection_name)
 
@@ -157,7 +203,7 @@ class VectorDatabase:
         self.client.flush(collection_name=collection_name)
         return result
 
-    def search(self, collection_name, query_vectors, limit=3, search_params=None):
+    def search(self, collection_name, query_vectors, limit=3, search_params=None, anns_field="vector"):
         if search_params is None:
             search_params = {}
 
@@ -165,7 +211,8 @@ class VectorDatabase:
             collection_name=collection_name,
             data=query_vectors,
             limit=limit,
-            search_params=search_params
+            search_params=search_params,
+            anns_field=anns_field,
         )
         return res
 
@@ -178,7 +225,7 @@ class VectorDatabase:
     ) -> List[List[Dict[str, Any]]]:
         search_params = {
             "metric_type": "IP",
-            "params": {"nprobe": 10}
+            "params": {"nprobe": 10},
         }
 
         res = self.client.search(
@@ -186,6 +233,7 @@ class VectorDatabase:
             data=query_vectors,
             limit=limit,
             search_params=search_params,
+            anns_field=field_name,
             output_fields=["*"]
         )
         return res
@@ -199,7 +247,7 @@ class VectorDatabase:
     ) -> List[List[Dict[str, Any]]]:
         search_params = {
             "metric_type": "IP",
-            "params": {}
+            "params": {},
         }
 
         res = self.client.search(
@@ -207,6 +255,7 @@ class VectorDatabase:
             data=query_vectors,
             limit=limit,
             search_params=search_params,
+            anns_field=field_name,
             output_fields=["*"]
         )
         return res
@@ -277,6 +326,32 @@ class VectorDatabase:
             fused.append(fused_hits)
 
         return fused
+
+    def delete_collection(self, collection_name):
+        """删除Collection"""
+        if self.client.has_collection(collection_name):
+            self.client.drop_collection(collection_name)
+            return True
+        return False
+
+    def delete_by_ids(self, collection_name, ids):
+        """按ID列表删除"""
+        if not ids:
+            return 0
+        result = self.client.delete(collection_name=collection_name, ids=ids)
+        return result.get("delete_count", 0) if result else 0
+
+    def list_collections(self) -> list:
+        """列出所有Collection名称"""
+        return self.client.list_collections()
+
+    def get_collection_count(self, collection_name) -> int:
+        """获取Collection行数"""
+        try:
+            stats = self.client.get_collection_stats(collection_name)
+            return stats.get("row_count", 0) if stats else 0
+        except Exception:
+            return 0
 
     def load_collection(self, collection_name):
         self.client.load_collection(collection_name=collection_name)

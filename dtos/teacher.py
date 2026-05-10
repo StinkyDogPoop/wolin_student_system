@@ -28,6 +28,7 @@ class TeacherListResponse(BaseModel):
     code: int
     message: str
     data: Optional[List[TeacherListItem]] = None
+    total: Optional[int] = None
 
     class Config:
         from_attributes = True

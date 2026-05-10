@@ -1,31 +1,59 @@
 from repositories.login_repository import (
-    get_user_by_username, check_teacher_identity, create_user, update_user_api_key
+    get_user_by_username, check_teacher_identity, create_user,
+    is_account_locked, increment_failed_attempts, reset_failed_attempts
 )
-from dtos.login import verify_password, get_password_hash, generate_api_key
+from dtos.login import verify_password, get_password_hash
 from utils.logger import get_logger
 
 logger = get_logger(__name__)
 
+MAX_LOGIN_ATTEMPTS = 5
+ACCOUNT_LOCKOUT_MINUTES = 15
+
 
 def user_login(db, username, password):
-    """用户登录：验证用户名和密码，返回用户信息"""
+    """用户登录：验证用户名和密码，返回用户信息。
+    返回格式:
+        {'success': True, 'user': {...}}  登录成功
+        {'success': False, 'error': 'locked', 'locked_until': datetime, 'remaining_minutes': int}  账户锁定
+        {'success': False, 'error': 'invalid'}  用户名或密码错误
+    """
     try:
         user = get_user_by_username(db, username)
         if not user:
-            return None
+            return {'success': False, 'error': 'invalid'}
+
+        # 检查账户是否被锁定
+        locked, locked_until = is_account_locked(db, username)
+        if locked:
+            remaining = int((locked_until - __import__('datetime').datetime.now()).total_seconds() / 60) + 1
+            return {
+                'success': False,
+                'error': 'locked',
+                'locked_until': locked_until.strftime('%Y-%m-%d %H:%M:%S'),
+                'remaining_minutes': max(remaining, 1)
+            }
+
         if not verify_password(password, user.password):
-            return None
-        # 返回用户完整信息
+            increment_failed_attempts(db, username)
+            logger.warning(f'登录失败: 用户 {username} 密码错误')
+            return {'success': False, 'error': 'invalid'}
+
+        # 登录成功，重置失败计数
+        reset_failed_attempts(db, username)
         return {
-            'username': user.username,
-            'name': user.name,
-            'role': user.role,
-            'phone': user.phone
+            'success': True,
+            'user': {
+                'username': user.username,
+                'name': user.name,
+                'role': user.role,
+                'phone': user.phone
+            }
         }
     except Exception as e:
         db.rollback()
         logger.error(f'登入错误：{e}')
-        return None
+        return {'success': False, 'error': 'invalid'}
 
 
 def user_register(db, user):
@@ -58,17 +86,3 @@ def user_register(db, user):
         return {'success': False, 'message': f'注册失败：{str(e)}'}
 
 
-def generate_user_api_key(db, username):
-    """为用户生成 API Key"""
-    try:
-        user = get_user_by_username(db, username)
-        if not user:
-            return None
-        
-        api_key = generate_api_key(user.role, user.username)
-        update_user_api_key(db, username, api_key)
-        return api_key
-    except Exception as e:
-        db.rollback()
-        logger.error(f'生成 API Key 失败：{e}')
-        return None

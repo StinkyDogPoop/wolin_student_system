@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import langchain_core; print\\(langchain_core.__version__\\)\")",
+      "Bash(python -c \"import sys; sys.path.insert\\(0, 'd:/AI80/student_management'\\); from services.lin_daiyu_service import LinDaiyuService; print\\('lin_daiyu_service import OK'\\)\")",
+      "Bash(python -c \"import sys; sys.path.insert\\(0, 'd:/AI80/student_management'\\); from middleware.lin_daiyu_middleware import lin_daiyu_middleware; print\\('middleware import OK'\\)\")",
+      "Bash(pip show *)",
+      "Bash(pip install *)",
+      "Bash(pip index *)",
+      "Bash(python -c \"import sys; sys.path.insert\\(0, 'd:/AI80/student_management'\\); from controllers import login_controller; print\\('login_controller import OK'\\)\")",
+      "Bash(pip download *)",
+      "Bash(python -c \"from pydantic.fields import FieldInfo; print\\([a for a in dir\\(FieldInfo\\) if not a.startswith\\('_'\\)]\\)\")",
+      "Bash(python -c \"import main; print\\('main.py loaded OK'\\)\")",
+      "Bash(python -c \"from fastapi.security import OAuth2PasswordRequestForm; import inspect; print\\(inspect.getsource\\(OAuth2PasswordRequestForm\\)\\)\")",
+      "Bash(python -c ' *)"
+    ]
+  }
+}

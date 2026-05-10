@@ -337,78 +337,6 @@ const StatisticsAPI = {
 // ==================== AI模块 API ====================
 const AIAPI = {
     /**
-     * AI聊天 - 流式响应
-     * @param {string} message - 用户消息
-     * @param {string} model - 模型选择
-     * @param {function} onReasoning - 思考过程回调 (content) => void
-     * @param {function} onReasoningEnd - 思考结束回调 () => void
-     * @param {function} onContent - 内容回调 (content) => void
-     * @param {function} onDone - 完成回调 () => void
-     * @param {function} onError - 错误回调 (error) => void
-     * @returns {Promise<void>}
-     */
-    async chat(message, model = 'deepseek-chat', {
-        onReasoning = () => {},
-        onReasoningEnd = () => {},
-        onContent = () => {},
-        onDone = () => {},
-        onError = () => {}
-    } = {}) {
-        const url = CONFIG.API.AI_CHAT + '?message=' + encodeURIComponent(message) + '&model=' + encodeURIComponent(model);
-
-        const response = await fetch(url, {
-            method: 'GET',
-            headers: {
-                'Authorization': `Bearer ${TokenManager.get()}`
-            }
-        });
-
-        if (!response.ok) {
-            const data = await response.json().catch(() => ({}));
-            throw new Error(data.detail || '请求失败');
-        }
-
-        const reader = response.body.getReader();
-        const decoder = new TextDecoder();
-
-        while (true) {
-            const { done, value } = await reader.read();
-            if (done) break;
-
-            const text = decoder.decode(value, { stream: true });
-            const lines = text.split('\n');
-
-            for (const line of lines) {
-                if (line.startsWith('data: ')) {
-                    try {
-                        const data = JSON.parse(line.slice(6));
-
-                        switch (data.type) {
-                            case 'reasoning':
-                                onReasoning(data.content);
-                                break;
-                            case 'reasoning_end':
-                                onReasoningEnd();
-                                break;
-                            case 'content':
-                                onContent(data.content);
-                                break;
-                            case 'done':
-                                onDone();
-                                break;
-                            case 'error':
-                                onError(data.message);
-                                break;
-                        }
-                    } catch (e) {
-                        // 忽略解析错误
-                    }
-                }
-            }
-        }
-    },
-
-    /**
      * Text2SQL - 自然语言查询数据库
      * @param {string} question - 用户问题
      * @param {number} page - 页码
@@ -444,6 +372,99 @@ const AIAPI = {
      */
     async ragHealth() {
         return API.get(CONFIG.API.AI_RAG_HEALTH);
+    }
+};
+
+// ==================== 教学助手 API ====================
+const TeachingAPI = {
+    /**
+     * 教学助手对话 - 文本
+     * @param {string} message - 用户消息
+     * @param {string} sessionId - 会话ID
+     * @returns {Promise<{code: number, content: string, tool_calls: Array, download_files: Array}>}
+     */
+    async chat(message, sessionId = null) {
+        let url = CONFIG.API.AI_TEACHING + '?message=' + encodeURIComponent(message);
+        if (sessionId) url += '&session_id=' + encodeURIComponent(sessionId);
+
+        const response = await fetch(url, {
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${TokenManager.get()}`
+            }
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.message || data.detail || '请求失败');
+        }
+
+        return {
+            content: data.content || '',
+            tool_calls: data.tool_calls || [],
+            download_files: data.download_files || []
+        };
+    },
+
+    /**
+     * 教学助手对话 - 多媒体（含文件上传）
+     * @param {string} message - 用户消息
+     * @param {FileList|Array} files - 上传的文件
+     * @param {string} sessionId - 会话ID
+     * @returns {Promise<{code: number, content: string, tool_calls: Array, parsed_files: Array}>}
+     */
+    async chatWithMedia(message, files, sessionId = null) {
+        const formData = new FormData();
+        formData.append('message', message);
+        if (sessionId) formData.append('session_id', sessionId);
+        for (const file of files) {
+            formData.append('files', file);
+        }
+
+        const response = await fetch(CONFIG.API.AI_TEACHING_MEDIA, {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${TokenManager.get()}`
+            },
+            body: formData
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.message || data.detail || '请求失败');
+        }
+
+        return {
+            content: data.content || '',
+            tool_calls: data.tool_calls || [],
+            parsed_files: data.parsed_files || [],
+            download_files: data.download_files || []
+        };
+    },
+
+    /**
+     * 下载生成的教学资源文件
+     * @param {string} fileId - 文件ID
+     * @param {string} filename - 文件名
+     */
+    async downloadFile(fileId, filename) {
+        const response = await fetch('/api/files/download/' + fileId, {
+            headers: {
+                'Authorization': `Bearer ${TokenManager.get()}`
+            }
+        });
+        if (!response.ok) {
+            throw new Error('下载失败');
+        }
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
     }
 };
 

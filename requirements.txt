@@ -30,9 +30,18 @@ langchain>=0.1.0
 langchain-core>=0.1.0
 langchain-community>=0.0.10
 
+# 定时任务
+apscheduler>=3.10.0
+
 # 多媒体处理（文档解析）
 # pip install langchain-community 包含大部分文档加载器
 
 # 视频处理
 opencv-python>=4.8.0
 Pillow>=10.0.0
+
+# 教学资源文件生成（PPT/PDF/Word/Excel）
+python-pptx>=0.6.21
+python-docx>=1.1.0
+reportlab>=4.0
+openpyxl>=3.1.0

@@ -105,10 +105,6 @@
                         <i class="icon-statistics"></i>
                         <span>统计分析</span>
                     </a>
-                    <a href="#" class="nav-item" data-page="ai">
-                        <i class="icon-ai"></i>
-                        <span>AI助手</span>
-                    </a>
                     <a href="#" class="nav-item" data-page="lin-daiyu">
                         <i class="icon-daiyu"></i>
                         <span>林黛玉</span>
@@ -526,47 +522,12 @@
                     </div>
                 </div>
 
-                <!-- AI助手页面 -->
-                <div class="page" id="page-ai">
-                    <div class="page-header">
-                        <h2>AI助手</h2>
-                        <div class="page-actions">
-                            <select id="ai-model-select" class="model-select">
-                                <option value="deepseek-chat">DeepSeek</option>
-                                <option value="qwen-plus">通义千问</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="ai-container">
-                        <div class="ai-chat-box" id="ai-chat-box">
-                            <div class="ai-message ai-welcome">
-                                <div class="ai-avatar">AI</div>
-                                <div class="ai-content">
-                                    <p>您好！我是AI助手，可以帮助您解答学生管理系统相关的问题。</p>
-                                    <p>支持功能：</p>
-                                    <ul>
-                                        <li>学生信息管理咨询</li>
-                                        <li>成绩分析建议</li>
-                                        <li>就业数据解读</li>
-                                        <li>系统操作指导</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="ai-input-box">
-                            <textarea id="ai-input" placeholder="请输入问题..." rows="3"></textarea>
-                            <button class="btn btn-primary" id="ai-send-btn">发送</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 林黛玉对话页面 -->
+                <!-- 林黛玉对话页面（教师端可切换为教学助手） -->
                 <div class="page" id="page-lin-daiyu">
                     <div class="page-header">
-                        <h2>黛玉吟诗</h2>
+                        <h2 id="daiyu-page-title">黛玉吟诗</h2>
                         <div class="page-actions">
+                            <button class="btn btn-outline btn-sm" id="btn-agent-switch" style="display:none;">切换到教学助手</button>
                             <button class="btn btn-outline btn-sm" id="btn-new-daiyu-session">新对话</button>
                         </div>
                     </div>

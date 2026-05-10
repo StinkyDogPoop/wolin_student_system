@@ -1,12 +1,12 @@
+from typing import Optional
 from database import get_db
-from fastapi import APIRouter, Depends
-from fastapi.security import OAuth2PasswordRequestForm
-from services.login_service import user_login, user_register, generate_user_api_key
+from fastapi import APIRouter, Depends, Form
+from services.login_service import user_login, user_register
 from dtos.login import (
     LoginRespond, LoginRegistration, RegisterRespond,
-    ApiKeyRespond, UserInfo, LoginRequest
+    UserInfo, LoginRequest
 )
-from dtos.token import create_access_token, ACCESS_TOKEN_EXPIRE_MINUTES, require_token_auth, CurrentUser
+from dtos.token import create_access_token, ACCESS_TOKEN_EXPIRE_MINUTES
 from datetime import timedelta
 
 login_router = APIRouter()
@@ -14,15 +14,20 @@ login_router = APIRouter()
 
 @login_router.post("/login", response_model=LoginRespond, summary='登录')
 async def login(
-        form_data: OAuth2PasswordRequestForm = Depends(),
+        username: str = Form(...),
+        password: str = Form(...),
+        grant_type: Optional[str] = Form(None, pattern="password"),
+        scope: str = Form(""),
+        client_id: Optional[str] = Form(None),
+        client_secret: Optional[str] = Form(None),
         db=Depends(get_db)):
     """
     OAuth2 标准登录接口
     返回 JWT Token 和用户身份信息
     """
-    user_info = user_login(db, form_data.username, form_data.password)
-    if user_info:
-        # Token 包含用户名和角色
+    result = user_login(db, username, password)
+    if result['success']:
+        user_info = result['user']
         access_token = create_access_token(
             data={
                 "sub": user_info['username'],
@@ -41,6 +46,17 @@ async def login(
                 'phone': user_info['phone']
             },
             'access_token': access_token,
+            'token_type': 'bearer'
+        }
+    elif result['error'] == 'locked':
+        return {
+            'code': 423,
+            'message': f"账户已被锁定，请于 {result['remaining_minutes']} 分钟后重试",
+            'data': {
+                'locked': True,
+                'remaining_minutes': result['remaining_minutes']
+            },
+            'access_token': None,
             'token_type': 'bearer'
         }
     else:
@@ -74,32 +90,3 @@ async def register(user: LoginRegistration, db=Depends(get_db)):
             'data': None
         }
 
-
-@login_router.post("/api_key", response_model=ApiKeyRespond, summary='生成API Key')
-async def create_api_key(
-        db=Depends(get_db),
-        current_user: CurrentUser = Depends(require_token_auth)):
-    """
-    生成用户专属 API Key
-    - 老师：完整权限（查询、增删改、全部AI功能）
-    - 学生：受限权限（查询、AI问答、AI生图）
-    """
-    api_key = generate_user_api_key(db, current_user.username)
-    if api_key:
-        role_desc = "完整权限" if current_user.role == "teacher" else "受限权限（查询、AI问答、AI生图）"
-        return {
-            'code': 200,
-            'message': f"API Key 生成成功，身份：{current_user.role}，权限：{role_desc}",
-            'api_key': api_key,
-            'data': {
-                'role': current_user.role,
-                'permissions': 'all' if current_user.role == "teacher" else 'query, ai_chat, ai_image'
-            }
-        }
-    else:
-        return {
-            'code': 400,
-            'message': 'API Key 生成失败',
-            'api_key': None,
-            'data': None
-        }

@@ -1,0 +1,299 @@
+# 林黛玉Agent情绪识别功能升级计划
+
+## 背景
+
+当前林黛玉Agent的情绪识别仅基于简单的关键词匹配（13种情绪类型、约100个关键词），在每条用户消息上检测一次然后将情绪标签存入消息记录。现需在此基础上拓展三种新的识别能力，实现更智能的学生心理健康关怀。
+
+---
+
+## 一、需求概述
+
+| 功能 | 数据源 | 触发方式 | 目标 |
+|------|--------|----------|------|
+| 成绩波动预警 | score表 | Agent Tool（LLM按需调用） | 成绩<60或连续下滑 → "潜在焦虑" |
+| 自然语言情绪分析 | 用户消息文本 | 自动（每条消息） | 负面词汇 → 增强安抚回应 |
+| 行为异常捕捉 | lin_daiyu_messages.created_at | Agent Tool（LLM按需调用） | 多日未登录/深夜访问 → 异常标记 |
+
+---
+
+## 二、基础设施变更
+
+### 2.1 Login模型增加 stu_id 字段
+
+**文件**: `models/login.py`
+
+在 `Login` 类（`user_info` 表）新增字段：
+
+```python
+stu_id = Column(Integer, nullable=True, comment="关联的学生ID（可选，不建外键约束）")
+```
+
+- 不为空时：可查询该学生的考试成绩用于情绪判断
+- 为空时：跳过成绩维度的情绪判断
+- **不建立** ForeignKey 约束（用户明确要求）
+
+### 2.2 数据库变更
+
+执行SQL（或通过 `Base.metadata.create_all` 自动新增列）：
+
+```sql
+ALTER TABLE user_info ADD COLUMN stu_id INT DEFAULT NULL COMMENT '关联的学生ID';
+```
+
+表 `lin_daiyu_messages` 已有 `emotion` 字段和 `created_at` 字段，本次无需变更。
+
+---
+
+## 三、功能一：成绩波动预警
+
+### 3.1 新增服务函数
+
+**文件**: `services/emotion_advanced_service.py`（新文件）
+
+```python
+def detect_score_fluctuation(db, stu_id: int) -> dict:
+    """
+    检测学生成绩波动风险
+
+    返回:
+        {
+            "has_risk": bool,           # 是否存在成绩风险
+            "risk_level": str,          # "正常" / "潜在焦虑" / "高度关注"
+            "score_below_60": bool,     # 是否有不及格（<60分）
+            "declining_trend": bool,    # 是否连续下滑
+            "recent_scores": [...],     # 近几次考试成绩
+            "analysis": str             # 分析说明
+        }
+    """
+```
+
+**检测逻辑**：
+1. 查询该学生所有考试成绩（`score` 表），按 `exam_order` 排序
+2. **不及格检测**：任一考试 `score < 60` → `score_below_60 = True`
+3. **连续下滑检测**：连续2次及以上考试分数递减 → `declining_trend = True`
+4. 综合判定：
+   - `score_below_60 AND declining_trend` → `risk_level = "高度关注"`
+   - `score_below_60 OR declining_trend` → `risk_level = "潜在焦虑"`
+   - 否则 → `risk_level = "正常"`
+
+### 3.2 新增Agent工具
+
+**文件**: `services/lin_daiyu_crud_tools.py`
+
+在 `create_crud_tools()` 中新增工具（或创建新的工具模块）：
+
+```python
+@tool("成绩波动预警", args_schema=ScoreAlertInput)
+def score_fluctuation_alert_tool(stu_id: int = None) -> str:
+    """检测学生成绩是否存在异常波动（不及格或持续下滑）。
+
+    触发场景：
+    - 学生说[我考砸了][成绩不好][考试好难]
+    - 学生表现出焦虑/沮丧情绪时，LLM主动调用
+    - 老师询问[哪些学生有成绩风险]
+
+    如果用户未提供stu_id，自动通过当前用户的账号信息查找。
+    """
+```
+
+**触发方式**（混合模式）：
+- 作为 LangChain Tool 暴露给Agent
+- LLM 在感知到用户焦虑情绪或成绩话题时主动调用
+- 系统提示词中加入引导：当检测到用户情绪为"焦虑/难过"时，建议调用此工具
+
+### 3.3 系统提示词更新
+
+**文件**: `services/lin_daiyu_service.py` SYSTEM_PROMPT
+
+在工具表格中新增：
+
+```
+| `成绩波动预警` | 检测成绩异常 | 学生焦虑/考砸了/成绩下滑时主动调用 |
+```
+
+---
+
+## 四、功能二：自然语言情绪分析增强
+
+### 4.1 扩充情绪关键词库
+
+**文件**: `services/emotion_service.py`
+
+在 `EMOTION_KEYWORDS` 中增加以下关键词：
+
+**焦虑类新增**：
+```
+"烦死了", "学不会", "不想考了", "学不进去", "太难了", "好难",
+"压力好大", "考不过", "挂科", "重修", "退学", "跟不上",
+"作业太多", "熬夜", "撑不住了", "要崩溃了"
+```
+
+**难过类新增**：
+```
+"好累啊", "心好累", "没希望了", "放弃算了"
+```
+
+**愤怒类新增**：
+```
+"好烦", "真烦", "烦人", "气死我了"
+```
+
+**无奈类新增**：
+```
+"不想学了", "随便了", "算了不说了"
+```
+
+### 4.2 红标词（Red Flag）机制
+
+新增 `RED_FLAG_KEYWORDS` 列表，匹配时触发更强安抚：
+
+```python
+RED_FLAG_KEYWORDS = [
+    "不想活了", "想死", "活不下去了", "生无可恋",
+    "自残", "伤害自己", "结束一切"
+]
+```
+
+匹配到红标词时：
+- Agent 回复中加入危机干预引导（如建议联系心理咨询）
+- 日志记录 `WARNING` 级别
+
+### 4.3 情绪强度分级
+
+在 `EmotionRecognizer.recognize()` 返回值中增加强度字段：
+
+```python
+# 返回值从 (emotion, confidence, reason) 扩展为:
+# (emotion, confidence, reason, intensity)
+# intensity: "normal" | "elevated" | "severe"
+```
+
+- 匹配到 1-2 个关键词 → `normal`
+- 匹配到 3-4 个关键词 → `elevated`
+- 匹配到 5+ 个关键词 或 红标词 → `severe`
+
+### 4.4 自动触发流程（现有流程增强）
+
+**文件**: `services/lin_daiyu_service.py` — `chat()` 方法
+
+当前流程（行353-355）已做情绪识别并保存。增强点：
+
+1. 情绪强度为 `severe` 时，empathy 前缀使用更强的共情模板
+2. 检测到红标词时，在 Agent 的 System Prompt 中注入特别指令（如"必须给出危机干预引导"）
+
+---
+
+## 五、功能三：行为异常捕捉
+
+### 5.1 新增服务函数
+
+**文件**: `services/emotion_advanced_service.py`
+
+```python
+def detect_behavior_anomaly(db, user_id: str) -> dict:
+    """
+    通过 lin_daiyu_messages 的 created_at 分析用户行为异常
+
+    检测维度：
+    1. 连续多日未访问（>3天无消息记录）
+    2. 深夜频繁访问（23:00-05:00 时段消息占比 > 50%）
+
+    返回:
+        {
+            "has_anomaly": bool,
+            "inactive_days": int | None,          # 连续未访问天数
+            "late_night_ratio": float,            # 深夜消息占比
+            "anomaly_type": str,                  # "inactive" / "late_night" / "both"
+            "analysis": str                       # 分析说明
+        }
+    """
+```
+
+**数据获取方式**（利用现有消息表）：
+- 查询 `lin_daiyu_messages` 表中该 `user_id` 的所有消息的 `created_at`
+- 通过 `LinDaiyuSession.user_id` → `LinDaiyuMessage.created_at` 关联获取
+
+**检测逻辑**：
+1. **多日未访问**：获取最新的消息时间，如果距今 > 3天 → 标记 `inactive_days`
+2. **深夜访问**：统计 23:00-05:00 时段消息占比，如果 > 50% → 标记 `late_night_ratio`
+
+### 5.2 新增Agent工具
+
+**文件**: `services/lin_daiyu_crud_tools.py`（或新工具模块）
+
+```python
+@tool("行为异常检测", args_schema=BehaviorAnomalyInput)
+def behavior_anomaly_tool() -> str:
+    """检测用户是否存在行为异常（多日未登录、深夜频繁访问等）。
+
+    触发场景：
+    - 学生说[最近很累][睡不好][最近没来]
+    - LLM感知到用户状态异常时主动调用
+    - 长时间对话中断后用户重新出现时
+    """
+```
+
+### 5.3 所需的Repository增强
+
+**文件**: `repositories/lin_daiyu_repository.py`
+
+新增方法：
+
+```python
+def get_user_message_timestamps(db, user_id: str) -> list[datetime]:
+    """获取指定用户所有消息的时间戳，用于行为分析"""
+```
+
+---
+
+## 六、整体架构图
+
+```
+用户消息 → chat()
+              │
+              ├─ [自动] 情绪关键词识别 (emotion_service)
+              │     ├─ 扩充关键词 + 红标词检测
+              │     └─ 生成情绪标签 + 强度 → 存入 lin_daiyu_messages
+              │
+              ├─ [自动] 情绪词注入上下文（empathy prefix）
+              │
+              └─ Agent 运行（含以下工具）
+                    ├─ 情绪识别 (已有)
+                    ├─ 成绩波动预警 (新增)
+                    ├─ 行为异常检测 (新增)
+                    ├─ AI问数 (已有)
+                    └─ 智能分析 (已有)
+```
+
+---
+
+## 七、涉及文件清单
+
+| 文件 | 操作 | 变更内容 |
+|------|------|----------|
+| `models/login.py` | 修改 | Login模型新增 stu_id 字段 |
+| `services/emotion_service.py` | 修改 | 扩充关键词库、红标词、强度分级 |
+| `services/emotion_advanced_service.py` | **新建** | 成绩波动检测 + 行为异常检测函数 |
+| `services/lin_daiyu_crud_tools.py` | 修改 | 新增2个Tool（成绩波动预警、行为异常检测） |
+| `services/lin_daiyu_service.py` | 修改 | 更新SYSTEM_PROMPT，增强empathy逻辑，红标词处理 |
+| `repositories/lin_daiyu_repository.py` | 修改 | 新增用户消息时间戳查询方法 |
+| `services/lin_daiyu_tools.py` | 不变 | 自动获取新增的工具（通过导入） |
+| `database.py` | 不变 | create_all 自动处理新列 |
+
+---
+
+## 八、验证计划
+
+1. **关键词验证**：输入"烦死了学不会" → 确认情绪识别为"焦虑"，强度为 elevated
+2. **红标词验证**：输入"不想活了" → 确认日志记录 WARNING，Agent 回复包含危机干预引导
+3. **成绩预警验证**：为测试账号设置 stu_id，录入 < 60 的成绩 → 调用工具确认检测到风险
+4. **行为异常验证**：模拟3天无消息 → 调用工具确认检测到 inactive
+5. **端到端验证**：启动应用，用测试学生账号发送消息，确认三个功能协同工作
+
+---
+
+## 九、待确认事项
+
+1. stu_id 的赋值时机：在注册时提供？还是用户手动在设置中绑定？还是管理员在后台关联？在注册时提供
+2. 成绩预警的"一天以内新增考试成绩"是否意味着只关注最近录入的考试（而非历史所有成绩）？只关注最近录入的考试
+3. 行为异常的"深夜"定义：23:00-05:00 是否合适？合适

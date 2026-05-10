@@ -65,8 +65,9 @@ const CONFIG = {
         STAT_CLASS_EMP_TIME: '/statistics/class_emp_time',
 
         // AI模块
-        AI_CHAT: '/ai/chat',
         AI_LIN_DAIYU: '/ai/lin-daiyu',
+        AI_TEACHING: '/ai/teaching/chat',
+        AI_TEACHING_MEDIA: '/ai/teaching/chat-with-media',
         AI_TEXT2SQL: '/ai/text2sql',
         AI_RAG_ASK: '/ai/rag/ask',
         AI_RAG_HEALTH: '/ai/rag/health',
@@ -80,10 +81,12 @@ const CONFIG = {
 const TokenManager = {
     TOKEN_KEY: 'student_system_token',
     USER_KEY: 'student_system_user',
+    ROLE_KEY: 'student_system_role',
 
-    save(token, user) {
+    save(token, user, role) {
         localStorage.setItem(this.TOKEN_KEY, token);
         localStorage.setItem(this.USER_KEY, user);
+        if (role) localStorage.setItem(this.ROLE_KEY, role);
     },
 
     get() {
@@ -94,9 +97,14 @@ const TokenManager = {
         return localStorage.getItem(this.USER_KEY);
     },
 
+    getRole() {
+        return localStorage.getItem(this.ROLE_KEY);
+    },
+
     remove() {
         localStorage.removeItem(this.TOKEN_KEY);
         localStorage.removeItem(this.USER_KEY);
+        localStorage.removeItem(this.ROLE_KEY);
     },
 
     isLoggedIn() {

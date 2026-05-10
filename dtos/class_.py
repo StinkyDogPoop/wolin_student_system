@@ -19,5 +19,6 @@ class ClassListResponse(BaseModel):
     message: str
     code: int
     data: list
+    total: int = 0
     page: int
     page_size: int

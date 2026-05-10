@@ -1,8 +1,9 @@
-from fastapi import APIRouter, Depends, Form, Path, Query, HTTPException
+from fastapi import APIRouter, Depends, Form, Path, Query, HTTPException, Body
 from services.student_service import get_stu_info, stu_add, stu_del, stu_alter, stu_query
 from sqlalchemy.orm import Session
 from database import get_db
-from typing import Optional
+from typing import Optional, List
+from datetime import datetime
 from dtos.token import CurrentUser
 from middleware.permission import require_teacher, require_student_or_teacher
 from security import require_auth_or_api_key
@@ -112,3 +113,38 @@ def student_del(
         db: Session = Depends(get_db),
         current_user: CurrentUser = Depends(require_teacher)):
     return stu_del(db, stu_id)
+
+
+@stu_router.put("/batch-assign-class", summary='批量分配班级')
+def batch_assign_class(
+        stu_ids: List[int] = Body(..., description='学生ID列表'),
+        class_id: int = Body(..., description='目标班级ID'),
+        db: Session = Depends(get_db),
+        current_user: CurrentUser = Depends(require_teacher)):
+    from models.student import Student
+    updated = 0
+    for sid in stu_ids:
+        student = db.query(Student).filter(Student.stu_id == sid, Student.is_deleted == False).first()
+        if student:
+            student.class_id = class_id
+            student.update_time = datetime.now()
+            updated += 1
+    db.commit()
+    return {'code': 200, 'message': f'成功将 {updated} 名学生分配到班级{class_id}', 'data': {'updated_count': updated}}
+
+
+@stu_router.delete("/batch-delete", summary='批量删除学生')
+def batch_delete_students(
+        stu_ids: List[int] = Body(..., description='学生ID列表'),
+        db: Session = Depends(get_db),
+        current_user: CurrentUser = Depends(require_teacher)):
+    from models.student import Student
+    deleted = 0
+    for sid in stu_ids:
+        student = db.query(Student).filter(Student.stu_id == sid, Student.is_deleted == False).first()
+        if student:
+            student.is_deleted = True
+            student.update_time = datetime.now()
+            deleted += 1
+    db.commit()
+    return {'code': 200, 'message': f'成功删除 {deleted} 名学生', 'data': {'deleted_count': deleted}}

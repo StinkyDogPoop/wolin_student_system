@@ -21,7 +21,7 @@ def get_class_by_id(db: Session, class_id: int):
 
 
 def get_class_list(db: Session, skip: int, limit: int, filters: dict = None):
-    """获取班级列表（支持条件筛选、分页）"""
+    """获取班级列表（支持条件筛选、分页），返回 (results, total_count)"""
     query = db.query(ClassInfo).filter(ClassInfo.is_deleted == 0)
     if filters:
         if filters.get('class_name'):
@@ -33,14 +33,16 @@ def get_class_list(db: Session, skip: int, limit: int, filters: dict = None):
         if filters.get('start_time'):
             query = query.filter(ClassInfo.start_time == filters['start_time'])
 
+    total = query.count()
     class_page = query.offset(skip).limit(limit).all()
-    return [{
+    results = [{
         "class_id": cls.class_id,
         "class_name": cls.class_name,
         'start_time': cls.start_time,
         'head_teacher_id': cls.head_teacher_id,
         'teacher_id': cls.teacher_id
     } for cls in class_page]
+    return results, total
 
 
 def create_class(db: Session, class_info: ClassCreate):

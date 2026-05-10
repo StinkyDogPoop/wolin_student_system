@@ -35,7 +35,7 @@ async def get_teachers(
         db=Depends(get_db),
         current_user: CurrentUser = Depends(require_auth_or_api_key)):
     try:
-        teachers_list = repo_get_teachers(
+        teachers_list, total = repo_get_teachers(
             db, phone_search, gender_search, position_search, name_search, page, size
         )
         if teachers_list:
@@ -44,10 +44,11 @@ async def get_teachers(
                 data=[TeacherListItem(
                     teacher_id=t.teacher_id, name=t.name,
                     gender=t.gender, phone=t.phone, position=t.position
-                ) for t in teachers_list]
+                ) for t in teachers_list],
+                total=total
             )
         else:
-            return TeacherListResponse(message="无数据", code=404, data=None)
+            return TeacherListResponse(message="无数据", code=404, data=None, total=0)
     except Exception as e:
         db.rollback()
         raise HTTPException(status_code=500, detail=str(e))

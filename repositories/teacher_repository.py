@@ -64,7 +64,9 @@ def get_teachers(db: Session, phone_search: str, gender_search: str,
     query = db.query(Teacher)
     if conditions:
         query = query.filter(and_(*conditions))
-    return query.offset((page - 1) * size).limit(size).all()
+    total = query.count()
+    results = query.offset((page - 1) * size).limit(size).all()
+    return results, total
 
 
 def create_teacher(db: Session, name: str, gender: str, phone: str, position: str):

@@ -37,13 +37,13 @@ def get_class(
             'teacher_id': teacher_id,
             'start_time': start_time
         }
-        ls = repo_get_class_list(db, skip, limit, filters)
+        ls, total = repo_get_class_list(db, skip, limit, filters)
         page = skip // limit + 1
         page_size = limit
         if ls and len(ls) > 0:
-            return {"message": "查询成功", "code": 200, "data": ls, "page": page, "page_size": page_size}
+            return {"message": "查询成功", "code": 200, "data": ls, "total": total, "page": page, "page_size": page_size}
         else:
-            return {"message": "无数据", "code": 404, "data": [], "page": 0, "page_size": 0}
+            return {"message": "无数据", "code": 404, "data": [], "total": 0, "page": 0, "page_size": 0}
     except Exception as e:
         db.rollback()
         return {"message": f"查询失败：{str(e)}", "code": 500, "data": [], "page": 0, "page_size": 0}
@@ -137,3 +137,4 @@ def delete_class_api(
     except Exception as e:
         db.rollback()
         return {"code": 500, "message": f"删除失败：{str(e)}", "data": []}
+

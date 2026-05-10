@@ -128,10 +128,10 @@ def stu_query(db, class_id, name, origin, graduate_school, major,
             'is_deleted': is_deleted,
             'stu_id': stu_id,
         }
-        result = query_students(db, filters, page, limit)
+        result, total = query_students(db, filters, page, limit)
         if result:
-            return {"code": 200, "message": "已找到学员信息", "total-value": len(result), "如下": result}
-        return {"code": 200, "message": "未找到符合条件的学员信息", "total-value": len(result), "如下": result}
+            return {"code": 200, "message": "已找到学员信息", "total": total, "data": result}
+        return {"code": 200, "message": "未找到符合条件的学员信息", "total": total, "data": result}
     except Exception as e:
         logger.error(f'学生查询错误：{e}')
         return {"code": 400, "message": "搜索过程中出现错误，请重试"}

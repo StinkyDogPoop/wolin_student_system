@@ -20,7 +20,6 @@ Text2SQL 服务模块 - 将自然语言转换为SQL查询
 
 import re  # 正则表达式库，用于SQL验证和清理
 import os  # 操作系统模块，读取环境变量
-from openai import OpenAI  # OpenAI API客户端
 from sqlalchemy import text  # SQLAlchemy文本SQL支持
 from utils.logger import get_logger  # 日志工具
 
@@ -117,6 +116,7 @@ class Text2SQLService:
         - DASHSCOPE_API_KEY: 阿里云API密钥（通义千问使用）
         - base_url: API接口地址
         """
+        from openai import OpenAI
         self.client = OpenAI(
             api_key=os.getenv('DASHSCOPE_API_KEY'),
             base_url='https://dashscope.aliyuncs.com/compatible-mode/v1'
@@ -152,6 +152,7 @@ class Text2SQLService:
                 raise Exception("DASHSCOPE_API_KEY 环境变量未配置")
 
             # 创建API客户端（每次请求都重新读取密钥以支持热更新）
+            from openai import OpenAI
             client = OpenAI(
                 api_key=api_key,
                 base_url='https://dashscope.aliyuncs.com/compatible-mode/v1'

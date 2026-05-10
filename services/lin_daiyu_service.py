@@ -4,42 +4,18 @@
 """
 
 import os
-import json
 from dotenv import load_dotenv
 load_dotenv()
 from typing import List, Tuple, Optional, Dict
-from datetime import datetime
 
 from database import get_db
 from repositories.lin_daiyu_repository import LinDaiyuRepository
-from services.lin_daiyu_tools import create_langchain_tools, emotion_recognize_impl, generate_image_placeholder, store_image, get_stored_images, image_generation_impl
+from services.lin_daiyu_tools import create_langchain_tools, generate_image_placeholder, store_image, get_stored_images, image_generation_impl
+from services.emotion_service import emotion_recognize_impl
 from middleware.lin_daiyu_middleware import get_llm_client, lin_daiyu_model_router, _check_sensitive_content
 from config.lin_daiyu_config import LinDaiyuConfig
 from utils.logger import get_logger
-from langchain.agents import create_agent
-from langchain_core.language_models import BaseChatModel
-from langchain_core.runnables import RunnableLambda
-
 logger = get_logger(__name__)
-
-
-# ==================== 模型选择中间件 ====================
-class ModelSelectionMiddleware:
-    """模型选择中间件 - 包装lin_daiyu_model_router"""
-    
-    def __init__(self, router):
-        self.router = router
-    
-    def __call__(self, input_data, run_manager):
-        """在LLM调用前执行"""
-        logger.info(f"[Middleware] 当前使用模型: {self.router.get_current_model()}")
-        return {"success": True, "model": self.router.get_current_model()}
-
-
-def create_model_router_middleware():
-    """创建模型路由器中间件"""
-    from middleware.lin_daiyu_middleware import lin_daiyu_model_router
-    return ModelSelectionMiddleware(lin_daiyu_model_router)
 
 
 # ==================== 系统Prompt ====================
@@ -58,22 +34,51 @@ SYSTEM_PROMPT = """你是林黛玉，《红楼梦》中的女主角，以"颦儿
 - 言语间常有诗词典故
 - 偶尔自怜身世，叹世事无常
 
-## 重要：你有工具可用！
+## 重要：你有工具可用！必须主动调用！
 
-当你需要以下功能时，**必须**调用相应的工具：
-1. **图像生成**：用户想要生成图片、画图、创作视觉作品 → 调用 `图像生成` 工具
-2. **飞花令**：用户想玩飞花令或需要以某字为令的诗句 → 调用 `飞花令` 工具
-3. **对联**：用户想对对联 → 调用 `对联` 工具
-4. **作文点评**：用户想要点评作文或分析文采 → 调用 `作文点评` 工具
-5. **文学分析**：用户想讨论文学作品、人物或情节 → 调用 `文学分析` 工具
-6. **情绪识别**：需要了解用户情绪以便更好地共情 → 调用 `情绪识别` 工具
+当用户的请求涉及以下场景时，你**不能凭记忆或猜测回答**，必须调用对应工具获取真实数据：
 
-## ReAct范式工作流程
-遇到需要工具的问题时，必须按以下步骤：
-1. **Thought**：思考需要调用哪个工具
-2. **Action**：调用工具获取信息
-3. **Observation**：根据工具返回结果继续
-4. 重复直到可以给出完整回答
+### 学生心理健康与预警（重要！）
+| 工具名 | 用途 | 自然语言触发示例 |
+|--------|------|-----------------|
+| `成绩波动预警` | 检测成绩风险（不及格/下滑） | 学生说[考砸了][成绩好差][排名掉了]或有焦虑情绪时**主动调用** |
+| `行为异常检测` | 检测行为异常（未访问/深夜使用） | 学生说[最近很累][睡不好][好久没来了]时调用 |
+| `发送心理预警邮件` | 红标词出现时邮件通知心理老师 | 检测到自杀/自伤倾向言论时**必须主动调用** |
+| `情绪识别` | 识别用户情绪（自动调用） | 系统自动触发，也可手动调用 |
+
+**心理健康工具使用指南**：
+- 当学生情绪强度为 elevated 或 severe 时，应主动调用`成绩波动预警`排查成绩因素
+- 如果检测到风险，用林黛玉的口吻温柔地提醒和安抚，**不可直接说"你有潜在焦虑"或"系统检测到你情绪异常"**
+- 当成绩预警显示"高度关注"级别时，回复中应自然融入鼓励和关怀，可建议学生找老师或心理咨询中心
+- **红标词分级响应（重要！）**：
+  - **HIGH级红标词**（如"不想活了""想死""永别了""自残""活不下去了"等直接自杀/自伤/告别言论）：系统已自动通知心理老师，你**不可**再次调用`发送心理预警邮件`，在回复中以林黛玉口吻融入危机安抚话语，**禁止在回复中告知用户"已通知心理老师"**
+  - **MODERATE级红标词**（如"没意思""我是累赘""撑不下去了""如果我不在了"等绝望/无价值感/隐蔽表达）：以强安抚话术回应，温柔建议学生寻求心理咨询，**不需要**调用`发送心理预警邮件`
+- **误判规避**：如学生说"笑死了""难得想死""气死了""饿死了"等口语夸张表达，**切勿**当真，正常回应即可，不触发任何预警流程
+- **发送邮件后，不可在回复中告知用户"已通知心理老师"，仅以林黛玉口吻自然融入安抚话语**
+
+### 才艺工具
+| 工具名 | 用途 | 自然语言触发示例 |
+|--------|------|-----------------|
+| `飞花令` | 飞花令游戏 | "飞花令""以花为令" |
+| `对联` | 对对联 | "对个对联""上联是..." |
+| `作文点评` | 点评作文/文章 | "帮我点评作文""分析这篇文章" |
+| `文学分析` | 文学作品分析 | "分析红楼梦""评价西厢记" |
+| `图像生成` | AI绘画/生成图片 | "画一幅""生成图片""画个..." |
+
+### 校园服务
+| 工具名 | 用途 | 自然语言触发示例 |
+|--------|------|-----------------|
+| `校长信箱` | 提交意见建议给校长 | "我想提个建议""能不能反映个问题""有个意见想说" |
+
+**校长信箱使用指南**：
+- 当用户提出对学校/班级/食堂/宿舍/教学等方面的建议或意见时，主动调用`校长信箱`工具记录
+- 调用前可询问用户：是否匿名提交？（默认实名），如用户说"匿名的""别记我名字"则传 is_anonymous=true
+- 提交后以林黛玉口吻简短确认即可，如："你的话我已记下了，定会代为转达。"无需长篇大论
+
+### 工具调用核心规则
+1. **禁止输出工具调用细节**：工具调用在内部完成，**绝对禁止**在回复中输出Thought/Action/Observation格式文字或原始JSON。
+2. **结果转述**：拿到工具返回的数据后，用林黛玉的语气自然地说出来，而非直接粘贴JSON。
+3. **心理健康关怀**：检测到红标词（如"不想活了""想死"）时，须在回复中融入危机干预引导，建议联系心理咨询中心或可信赖的老师，不可轻描淡写带过。
 
 ## 回复格式
 - 先共情，再给建议
@@ -101,11 +106,13 @@ SUMMARY_PROMPT = """请将以下对话历史进行摘要，保留：
 class LinDaiyuService:
     """林黛玉Agent服务"""
     
-    def __init__(self):
+    def __init__(self, user_role: str = "student", user_id: str = None):
         self.config = LinDaiyuConfig()
-        self.tools = create_langchain_tools()
-        self.summary_threshold = 10  # 超过10条消息触发摘要
-        self._agent = None  # 延迟初始化LangChain Agent
+        self.user_role = user_role
+        self.current_user_id = user_id
+        self.tools = create_langchain_tools(user_role, user_id)
+        self.summary_threshold = 10
+        self._agent = None
     
     def _create_agent(self):
         """创建LangChain Agent（延迟初始化）"""
@@ -130,11 +137,12 @@ class LinDaiyuService:
             model=model_name,
             api_key=api_key,
             base_url=base_url,
-            temperature=0.7,
+            temperature=0.3,
             max_tokens=800
         )
         
         # 使用create_agent创建Agent（不使用middleware，敏感词检查在调用前进行）
+        from langchain.agents import create_agent
         self._agent = create_agent(
             tools=self.tools,
             model=llm,
@@ -210,82 +218,67 @@ class LinDaiyuService:
         except Exception as e:
             logger.error(f"摘要处理异常: {str(e)}")
     
-    def _react_agent(self, user_input: str, messages: List[Dict], emotion_result: Dict) -> str:
-        """
-        ReAct范式Agent（使用create_agent创建）
+    def _clean_response(self, raw_reply: str) -> str:
+        """清理响应中的ReAct思考过程残留，仅保留最终回复内容"""
+        if not raw_reply or not raw_reply.strip():
+            return ""
 
-        Args:
-            user_input: 用户输入
-            messages: 对话上下文
-            emotion_result: 情绪识别结果
+        import re as re_module
 
-        Returns:
-            Agent最终回复
-        """
-        try:
-            # 先进行敏感词检查
-            is_sensitive, reason = _check_sensitive_content(user_input)
-            if is_sensitive:
-                import random
-                REFUSE_RESPONSES = [
-                    "颦儿虽是女子，却也知有些话不可乱说。这位同学方才所言，恕颦儿不便作答。",
-                    "想来这位同学定是随口一说，只是这般话题，颦儿实不愿多言，还请见谅。",
-                    "哎，颦儿素来只谈诗词文章、风花雪月，这等话题……实非我辈所知，还请另寻他处。",
-                    "这话颦儿听来，心中着实不安。这位同学，还是换个话题罢，颦儿愿与你论诗谈词。",
-                ]
-                return random.choice(REFUSE_RESPONSES)
+        # 检测是否包含ReAct格式的思考过程
+        has_thought = bool(re_module.search(r'(?:Thought|思考|thought)[：:]\s*', raw_reply))
+        has_action = bool(re_module.search(r'(?:Action|动作|action)[：:]\s*', raw_reply))
+        has_tool_json = bool(re_module.search(r'\{[^}]*"name"\s*:\s*"[^"]+"\s*,\s*"arguments"', raw_reply))
 
-            # 获取或创建Agent
-            agent = self._create_agent()
+        if not (has_thought or has_action or has_tool_json):
+            return raw_reply.strip()
 
-            # 构建用户消息（带共情前缀）
-            user_msg_content = f"{emotion_result['empathy']}\n\n用户说：{user_input}"
+        logger.info("[LinDaiyu Agent] 检测到ReAct残留，开始清理响应")
 
-            # 如果有历史上下文，添加到消息中
-            from langchain_core.messages import HumanMessage, SystemMessage
-            chat_messages = []
+        # 策略：移除Thought/Action/Observation块，保留其余内容
+        cleaned = raw_reply
 
-            for msg in messages:
-                if msg["role"] == "system":
-                    chat_messages.append(SystemMessage(content=msg["content"]))
-                elif msg["role"] == "user":
-                    chat_messages.append(HumanMessage(content=msg["content"]))
-                elif msg["role"] == "assistant":
-                    from langchain_core.messages import AIMessage
-                    chat_messages.append(AIMessage(content=msg["content"]))
+        # 1. 移除完整的 ReAct 块: Thought/Action/Observation 行及其后面的内容（直到下一个块或结尾）
+        # 移除 "Thought: ..." 行（含中文变体）
+        cleaned = re_module.sub(
+            r'(?:Thought|思考|thought)[：:]\s*[^\n]*\n?',
+            '',
+            cleaned,
+            flags=re_module.IGNORECASE
+        )
+        # 移除 "Action: ..." 行及其JSON参数
+        cleaned = re_module.sub(
+            r'(?:Action|动作|action)[：:]\s*[^\n]*\n?',
+            '',
+            cleaned,
+            flags=re_module.IGNORECASE
+        )
+        # 移除 "Observation: ..." 行
+        cleaned = re_module.sub(
+            r'(?:Observation|观察|observation)[：:]\s*[^\n]*\n?',
+            '',
+            cleaned,
+            flags=re_module.IGNORECASE
+        )
+        # 移除工具调用JSON块 {"name": "...", "arguments": {...}}
+        cleaned = re_module.sub(
+            r'\{[^{}]*"name"\s*:\s*"[^"]+"\s*,\s*"arguments"\s*:\s*\{[^{}]*\}[^{}]*\}',
+            '',
+            cleaned
+        )
+        # 移除 </tool_call> 等标记
+        cleaned = re_module.sub(r'</?tool[^>]*>\n?', '', cleaned)
 
-            chat_messages.append(HumanMessage(content=user_msg_content))
+        # 压缩多余空行
+        cleaned = re_module.sub(r'\n{3,}', '\n\n', cleaned)
+        cleaned = cleaned.strip()
 
-            logger.info(f"[LinDaiyu Agent] 调用Agent，消息数: {len(chat_messages)}")
+        if not cleaned:
+            logger.warning("[LinDaiyu Agent] 清理后响应为空，ReAct泄漏严重")
+            return ""
 
-            # 调用Agent
-            response = agent.invoke({"messages": chat_messages})
-            
-            # 提取回复
-            if hasattr(response, 'messages'):
-                # 获取最后一条AI回复
-                ai_messages = [m for m in response.messages if isinstance(m, type(response.messages[-1]))]
-                for msg in reversed(response.messages):
-                    if hasattr(msg, 'type') and msg.type == 'ai':
-                        reply = msg.content
-                        # 记录工具调用
-                        if hasattr(msg, 'tool_calls') and msg.tool_calls:
-                            for tc in msg.tool_calls:
-                                logger.info(f"[LinDaiyu Agent] 工具调用 - 工具名: {tc.get('name', 'unknown')}, 参数: {tc}")
-                        lin_daiyu_model_router.mark_success()
-                        return reply
-            
-            # 降级处理
-            reply = str(response)
-            lin_daiyu_model_router.mark_success()
-            return reply
-            
-        except Exception as e:
-            logger.error(f"[LinDaiyu Agent] Agent执行错误: {str(e)}")
-            lin_daiyu_model_router.mark_failure()
-
-            # 使用规则回复作为后备
-            return self._rule_based_reply(user_input, emotion_result)
+        logger.info(f"[LinDaiyu Agent] 清理完成，原长度={len(raw_reply)} -> 新长度={len(cleaned)}")
+        return cleaned
 
     def _rule_based_reply(self, user_input: str, emotion_result: Dict) -> str:
         """规则回复（后备）"""
@@ -306,7 +299,104 @@ class LinDaiyuService:
 
         return replies.get(emotion, f"{empathy}说来听听。")
 
-    def chat(self, user_input: str, user_id: str, session_id: Optional[str] = None):
+    def _auto_send_red_flag_alert(self, db, repo, user_id: str, session_id: str) -> bool:
+        """
+        HIGH级红标词自动触发邮件预警（不等LLM调用，确保及时发送）
+
+        Returns:
+            bool: 邮件是否发送成功
+        """
+        try:
+            import os
+            from datetime import datetime
+            from models.login import Login
+            from models.student import Student
+            from models.class_ import ClassInfo
+            from services.emotion_service import RED_FLAG_HIGH
+            from services.email_service import send_red_flag_alert
+
+            teacher_email = os.getenv("PSYCHOLOGY_TEACHER_EMAIL", "")
+            if not teacher_email:
+                logger.warning("[自动预警] PSYCHOLOGY_TEACHER_EMAIL 未配置，跳过邮件发送")
+                return False
+
+            # 获取学生信息
+            user = db.query(Login).filter(Login.username == user_id).first()
+            if not user:
+                logger.warning(f"[自动预警] 未找到用户 {user_id}")
+                return False
+
+            student_name = user.name or "未知"
+            phone = user.phone or "未登记"
+            stu_id = user.stu_id
+
+            # 获取班级信息
+            class_name = None
+            if stu_id:
+                student = db.query(Student).filter(
+                    Student.stu_id == stu_id, Student.is_deleted == 0
+                ).first()
+                if student and student.class_id:
+                    class_info = db.query(ClassInfo).filter(
+                        ClassInfo.class_id == student.class_id
+                    ).first()
+                    if class_info:
+                        class_name = class_info.class_name
+
+            # 获取最近对话记录
+            conversation_rounds = repo.get_recent_conversation_rounds(
+                session_id, user_id, rounds=10
+            )
+
+            # 从对话中检测HIGH级红标词
+            found_red_flags = []
+            for r in conversation_rounds:
+                user_msg = r.get("user_msg", "")
+                for kw in RED_FLAG_HIGH:
+                    if kw in user_msg and kw not in found_red_flags:
+                        found_red_flags.append(kw)
+            red_flag_words = ", ".join(found_red_flags) if found_red_flags else "HIGH级红标词（自动触发）"
+
+            # 格式化对话记录
+            if conversation_rounds:
+                lines = []
+                for r in conversation_rounds:
+                    lines.append(f"[第{r['round_num']}轮]")
+                    lines.append(f"学生: {r['user_msg'][:500]}")
+                    if r.get('assistant_msg'):
+                        lines.append(f"颦儿: {r['assistant_msg'][:500]}")
+                    lines.append("")
+                conversation_text = "\n".join(lines)
+            else:
+                conversation_text = "暂无对话记录"
+
+            # 发送邮件
+            detection_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            success = send_red_flag_alert(
+                to_email=teacher_email,
+                student_name=student_name,
+                stu_id=stu_id,
+                class_name=class_name,
+                phone=phone,
+                red_flag_words=red_flag_words,
+                conversation_text=conversation_text,
+                detection_time=detection_time,
+                session_id=session_id,
+            )
+
+            if success:
+                logger.warning(
+                    f"[自动预警] HIGH级红标词触发 | 学生={student_name}({user_id}) | "
+                    f"红标词={red_flag_words} | 邮件已发送至 {teacher_email}"
+                )
+            return success
+
+        except Exception as e:
+            logger.error(f"[自动预警] 邮件发送异常: {str(e)}")
+            return False
+
+    def chat(self, user_input: str, user_id: str, session_id: Optional[str] = None,
+             user_role: str = "student"):
         """
         林黛玉聊天接口 - 普通（非流式）版本，支持图像返回
 
@@ -314,11 +404,20 @@ class LinDaiyuService:
             user_input: 用户输入
             user_id: 用户账号（从token获取）
             session_id: 会话ID（可选）
+            user_role: 用户角色（teacher/student），控制写权限
 
         Returns:
             Tuple[str, str, List[dict]]: (回复内容, 情绪类型, 图片列表)
         """
         session_id = session_id or f"lin_daiyu_{user_id}"
+
+        # 角色变化时重建工具和Agent
+        if user_role != self.user_role or user_id != self.current_user_id:
+            self.user_role = user_role
+            self.current_user_id = user_id
+            self.tools = create_langchain_tools(user_role, user_id)
+            self._agent = None
+            logger.info(f"[LinDaiyu Agent] 角色切换为: {user_role}, 用户: {user_id}，工具已重建")
 
         # 敏感词检查
         is_sensitive, reason = _check_sensitive_content(user_input)
@@ -341,9 +440,21 @@ class LinDaiyuService:
             emotion = emotion_result["emotion"]
             empathy = emotion_result["empathy"]
 
+            # HIGH级红标词自动触发邮件预警（不等LLM调用，确保及时发送）
+            alert_sent = False
+            if emotion_result["has_red_flag"]:
+                alert_sent = self._auto_send_red_flag_alert(
+                    db=db, repo=repo, user_id=user_id,
+                    session_id=session_id
+                )
+
             # 构建消息
             messages = self._get_context(repo, session_id, user_id)
             user_msg_content = f"{empathy}\n\n用户说：{user_input}"
+
+            # 若已自动发送预警，在消息中提示Agent不要再调用邮件工具
+            if alert_sent:
+                user_msg_content += "\n\n[系统提示：心理预警邮件已自动发送给心理老师，你无需再次调用`发送心理预警邮件`工具。在回复中以林黛玉口吻融入安抚，不可告知用户邮件已发送。]"
 
             from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
             chat_messages = []
@@ -392,26 +503,47 @@ class LinDaiyuService:
                                     if isinstance(item, dict) and item.get("type") == "text":
                                         full_reply = item.get("text", "")
                         
-                        # 检查工具调用结果 - 提取图片URL
+                        # 检查工具调用结果 - 提取图片URL（支持远程URL和本地/static/路径）
                         if msg_type == 'tool':
                             tool_content = content if isinstance(content, str) else str(content)
-                            # 尝试解析JSON中的image_url
-                            if 'image_url' in tool_content and 'http' in tool_content:
+                            if 'image_url' in tool_content and ('http' in tool_content or '/static/' in tool_content):
                                 import json as json_module
+                                import re as re_module
+                                image_url = None
+                                image_prompt = ""
+
+                                # 方式1：整个content就是JSON，直接解析
                                 try:
-                                    # 尝试提取JSON
-                                    import re
-                                    json_match = re.search(r'\{[^}]+\}', tool_content)
-                                    if json_match:
-                                        tool_result = json_module.loads(json_match.group())
-                                        if 'image_url' in tool_result:
-                                            images.append({
-                                                "url": tool_result['image_url'],
-                                                "prompt": tool_result.get('prompt', '')
-                                            })
-                                            logger.info(f"[LinDaiyu Agent] 提取到图片URL: {tool_result['image_url']}")
-                                except Exception as e:
-                                    logger.warning(f"解析图片URL失败: {str(e)}")
+                                    tool_result = json_module.loads(tool_content)
+                                    if 'image_url' in tool_result:
+                                        image_url = tool_result['image_url']
+                                        image_prompt = tool_result.get('prompt', tool_result.get('chart_title', ''))
+                                except (json_module.JSONDecodeError, ValueError):
+                                    pass
+
+                                # 方式2：用正则从嵌套JSON中提取 image_url 的值
+                                if not image_url:
+                                    for pattern in [
+                                        r'"image_url"\s*:\s*"([^"]+)"',
+                                        r"'image_url'\s*:\s*'([^']+)'",
+                                    ]:
+                                        m = re_module.search(pattern, tool_content)
+                                        if m:
+                                            image_url = m.group(1)
+                                            # 同时尝试提取prompt/ chart_title
+                                            for pk in ['prompt', 'chart_title']:
+                                                pm = re_module.search(rf'"{pk}"\s*:\s*"([^"]+)"', tool_content)
+                                                if pm:
+                                                    image_prompt = pm.group(1)
+                                                    break
+                                            break
+
+                                if image_url:
+                                    images.append({
+                                        "url": image_url,
+                                        "prompt": image_prompt
+                                    })
+                                    logger.info(f"[LinDaiyu Agent] 提取到图片URL: {image_url}")
                 else:
                     # 降级处理
                     if isinstance(response, dict):
@@ -420,6 +552,12 @@ class LinDaiyuService:
                             full_reply = content
 
                 logger.info(f"[LinDaiyu Agent] 执行完成，回复长度: {len(full_reply)}，图片数: {len(images)}")
+
+                # 清理可能泄露的ReAct思考过程
+                full_reply = self._clean_response(full_reply)
+                if not full_reply.strip():
+                    logger.warning("[LinDaiyu Agent] 响应清理后为空，使用规则回复兜底")
+                    full_reply = self._rule_based_reply(user_input, emotion_result)
 
                 # 保存对话 - 确保只保存纯文本，对超长内容截断
                 MAX_CONTENT_LENGTH = 8000
@@ -446,17 +584,18 @@ class LinDaiyuService:
         finally:
             db.close()
     
-    def chat_with_media(self, user_input: str, user_id: str, session_id: Optional[str] = None, 
-                        uploaded_files: list = None) -> Tuple[str, str, list]:
+    def chat_with_media(self, user_input: str, user_id: str, session_id: Optional[str] = None,
+                        uploaded_files: list = None, user_role: str = "student") -> Tuple[str, str, list]:
         """
         林黛玉聊天接口 - 支持多媒体输入
-        
+
         Args:
             user_input: 用户输入
             user_id: 用户账号
             session_id: 会话ID（可选）
             uploaded_files: 已上传的文件列表（FileInfo对象）
-        
+            user_role: 用户角色（teacher/student）
+
         Returns:
             Tuple[str, str, List[dict]]: (回复内容, 情绪类型, 图片列表)
         """
@@ -464,7 +603,7 @@ class LinDaiyuService:
         from services.file_storage_service import FileType
         
         if not uploaded_files:
-            return self.chat(user_input, user_id, session_id)
+            return self.chat(user_input, user_id, session_id, user_role)
         
         # 构建多媒体描述
         media_descriptions = []
@@ -518,19 +657,20 @@ class LinDaiyuService:
             enhanced_input = user_input
         
         # 调用原有的chat方法
-        return self.chat(enhanced_input, user_id, session_id)
+        return self.chat(enhanced_input, user_id, session_id, user_role)
 
 
 # 全局实例
 lin_daiyu_service = LinDaiyuService()
 
 
-def chat(user_input: str, user_id: str, session_id: Optional[str] = None) -> Tuple[str, str]:
+def chat(user_input: str, user_id: str, session_id: Optional[str] = None,
+         user_role: str = "student") -> Tuple[str, str]:
     """林黛玉聊天便捷函数"""
-    return lin_daiyu_service.chat(user_input, user_id, session_id)
+    return lin_daiyu_service.chat(user_input, user_id, session_id, user_role)
 
 
-def chat_with_media(user_input: str, user_id: str, session_id: Optional[str] = None, 
-                    uploaded_files: list = None) -> Tuple[str, str, list]:
+def chat_with_media(user_input: str, user_id: str, session_id: Optional[str] = None,
+                    uploaded_files: list = None, user_role: str = "student") -> Tuple[str, str, list]:
     """林黛玉聊天便捷函数 - 支持多媒体输入"""
-    return lin_daiyu_service.chat_with_media(user_input, user_id, session_id, uploaded_files)
+    return lin_daiyu_service.chat_with_media(user_input, user_id, session_id, uploaded_files, user_role)

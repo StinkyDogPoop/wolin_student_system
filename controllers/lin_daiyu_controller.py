@@ -36,7 +36,8 @@ async def lin_daiyu_chat(
         content, emotion, images = lin_daiyu_service.chat(
             user_input=message,
             user_id=current_user.username,
-            session_id=session_id
+            session_id=session_id,
+            user_role=current_user.role
         )
         
         return JSONResponse(content={
@@ -119,7 +120,8 @@ async def lin_daiyu_chat_with_media(
             user_input=message,
             user_id=current_user.username,
             session_id=session_id,
-            uploaded_files=uploaded_files
+            uploaded_files=uploaded_files,
+            user_role=current_user.role
         )
         
         # 构建已解析媒体的摘要

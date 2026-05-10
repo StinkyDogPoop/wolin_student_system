@@ -260,27 +260,18 @@ class VideoParser:
 
 class AudioParser:
     """音频解析器"""
-    
+
     @staticmethod
     def parse_audio(audio_path: str) -> ParsedResult:
-        """
-        解析音频 - 使用阿里云ASR进行语音识别
-        
-        Args:
-            audio_path: 音频文件路径
-            
-        Returns:
-            ParsedResult: 解析结果
-        """
+        """解析音频文件，使用 Whisper 进行语音识别"""
         try:
             import subprocess
-            
+
             # 检查ffmpeg是否可用，先转换为标准格式
-            temp_wav = None
             if not audio_path.lower().endswith('.wav'):
                 temp_dir = tempfile.mkdtemp(prefix="audio_convert_")
                 temp_wav = os.path.join(temp_dir, "converted.wav")
-                
+
                 cmd = [
                     'ffmpeg', '-i', audio_path,
                     '-vn', '-acodec', 'pcm_s16le',
@@ -291,28 +282,9 @@ class AudioParser:
                 audio_to_process = temp_wav
             else:
                 audio_to_process = audio_path
-            
-            # 调用阿里云ASR
-            api_key = os.getenv('ALIYUN_ASR_API_KEY')
-            app_key = os.getenv('ALIYUN_ASR_APP_KEY')
-            
-            if not api_key or not app_key:
-                # 尝试使用DashScope的语音识别
-                return AudioParser._parse_with_whisper(audio_path)
-            
-            from aliyunsdkcore.client import AliyunClient
-            from aliyunsdknlscloud.runtime import MyCallback
-            
-            # 使用阿里云ASR SDK进行语音识别
-            # 此处需要配置阿里云ASR服务
-            # 具体实现取决于阿里云ASR的API文档
-            
-            return ParsedResult(
-                success=False,
-                content="",
-                error="阿里云ASR服务配置不完整"
-            )
-            
+
+            return AudioParser._parse_with_whisper(audio_to_process)
+
         except ImportError:
             return AudioParser._parse_with_whisper(audio_path)
         except Exception as e:

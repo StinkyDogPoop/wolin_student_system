@@ -28,3 +28,20 @@ class Student(Base):
 
     def __repr__(self):
         return f"学生姓名: {self.name}"
+
+    def to_dict(self):
+        return {
+            'stu_id': self.stu_id,
+            'class_id': self.class_id,
+            'name': self.name,
+            'origin': self.origin,
+            'graduate_school': self.graduate_school,
+            'major': self.major,
+            'enroll_time': str(self.enroll_time) if self.enroll_time else None,
+            'graduate_time': str(self.graduate_time) if self.graduate_time else None,
+            'education': self.education,
+            'advisor_id': self.advisor_id,
+            'age': self.age,
+            'gender': self.gender,
+            'is_deleted': self.is_deleted,
+        }

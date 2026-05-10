@@ -1,3 +1,4 @@
+from datetime import datetime, timedelta
 from models.login import Login
 from models.teacher import Teacher
 from sqlalchemy.orm import Session
@@ -22,11 +23,35 @@ def create_user(db: Session, username: str, hashed_password: str, name: str, pho
     return user
 
 
-def update_user_api_key(db: Session, username: str, api_key: str):
-    """更新用户的 API Key"""
+def is_account_locked(db: Session, username: str) -> tuple[bool, datetime]:
+    """检查账户是否被锁定，返回(是否锁定, 锁定截止时间)"""
     user = get_user_by_username(db, username)
-    if user:
-        user.api_key = api_key
-        db.commit()
-        db.refresh(user)
-    return user
+    if not user or not user.locked_until:
+        return False, None
+    if user.locked_until > datetime.now():
+        return True, user.locked_until
+    return False, None
+
+
+def increment_failed_attempts(db: Session, username: str):
+    """递增登录失败次数，达到阈值时锁定账户"""
+    user = get_user_by_username(db, username)
+    if not user:
+        return
+    user.failed_login_attempts = (user.failed_login_attempts or 0) + 1
+    user.last_failed_login = datetime.now()
+    if user.failed_login_attempts >= 5:
+        user.locked_until = datetime.now() + timedelta(minutes=15)
+    db.commit()
+
+
+def reset_failed_attempts(db: Session, username: str):
+    """登录成功后重置失败计数和锁定状态"""
+    user = get_user_by_username(db, username)
+    if not user:
+        return
+    user.failed_login_attempts = 0
+    user.locked_until = None
+    user.last_failed_login = None
+    db.commit()
+

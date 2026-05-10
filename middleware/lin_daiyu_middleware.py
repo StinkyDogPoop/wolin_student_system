@@ -7,7 +7,6 @@ import os
 import re
 import random
 
-from langchain_core.runnables import RunnableLambda
 from utils.logger import get_logger
 
 logger = get_logger(__name__)
@@ -105,6 +104,7 @@ class LinDaiyuStyleMiddleware:
 
 def create_style_middleware():
     """创建风格过滤中间件（返回RunnableLambda）"""
+    from langchain_core.runnables import RunnableLambda
     middleware = LinDaiyuStyleMiddleware()
     return RunnableLambda(middleware.invoke, name="LinDaiyuStyleMiddleware")
 
