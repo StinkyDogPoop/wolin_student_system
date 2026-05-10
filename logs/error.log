@@ -1184,3 +1184,207 @@ WHERE lin_daiyu_sessions.session_id = %(session_id_1)s AND lin_daiyu_sessions.us
 (Background on this error at: https://sqlalche.me/e/20/9h9h)
 ========================================
 
+
+========================================
+时间: 2026-05-07 19:36:11
+模块: student_management.controllers.lin_daiyu_controller
+级别: ERROR
+文件: lin_daiyu_controller.py:151
+函数: lin_daiyu_chat_with_media
+-----------------------------------
+错误信息:
+林黛玉多媒体聊天错误: 'LinDaiyuService' object has no attribute 'chat_with_media'
+========================================
+
+
+========================================
+时间: 2026-05-07 19:36:11
+模块: student_management.request
+级别: ERROR
+文件: logger.py:291
+函数: log_request
+-----------------------------------
+错误信息:
+请求: POST /ai/lin-daiyu/chat-with-media | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 500 | 耗时: 4.18ms
+========================================
+
+
+========================================
+时间: 2026-05-07 19:52:44
+模块: student_management.services.multimedia_parser_service
+级别: ERROR
+文件: multimedia_parser_service.py:463
+函数: parse_document
+-----------------------------------
+错误信息:
+文档加载器未安装: cannot import name 'PDFLoader' from 'langchain_community.document_loaders' (C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\langchain_community\document_loaders\__init__.py)
+========================================
+
+
+========================================
+时间: 2026-05-07 19:56:21
+模块: student_management.services.multimedia_parser_service
+级别: ERROR
+文件: multimedia_parser_service.py:193
+函数: extract_audio
+-----------------------------------
+错误信息:
+音频提取异常: [WinError 2] 系统找不到指定的文件。
+========================================
+
+
+========================================
+时间: 2026-05-07 19:58:18
+模块: student_management.services.multimedia_parser_service
+级别: ERROR
+文件: multimedia_parser_service.py:193
+函数: extract_audio
+-----------------------------------
+错误信息:
+音频提取异常: [WinError 2] 系统找不到指定的文件。
+========================================
+
+
+========================================
+时间: 2026-05-07 20:07:14
+模块: student_management.services.multimedia_parser_service
+级别: ERROR
+文件: multimedia_parser_service.py:193
+函数: extract_audio
+-----------------------------------
+错误信息:
+音频提取异常: [WinError 2] 系统找不到指定的文件。
+========================================
+
+
+========================================
+时间: 2026-05-07 20:08:56
+模块: student_management.services.multimedia_parser_service
+级别: ERROR
+文件: multimedia_parser_service.py:385
+函数: _parse_with_dashscope
+-----------------------------------
+错误信息:
+DashScope语音识别异常: cannot import name 'Audio' from 'dashscope' (C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\dashscope\__init__.py)
+========================================
+
+
+========================================
+时间: 2026-05-07 20:09:05
+模块: student_management.services.multimedia_parser_service
+级别: ERROR
+文件: multimedia_parser_service.py:385
+函数: _parse_with_dashscope
+-----------------------------------
+错误信息:
+DashScope语音识别异常: cannot import name 'Audio' from 'dashscope' (C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\dashscope\__init__.py)
+========================================
+
+
+========================================
+时间: 2026-05-07 20:09:13
+模块: student_management.services.multimedia_parser_service
+级别: ERROR
+文件: multimedia_parser_service.py:385
+函数: _parse_with_dashscope
+-----------------------------------
+错误信息:
+DashScope语音识别异常: cannot import name 'Audio' from 'dashscope' (C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\dashscope\__init__.py)
+========================================
+
+
+========================================
+时间: 2026-05-07 20:13:38
+模块: student_management.services.multimedia_parser_service
+级别: ERROR
+文件: multimedia_parser_service.py:367
+函数: _parse_with_dashscope
+-----------------------------------
+错误信息:
+DashScope语音识别异常: cannot import name 'Audio' from 'dashscope' (C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\dashscope\__init__.py)
+========================================
+
+
+========================================
+时间: 2026-05-07 20:13:45
+模块: student_management.services.multimedia_parser_service
+级别: ERROR
+文件: multimedia_parser_service.py:367
+函数: _parse_with_dashscope
+-----------------------------------
+错误信息:
+DashScope语音识别异常: cannot import name 'Audio' from 'dashscope' (C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\dashscope\__init__.py)
+========================================
+
+
+========================================
+时间: 2026-05-07 20:15:58
+模块: student_management.services.multimedia_parser_service
+级别: ERROR
+文件: multimedia_parser_service.py:365
+函数: _parse_with_dashscope
+-----------------------------------
+错误信息:
+DashScope语音识别异常: Transcription.call() missing 1 required positional argument: 'file_urls'
+========================================
+
+
+========================================
+时间: 2026-05-07 20:16:04
+模块: student_management.services.multimedia_parser_service
+级别: ERROR
+文件: multimedia_parser_service.py:365
+函数: _parse_with_dashscope
+-----------------------------------
+错误信息:
+DashScope语音识别异常: Transcription.call() missing 1 required positional argument: 'file_urls'
+========================================
+
+
+========================================
+时间: 2026-05-07 20:19:19
+模块: student_management.services.multimedia_parser_service
+级别: ERROR
+文件: multimedia_parser_service.py:365
+函数: _parse_with_dashscope
+-----------------------------------
+错误信息:
+DashScope语音识别异常: 'text'
+========================================
+
+
+========================================
+时间: 2026-05-07 20:22:42
+模块: student_management.services.multimedia_parser_service
+级别: ERROR
+文件: multimedia_parser_service.py:365
+函数: _parse_with_dashscope
+-----------------------------------
+错误信息:
+DashScope语音识别异常: 'text'
+========================================
+
+
+========================================
+时间: 2026-05-07 20:35:37
+模块: student_management.services.multimedia_parser_service
+级别: ERROR
+文件: multimedia_parser_service.py:350
+函数: _parse_with_whisper
+-----------------------------------
+错误信息:
+Whisper语音识别异常: [WinError 2] 系统找不到指定的文件。
+========================================
+
+
+========================================
+时间: 2026-05-07 20:35:54
+模块: student_management.services.multimedia_parser_service
+级别: ERROR
+文件: multimedia_parser_service.py:350
+函数: _parse_with_whisper
+-----------------------------------
+错误信息:
+Whisper语音识别异常: [WinError 2] 系统找不到指定的文件。
+========================================
+

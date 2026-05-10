@@ -1724,13 +1724,50 @@ function initLinDaiyuPage() {
     const chatBox = document.getElementById('daiyu-chat-box');
     const newSessionBtn = document.getElementById('btn-new-daiyu-session');
 
+    // 查找或创建工具栏容器
+    let toolBar = document.getElementById('daiyu-toolbar');
+    if (!toolBar) {
+        toolBar = document.createElement('div');
+        toolBar.id = 'daiyu-toolbar';
+        toolBar.className = 'daiyu-toolbar';
+        inputArea.parentNode.insertBefore(toolBar, inputArea.nextSibling);
+    }
+
+    // 查找或创建文件预览容器
+    let filePreview = document.getElementById('daiyu-file-preview');
+    if (!filePreview) {
+        filePreview = document.createElement('div');
+        filePreview.id = 'daiyu-file-preview';
+        filePreview.className = 'daiyu-file-preview';
+        toolBar.parentNode.insertBefore(filePreview, toolBar.nextSibling);
+    }
+
+    // 创建隐藏的文件输入框
+    let fileInput = document.getElementById('daiyu-file-input');
+    if (!fileInput) {
+        fileInput = document.createElement('input');
+        fileInput.type = 'file';
+        fileInput.id = 'daiyu-file-input';
+        fileInput.multiple = true;
+        fileInput.accept = 'image/*,video/*,audio/*,.pdf,.doc,.docx,.txt,.md';
+        fileInput.style.display = 'none';
+        document.body.appendChild(fileInput);
+    }
+
+    // 当前选中的文件列表
+    let selectedFiles = [];
+
+    // 语音录制状态
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let isRecording = false;
+
     const currentUser = TokenManager.getUser();
 
-    // 检查用户是否变化，变化则重置会话（只清空有实际对话的，不清空初始问候）
+    // 检查用户是否变化，变化则重置会话
     if (daiYuLastUser !== null && daiYuLastUser !== currentUser) {
         daiYuSessionId = null;
         daiYuLastUser = currentUser;
-        // 只清空用户和助手消息，保留问候语
         const welcomeMsg = chatBox.querySelector('.daiyu-welcome');
         chatBox.innerHTML = '';
         if (welcomeMsg) chatBox.appendChild(welcomeMsg);
@@ -1740,18 +1777,197 @@ function initLinDaiyuPage() {
 
     let isGenerating = false;
 
+    // 渲染工具栏
+    function renderToolbar() {
+        toolBar.innerHTML = `
+            <button class="tool-btn" id="daiyu-upload-btn" title="上传文件">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+                </svg>
+            </button>
+            <button class="tool-btn ${isRecording ? 'recording' : ''}" id="daiyu-record-btn" title="语音输入">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/>
+                </svg>
+            </button>
+            <span class="tool-hint">支持上传图片、视频、音频、文档</span>
+        `;
+
+        // 绑定事件
+        document.getElementById('daiyu-upload-btn').addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        document.getElementById('daiyu-record-btn').addEventListener('click', toggleRecording);
+    }
+
+    // 文件选择处理
+    fileInput.addEventListener('change', (e) => {
+        handleFiles(e.target.files);
+        fileInput.value = '';
+    });
+
+    // 处理选择的文件
+    function handleFiles(files) {
+        if (!files || files.length === 0) return;
+
+        for (let file of files) {
+            // 验证文件大小
+            const maxSizes = {
+                'image': 10 * 1024 * 1024,
+                'video': 100 * 1024 * 1024,
+                'audio': 50 * 1024 * 1024,
+                'default': 20 * 1024 * 1024
+            };
+
+            let maxSize = maxSizes.default;
+            if (file.type.startsWith('image/')) maxSize = maxSizes.image;
+            else if (file.type.startsWith('video/')) maxSize = maxSizes.video;
+            else if (file.type.startsWith('audio/')) maxSize = maxSizes.audio;
+
+            if (file.size > maxSize) {
+                showToast(`文件 ${file.name} 超过大小限制`, 'warning');
+                continue;
+            }
+
+            selectedFiles.push(file);
+        }
+
+        renderFilePreview();
+    }
+
+    // 渲染文件预览
+    function renderFilePreview() {
+        if (selectedFiles.length === 0) {
+            filePreview.style.display = 'none';
+            filePreview.innerHTML = '';
+            return;
+        }
+
+        filePreview.style.display = 'flex';
+        let html = '<span class="preview-label">已选择文件：</span>';
+
+        selectedFiles.forEach((file, index) => {
+            let icon = '📄';
+            if (file.type.startsWith('image/')) icon = '🖼️';
+            else if (file.type.startsWith('video/')) icon = '🎬';
+            else if (file.type.startsWith('audio/')) icon = '🎵';
+
+            html += `
+                <div class="preview-item" data-index="${index}">
+                    <span class="preview-icon">${icon}</span>
+                    <span class="preview-name" title="${file.name}">${file.name.substring(0, 15)}${file.name.length > 15 ? '...' : ''}</span>
+                    <span class="preview-remove" onclick="window._removeDaiyuFile(${index})">×</span>
+                </div>
+            `;
+        });
+
+        filePreview.innerHTML = html;
+    }
+
+    // 移除文件
+    window._removeDaiyuFile = function(index) {
+        selectedFiles.splice(index, 1);
+        renderFilePreview();
+    };
+
+    // 切换录音状态
+    async function toggleRecording() {
+        const recordBtn = document.getElementById('daiyu-record-btn');
+
+        if (isRecording) {
+            stopRecording();
+        } else {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                audioChunks = [];
+
+                mediaRecorder.ondataavailable = (e) => {
+                    audioChunks.push(e.data);
+                };
+
+                mediaRecorder.onstop = async () => {
+                    const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+
+                    // 转换为Base64
+                    const reader = new FileReader();
+                    reader.onloadend = async () => {
+                        const base64 = reader.result.split(',')[1];
+
+                        // 调用语音识别
+                        try {
+                            showToast('正在识别语音...', 'info');
+                            const result = await LinDaiyuAPI.realtimeSpeechToText(base64, 'wav');
+
+                            if (result.success) {
+                                // 将识别的文字添加到输入框
+                                const currentText = inputArea.value.trim();
+                                if (currentText) {
+                                    inputArea.value = currentText + ' ' + result.content;
+                                } else {
+                                    inputArea.value = result.content;
+                                }
+                                showToast('语音识别成功', 'success');
+                            } else {
+                                showToast('语音识别失败: ' + result.error, 'error');
+                            }
+                        } catch (error) {
+                            showToast('语音识别出错', 'error');
+                        }
+                    };
+                    reader.readAsDataURL(audioBlob);
+
+                    // 关闭流
+                    stream.getTracks().forEach(track => track.stop());
+                };
+
+                mediaRecorder.start();
+                isRecording = true;
+                recordBtn.classList.add('recording');
+                showToast('开始录音，点击结束', 'info');
+
+            } catch (error) {
+                showToast('无法访问麦克风，请检查权限', 'error');
+            }
+        }
+    }
+
+    function stopRecording() {
+        if (mediaRecorder && isRecording) {
+            mediaRecorder.stop();
+            isRecording = false;
+            document.getElementById('daiyu-record-btn').classList.remove('recording');
+        }
+    }
+
     async function sendMessage() {
         if (isGenerating) return;
 
         const message = inputArea.value.trim();
-        if (!message) {
-            showToast('请输入内容', 'warning');
+        if (!message && selectedFiles.length === 0) {
+            showToast('请输入内容或上传文件', 'warning');
             return;
         }
 
-        // 添加用户消息
-        addDaiyuMessage('user', message);
+        // 如果有文件，使用多媒体接口
+        const hasMedia = selectedFiles.length > 0 || isRecording;
+        // 保存文件引用（避免后续被清空）
+        const filesToUpload = selectedFiles.slice();
+
+        // 添加用户消息（带文件信息）
+        let displayMessage = message;
+        if (selectedFiles.length > 0) {
+            const fileNames = selectedFiles.map(f => f.name).join(', ');
+            displayMessage = message || '';
+            addDaiyuMessage('user', displayMessage, selectedFiles);
+        } else {
+            addDaiyuMessage('user', message);
+        }
+
         inputArea.value = '';
+        selectedFiles = [];
+        renderFilePreview();
 
         // 创建黛玉回复区域
         const daiYuMsg = createDaiyuMessageElement();
@@ -1766,22 +1982,36 @@ function initLinDaiyuPage() {
         inputArea.disabled = true;
 
         try {
-            const result = await LinDaiyuAPI.chat(message, daiYuSessionId);
-            
+            let result;
+            if (hasMedia) {
+                // 使用多媒体接口
+                const fileList = new DataTransfer();
+                filesToUpload.forEach(file => fileList.items.add(file));
+
+                result = await LinDaiyuAPI.chatWithMedia(
+                    message || '',
+                    filesToUpload,
+                    daiYuSessionId
+                );
+            } else {
+                // 普通文本接口
+                result = await LinDaiyuAPI.chat(message, daiYuSessionId);
+            }
+
             // 构建回复内容（文本 + 图片）
             let replyHtml = result.content
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
                 .replace(/\n/g, '<br>');
-            
+
             // 如果有生成的图片，添加到回复中
             if (result.images && result.images.length > 0) {
                 replyHtml += '<div class="daiyu-images">';
                 result.images.forEach(img => {
                     replyHtml += `
                         <div class="daiyu-image-item">
-                            <img src="${img.url}" alt="林黛玉生成的图片" 
+                            <img src="${img.url}" alt="林黛玉生成的图片"
                                  onclick="window.open('${img.url}', '_blank')"
                                  title="点击查看大图">
                         </div>
@@ -1789,12 +2019,12 @@ function initLinDaiyuPage() {
                 });
                 replyHtml += '</div>';
             }
-            
+
             contentDiv.innerHTML = replyHtml;
-            
+
             chatBox.scrollTop = chatBox.scrollHeight;
             console.log('林黛玉回复完成，emotion:', result.emotion, 'images:', result.images);
-            
+
         } catch (error) {
             contentDiv.innerHTML = `<p style="color: #c0392b;">错误: ${escapeHtml(error.message)}</p>`;
             showToast('回复出错: ' + error.message, 'error');
@@ -1806,15 +2036,36 @@ function initLinDaiyuPage() {
         }
     }
 
-    function addDaiyuMessage(role, content) {
+    function addDaiyuMessage(role, content, files = null) {
         const msgDiv = document.createElement('div');
         msgDiv.className = `daiyu-message ${role}`;
+
+        let mediaHtml = '';
+        if (files && files.length > 0) {
+            mediaHtml = '<div class="daiyu-media-files">';
+            files.forEach(file => {
+                let icon = '📄';
+                if (file.type.startsWith('image/')) icon = '🖼️';
+                else if (file.type.startsWith('video/')) icon = '🎬';
+                else if (file.type.startsWith('audio/')) icon = '🎵';
+
+                if (file.type.startsWith('image/')) {
+                    const url = URL.createObjectURL(file);
+                    mediaHtml += `<div class="daiyu-media-thumb"><img src="${url}" alt="${file.name}"><span class="media-icon">${icon}</span></div>`;
+                } else {
+                    mediaHtml += `<div class="daiyu-media-file"><span class="media-icon">${icon}</span><span class="media-name">${file.name}</span></div>`;
+                }
+            });
+            mediaHtml += '</div>';
+        }
+
         msgDiv.innerHTML = `
             <div class="daiyu-avatar">
                 <div class="daiyu-avatar-img">${role === 'user' ? '我' : '黛'}</div>
             </div>
             <div class="daiyu-content">
-                <p>${content.replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>')}</p>
+                ${content ? `<p>${content.replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>')}</p>` : ''}
+                ${mediaHtml}
             </div>
         `;
         chatBox.appendChild(msgDiv);
@@ -1836,6 +2087,8 @@ function initLinDaiyuPage() {
     // 新对话按钮
     newSessionBtn.addEventListener('click', () => {
         daiYuSessionId = null;
+        selectedFiles = [];
+        renderFilePreview();
         chatBox.innerHTML = `
             <div class="daiyu-message daiyu-welcome">
                 <div class="daiyu-avatar">
@@ -1860,6 +2113,9 @@ function initLinDaiyuPage() {
             sendMessage();
         }
     });
+
+    // 初始化工具栏
+    renderToolbar();
 }
 
 // 获取工具图标

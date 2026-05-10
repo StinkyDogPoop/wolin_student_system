@@ -470,11 +470,189 @@ const LinDaiyuAPI = {
         if (!response.ok) {
             throw new Error(data.message || data.detail || '请求失败');
         }
-        
-        return { 
-            content: data.content, 
+
+        return {
+            content: data.content,
             emotion: data.emotion,
             images: data.images || []
         };
+    },
+
+    /**
+     * 林黛玉聊天 - 支持多媒体输入
+     * @param {string} message - 用户消息
+     * @param {FileList} files - 上传的文件列表
+     * @param {string} sessionId - 会话ID
+     * @returns {Promise<{content: string, emotion: string, images: Array, parsed_media: Array}>}
+     */
+    async chatWithMedia(message, files, sessionId = null) {
+        const formData = new FormData();
+        formData.append('message', message);
+        if (sessionId) {
+            formData.append('session_id', sessionId);
+        }
+
+        // 添加文件
+        if (files && files.length > 0) {
+            for (let i = 0; i < files.length; i++) {
+                formData.append('files', files[i]);
+            }
+        }
+
+        const response = await fetch(CONFIG.API.AI_LIN_DAIYU + '/chat-with-media', {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${TokenManager.get()}`
+            },
+            body: formData
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.message || data.detail || '请求失败');
+        }
+
+        return {
+            content: data.content,
+            emotion: data.emotion,
+            images: data.images || [],
+            parsed_media: data.parsed_media || []
+        };
+    },
+
+    /**
+     * 实时语音转文字
+     * @param {string} audioBase64 - Base64编码的音频数据
+     * @param {string} format - 音频格式 (wav, mp3, m4a)
+     * @returns {Promise<{success: boolean, content: string, error: string}>}
+     */
+    async realtimeSpeechToText(audioBase64, format = 'wav') {
+        const formData = new FormData();
+        formData.append('audio_data', audioBase64);
+        formData.append('format', format);
+
+        const response = await fetch(CONFIG.API.FILES + '/parse-realtime-audio', {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${TokenManager.get()}`
+            },
+            body: formData
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.message || data.detail || '请求失败');
+        }
+
+        return {
+            success: data.success,
+            content: data.content,
+            error: data.error
+        };
+    },
+
+    /**
+     * 上传文件
+     * @param {File} file - 文件
+     * @returns {Promise<{file_id: string, original_name: string, file_type: string, size: number}>}
+     */
+    async uploadFile(file) {
+        const formData = new FormData();
+        formData.append('file', file);
+
+        const response = await fetch(CONFIG.API.FILES + '/upload', {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${TokenManager.get()}`
+            },
+            body: formData
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.message || data.detail || '上传失败');
+        }
+
+        return {
+            file_id: data.file_id,
+            original_name: data.original_name,
+            file_type: data.file_type,
+            size: data.size
+        };
+    }
+};
+
+// ==================== 文件 API ====================
+const FileAPI = {
+    /**
+     * 上传文件
+     * @param {File} file - 文件
+     * @returns {Promise}
+     */
+    async upload(file) {
+        const formData = new FormData();
+        formData.append('file', file);
+
+        const response = await fetch(CONFIG.API.FILES + '/upload', {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${TokenManager.get()}`
+            },
+            body: formData
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.message || data.detail || '上传失败');
+        }
+
+        return data;
+    },
+
+    /**
+     * 获取文件列表
+     * @param {string} fileType - 文件类型 (image, video, audio, document)
+     * @returns {Promise}
+     */
+    async list(fileType = null) {
+        let url = CONFIG.API.FILES + '/list';
+        if (fileType) {
+            url += '?file_type=' + fileType;
+        }
+
+        const response = await fetch(url, {
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${TokenManager.get()}`
+            }
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.message || data.detail || '获取失败');
+        }
+
+        return data.files;
+    },
+
+    /**
+     * 删除文件
+     * @param {string} fileId - 文件ID
+     * @returns {Promise}
+     */
+    async delete(fileId) {
+        const response = await fetch(CONFIG.API.FILES + '/' + fileId, {
+            method: 'DELETE',
+            headers: {
+                'Authorization': `Bearer ${TokenManager.get()}`
+            }
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.message || data.detail || '删除失败');
+        }
+
+        return data;
     }
 };

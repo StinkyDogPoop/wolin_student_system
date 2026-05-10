@@ -1768,6 +1768,163 @@ body {
     display: block;
 }
 
+/* 多媒体工具栏样式 */
+.daiyu-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    margin-bottom: 8px;
+}
+
+.daiyu-toolbar .tool-btn {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f5efe8 0%, #e8dcc8 100%);
+    color: #6b5344;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(107, 83, 68, 0.2);
+}
+
+.daiyu-toolbar .tool-btn:hover {
+    background: linear-gradient(135deg, #8b7355 0%, #6b5344 100%);
+    color: #faf6f0;
+    transform: scale(1.05);
+}
+
+.daiyu-toolbar .tool-btn.recording {
+    background: linear-gradient(135deg, #c0392b 0%, #922b21 100%);
+    color: #fff;
+    animation: pulse-recording 1s infinite;
+}
+
+@keyframes pulse-recording {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.daiyu-toolbar .tool-hint {
+    font-size: 12px;
+    color: #b8a898;
+    font-style: italic;
+    margin-left: auto;
+}
+
+/* 文件预览样式 */
+.daiyu-file-preview {
+    display: none;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px;
+    background: #faf6f0;
+    border: 1px dashed #d4c4b0;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.daiyu-file-preview .preview-label {
+    font-size: 12px;
+    color: #8b7355;
+    width: 100%;
+    margin-bottom: 4px;
+}
+
+.daiyu-file-preview .preview-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    background: #fff;
+    border: 1px solid #e8dcc8;
+    border-radius: 16px;
+    font-size: 12px;
+}
+
+.daiyu-file-preview .preview-icon {
+    font-size: 14px;
+}
+
+.daiyu-file-preview .preview-name {
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #6b5344;
+}
+
+.daiyu-file-preview .preview-remove {
+    cursor: pointer;
+    color: #c0392b;
+    font-weight: bold;
+    margin-left: 2px;
+}
+
+.daiyu-file-preview .preview-remove:hover {
+    color: #922b21;
+}
+
+/* 用户消息中的媒体文件样式 */
+.daiyu-media-files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.daiyu-media-thumb {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #e8dcc8;
+}
+
+.daiyu-media-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.daiyu-media-thumb .media-icon {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    font-size: 12px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 4px;
+    padding: 1px 3px;
+}
+
+.daiyu-media-file {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: #f5efe8;
+    border: 1px solid #e8dcc8;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.daiyu-media-file .media-icon {
+    font-size: 16px;
+}
+
+.daiyu-media-file .media-name {
+    color: #6b5344;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 /* 情绪指示器 */
 .daiyu-emotion {
     font-size: 12px;

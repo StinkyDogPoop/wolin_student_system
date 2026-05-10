@@ -8,6 +8,7 @@ from controllers import login_controller
 from controllers import ai_controller
 from controllers import ai_rag_controller
 from controllers import lin_daiyu_controller
+from controllers import file_controller
 from services.ai import ai_sql_router
 from fastapi import FastAPI, Depends, Request, Security
 from fastapi.responses import JSONResponse
@@ -263,6 +264,7 @@ app.include_router(ai_controller.ai_router, prefix='/ai', tags=["AI问答模块"
 app.include_router(ai_sql_router, prefix='/ai', tags=["AI问答模块"])
 app.include_router(ai_rag_controller.rag_router, prefix='/ai', tags=["AI问答模块"])
 app.include_router(lin_daiyu_controller.lin_daiyu_router, prefix='/ai', tags=["林黛玉Agent模块"])
+app.include_router(file_controller.file_router, tags=["文件管理模块"])
 
 if __name__ == '__main__':
     import uvicorn

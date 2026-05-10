@@ -66,10 +66,13 @@ const CONFIG = {
 
         // AI模块
         AI_CHAT: '/ai/chat',
-        AI_LIN_DAIYU: '/ai/lin-daiyu/chat',
+        AI_LIN_DAIYU: '/ai/lin-daiyu',
         AI_TEXT2SQL: '/ai/text2sql',
         AI_RAG_ASK: '/ai/rag/ask',
-        AI_RAG_HEALTH: '/ai/rag/health'
+        AI_RAG_HEALTH: '/ai/rag/health',
+
+        // 文件模块
+        FILES: '/api/files'
     }
 };
 

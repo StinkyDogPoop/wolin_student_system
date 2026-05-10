@@ -1,939 +1,139 @@
-2026-05-07 10:36:52 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 10:36:52 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 10:36:52 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 10:36:58 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 10:36:58 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 10:36:58 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 10:37:08 - student_management.main - INFO - main.py:168 - 请求开始: GET /frontend
-2026-05-07 10:37:08 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 63.45ms
-2026-05-07 10:37:08 - student_management.main - INFO - main.py:186 - 请求结束: GET /frontend - 200 - 63.45ms
-2026-05-07 10:37:08 - student_management.main - INFO - main.py:168 - 请求开始: GET /frontend/css/style.css
-2026-05-07 10:37:08 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/css/style.css | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.96ms
-2026-05-07 10:37:08 - student_management.main - INFO - main.py:186 - 请求结束: GET /frontend/css/style.css - 200 - 4.96ms
-2026-05-07 10:37:08 - student_management.main - INFO - main.py:168 - 请求开始: GET /frontend/js/config.js
-2026-05-07 10:37:08 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/config.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.32ms
-2026-05-07 10:37:08 - student_management.main - INFO - main.py:186 - 请求结束: GET /frontend/js/config.js - 200 - 4.32ms
-2026-05-07 10:37:08 - student_management.main - INFO - main.py:168 - 请求开始: GET /frontend/js/app.js
-2026-05-07 10:37:08 - student_management.main - INFO - main.py:168 - 请求开始: GET /frontend/js/api.js
-2026-05-07 10:37:08 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/app.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 8.55ms
-2026-05-07 10:37:08 - student_management.main - INFO - main.py:186 - 请求结束: GET /frontend/js/app.js - 200 - 8.55ms
-2026-05-07 10:37:08 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/api.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 9.74ms
-2026-05-07 10:37:08 - student_management.main - INFO - main.py:186 - 请求结束: GET /frontend/js/api.js - 200 - 9.74ms
-2026-05-07 10:37:08 - student_management.main - INFO - main.py:168 - 请求开始: GET /classes/cls_query
-2026-05-07 10:37:08 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 129.11ms
-2026-05-07 10:37:08 - student_management.main - INFO - main.py:186 - 请求结束: GET /classes/cls_query - 200 - 129.11ms
-2026-05-07 10:37:09 - student_management.main - INFO - main.py:168 - 请求开始: GET /favicon.ico
-2026-05-07 10:37:09 - student_management.request - WARNING - logger.py:293 - 请求: GET /favicon.ico | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 404 | 耗时: 1.52ms
-2026-05-07 10:37:09 - student_management.main - INFO - main.py:186 - 请求结束: GET /favicon.ico - 404 - 1.52ms
-2026-05-07 10:37:09 - student_management.main - INFO - main.py:168 - 请求开始: GET /classes/cls_query
-2026-05-07 10:37:09 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 7.57ms
-2026-05-07 10:37:09 - student_management.main - INFO - main.py:186 - 请求结束: GET /classes/cls_query - 200 - 7.57ms
-2026-05-07 10:37:10 - student_management.main - INFO - main.py:168 - 请求开始: POST /students/stu_query
-2026-05-07 10:37:10 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 11.28ms
-2026-05-07 10:37:10 - student_management.main - INFO - main.py:186 - 请求结束: POST /students/stu_query - 200 - 11.28ms
-2026-05-07 10:37:51 - student_management.main - INFO - main.py:168 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 10:37:52 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 1143.22ms
-2026-05-07 10:37:52 - student_management.main - INFO - main.py:186 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 1143.22ms
-2026-05-07 10:38:03 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:521 - 林黛玉流式对话完成 - 用户: duyikuan2, 情绪: 中性
-2026-05-07 10:42:53 - student_management.main - INFO - main.py:168 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 10:42:53 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 568.62ms
-2026-05-07 10:42:53 - student_management.main - INFO - main.py:186 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 568.62ms
-2026-05-07 10:43:03 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:521 - 林黛玉流式对话完成 - 用户: duyikuan2, 情绪: 中性
-2026-05-07 11:42:03 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 11:42:03 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 11:42:03 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 11:50:11 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 11:50:11 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 11:50:11 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 11:50:15 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 11:50:15 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 11:50:15 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 11:50:23 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend
-2026-05-07 11:50:23 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 24.49ms
-2026-05-07 11:50:23 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend - 200 - 24.49ms
-2026-05-07 11:50:23 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 11:50:23 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 62.86ms
-2026-05-07 11:50:23 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 62.86ms
-2026-05-07 11:50:24 - student_management.main - INFO - main.py:163 - 请求开始: POST /students/stu_query
-2026-05-07 11:50:24 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 10.08ms
-2026-05-07 11:50:24 - student_management.main - INFO - main.py:181 - 请求结束: POST /students/stu_query - 200 - 10.08ms
-2026-05-07 11:50:51 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 11:50:51 - student_management.controllers.lin_daiyu_controller - ERROR - lin_daiyu_controller.py:56 - 林黛玉流式输出错误: 'async for' requires an object with __aiter__ method, got coroutine
-2026-05-07 11:50:51 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.76ms
-2026-05-07 11:50:51 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 5.76ms
-2026-05-07 11:52:47 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 11:52:47 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 11:52:47 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 11:52:52 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 11:52:52 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 11:52:52 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 11:52:58 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend
-2026-05-07 11:52:58 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 25.40ms
-2026-05-07 11:52:58 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend - 200 - 25.40ms
-2026-05-07 11:52:58 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 11:52:58 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 72.75ms
-2026-05-07 11:52:58 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 72.75ms
-2026-05-07 11:53:11 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 11:53:11 - student_management.middleware.lin_daiyu_middleware - INFO - lin_daiyu_middleware.py:93 - [LinDaiyu Middleware] 敏感词检查通过
-2026-05-07 11:53:11 - student_management.controllers.lin_daiyu_controller - ERROR - lin_daiyu_controller.py:56 - 林黛玉流式输出错误: The api_key client option must be set either by passing api_key to the client or by setting the OPENAI_API_KEY environment variable
-2026-05-07 11:53:11 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 115.96ms
-2026-05-07 11:53:11 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 115.96ms
-2026-05-07 11:55:47 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 11:55:47 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 11:55:47 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 11:55:52 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 11:55:52 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 11:55:52 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 11:55:55 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend
-2026-05-07 11:55:55 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 26.59ms
-2026-05-07 11:55:55 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend - 200 - 26.59ms
-2026-05-07 11:55:55 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/app.js
-2026-05-07 11:55:55 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/app.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 2.02ms
-2026-05-07 11:55:55 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/app.js - 200 - 2.02ms
-2026-05-07 11:55:55 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 11:55:55 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 61.53ms
-2026-05-07 11:55:55 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 61.53ms
-2026-05-07 11:55:56 - student_management.main - INFO - main.py:163 - 请求开始: GET /teachers/tc_query
-2026-05-07 11:55:56 - student_management.request - INFO - logger.py:295 - 请求: GET /teachers/tc_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 7.30ms
-2026-05-07 11:55:56 - student_management.main - INFO - main.py:181 - 请求结束: GET /teachers/tc_query - 200 - 7.30ms
-2026-05-07 11:55:57 - student_management.main - INFO - main.py:163 - 请求开始: POST /students/stu_query
-2026-05-07 11:55:57 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 8.80ms
-2026-05-07 11:55:57 - student_management.main - INFO - main.py:181 - 请求结束: POST /students/stu_query - 200 - 8.80ms
-2026-05-07 11:55:58 - student_management.main - INFO - main.py:163 - 请求开始: GET /employment/emp_info
-2026-05-07 11:55:58 - student_management.request - INFO - logger.py:295 - 请求: GET /employment/emp_info | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 13.05ms
-2026-05-07 11:55:58 - student_management.main - INFO - main.py:181 - 请求结束: GET /employment/emp_info - 200 - 13.05ms
-2026-05-07 11:56:10 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 11:56:10 - student_management.middleware.lin_daiyu_middleware - INFO - lin_daiyu_middleware.py:93 - [LinDaiyu Middleware] 敏感词检查通过
-2026-05-07 11:56:10 - student_management.controllers.lin_daiyu_controller - ERROR - lin_daiyu_controller.py:56 - 林黛玉流式输出错误: type object 'LinDaiyuStyleMiddleware' has no attribute 'wrap_tool_call'
-2026-05-07 11:56:10 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 494.81ms
-2026-05-07 11:56:10 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 494.81ms
-2026-05-07 11:58:48 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 11:58:48 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 11:58:48 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 11:58:53 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 11:58:53 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 11:58:53 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 11:58:56 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend
-2026-05-07 11:58:56 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 28.03ms
-2026-05-07 11:58:56 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend - 200 - 28.03ms
-2026-05-07 11:58:56 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/app.js
-2026-05-07 11:58:56 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/app.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 2.66ms
-2026-05-07 11:58:56 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/app.js - 200 - 2.66ms
-2026-05-07 11:58:56 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 11:58:56 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 47.76ms
-2026-05-07 11:58:56 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 47.76ms
-2026-05-07 11:59:08 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 11:59:08 - student_management.middleware.lin_daiyu_middleware - INFO - lin_daiyu_middleware.py:93 - [LinDaiyu Middleware] 敏感词检查通过
-2026-05-07 11:59:08 - student_management.controllers.lin_daiyu_controller - ERROR - lin_daiyu_controller.py:56 - 林黛玉流式输出错误: type object 'LinDaiyuStyleMiddleware' has no attribute 'wrap_tool_call'
-2026-05-07 11:59:08 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 461.84ms
-2026-05-07 11:59:08 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 461.84ms
-2026-05-07 12:04:48 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 12:04:48 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 12:04:48 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 12:04:52 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 12:04:52 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 12:04:52 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 12:05:11 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend
-2026-05-07 12:05:11 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 48.40ms
-2026-05-07 12:05:11 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend - 200 - 48.40ms
-2026-05-07 12:05:11 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/css/style.css
-2026-05-07 12:05:11 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/css/style.css | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 1.53ms
-2026-05-07 12:05:11 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/css/style.css - 200 - 1.53ms
-2026-05-07 12:05:11 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/config.js
-2026-05-07 12:05:11 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/config.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 1.54ms
-2026-05-07 12:05:11 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/config.js - 200 - 1.54ms
-2026-05-07 12:05:11 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/api.js
-2026-05-07 12:05:11 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/app.js
-2026-05-07 12:05:11 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/api.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 2.69ms
-2026-05-07 12:05:11 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/api.js - 200 - 2.69ms
-2026-05-07 12:05:11 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/app.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 2.33ms
-2026-05-07 12:05:11 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/app.js - 200 - 2.33ms
-2026-05-07 12:05:11 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 12:05:11 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 75.17ms
-2026-05-07 12:05:11 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 75.17ms
-2026-05-07 12:05:12 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 12:05:12 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.60ms
-2026-05-07 12:05:12 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 3.60ms
-2026-05-07 12:05:24 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 12:05:24 - student_management.controllers.lin_daiyu_controller - ERROR - lin_daiyu_controller.py:56 - 林黛玉流式输出错误: type object 'RunnableLambda' has no attribute 'wrap_tool_call'
-2026-05-07 12:05:24 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 443.19ms
-2026-05-07 12:05:24 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 443.19ms
-2026-05-07 12:05:47 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 12:05:47 - student_management.controllers.lin_daiyu_controller - ERROR - lin_daiyu_controller.py:56 - 林黛玉流式输出错误: type object 'RunnableLambda' has no attribute 'wrap_tool_call'
-2026-05-07 12:05:47 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 17.52ms
-2026-05-07 12:05:47 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 17.52ms
-2026-05-07 12:09:45 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 12:09:45 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 12:09:45 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 12:09:49 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 12:09:49 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 12:09:49 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 12:10:00 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 12:10:01 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:144 - [LinDaiyu Agent] Agent创建成功，使用模型: qwen-plus
-2026-05-07 12:10:01 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:412 - [LinDaiyu Agent] 流式调用Agent，消息数: 12
-2026-05-07 12:10:01 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 1545.13ms
-2026-05-07 12:10:01 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 1545.13ms
-2026-05-07 12:10:16 - student_management.repositories.lin_daiyu_repository - INFO - lin_daiyu_repository.py:144 - 更新会话摘要: lin_daiyu_duyikuan2
-2026-05-07 12:10:16 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:248 - 对话摘要生成成功: lin_daiyu_duyikuan2
-2026-05-07 12:10:30 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 12:10:30 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:412 - [LinDaiyu Agent] 流式调用Agent，消息数: 4
-2026-05-07 12:10:30 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 469.54ms
-2026-05-07 12:10:30 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 469.54ms
-2026-05-07 12:10:36 - student_management.services.lin_daiyu_service - ERROR - lin_daiyu_service.py:471 - [LinDaiyu Agent] 流式执行错误: 'list' object has no attribute 'items'
-2026-05-07 12:13:37 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 12:13:37 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 12:13:37 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 12:13:41 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 12:13:41 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 12:13:41 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 12:14:07 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend
-2026-05-07 12:14:07 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 32.42ms
-2026-05-07 12:14:07 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend - 200 - 32.42ms
-2026-05-07 12:14:07 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/css/style.css
-2026-05-07 12:14:07 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/api.js
-2026-05-07 12:14:07 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/app.js
-2026-05-07 12:14:07 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/css/style.css | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 6.46ms
-2026-05-07 12:14:07 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/css/style.css - 200 - 6.46ms
-2026-05-07 12:14:07 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/api.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.18ms
-2026-05-07 12:14:07 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/api.js - 200 - 5.18ms
-2026-05-07 12:14:07 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/app.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.82ms
-2026-05-07 12:14:07 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/app.js - 200 - 5.82ms
-2026-05-07 12:14:07 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 12:14:07 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 84.27ms
-2026-05-07 12:14:07 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 84.27ms
-2026-05-07 12:14:16 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 12:14:16 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:144 - [LinDaiyu Agent] Agent创建成功，使用模型: qwen-plus
-2026-05-07 12:14:16 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:412 - [LinDaiyu Agent] 流式调用Agent，消息数: 4
-2026-05-07 12:14:22 - student_management.services.lin_daiyu_tools - INFO - lin_daiyu_tools.py:194 - 林黛玉Agent调用图像生成，prompt: Chinese classical painting style, Lin Daiyu from '...
-2026-05-07 12:14:50 - student_management.services.lin_daiyu_tools - INFO - lin_daiyu_tools.py:208 - 图像生成成功: https://dashscope-result-bj.oss-cn-beijing.aliyuncs.com/1d/7e/20260507/c70535fc/2d513a79-4eae-4de1-90a2-2389657bb93b-1.png?Expires=1778213689&OSSAccessKeyId=STS.NXrq1joTBFGgQBofv5AgTaiKQ&Signature=CAtECQWSgbvMAd3U8WZ0Mw%2FS6as%3D&security-token=CAIS0QJ1q6Ft5B2yfSjIr5vHOovegotj8YWMU2TegnZgTeh4jqzgszz2IHhMeXFoBO8fsf8%2Bnm9S7%2F0flrp6SJtIXleCZtF94oxN9h2gb4fb42IvJRWM08%2FLI3OaLjKm9u2wCryLYbGwU%2FOpbE%2B%2B5U0X6LDmdDKkckW4OJmS8%2FBOZcgWWQ%2FKBlgvRq0hRG1YpdQdKGHaONu0LxfumRCwNkdzvRdmgm4NgsbWgO%2Fks0SD0gall7ZO%2FNiqfcL%2FMvMBZskvD42Hu8VtbbfE3SJq7BxHybx7lqQs%2B02c5onAWwEMvEzZaLuOrYc2d1JjG68iFqhBrf7w0PJxpuHMnpWy0wxKMfGOwYkswiYwqiGtN5RKVr5RHd6TUxxGgs6ICQKeuEri7Sau%2BL%2Fuv371Nj4pbzJlIxqBEfSs42vhaQzYQLPO25pbv9cLiTuhk7WET8spAGvCuU5wGoABkdP1DzDJl01L9PGlXloAsdm%2BCodkHe2RimV4f6zpTPd3l8MlPrd5RICIV2uN%2Bu9bHVRUWOGHiFkwDbPPR5odJ44kBW%2FBNO95h0jgpANCnwMdqqYHVWCp2iSKgbVKXczS7TFrYwbezoRi57Km6w%2BuqNnM8ajeTvvzP70xcZoDkGAgAA%3D%3D
-2026-05-07 12:15:00 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 44092.74ms
-2026-05-07 12:15:00 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 44092.74ms
-2026-05-07 12:20:29 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 12:20:29 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 12:20:29 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 12:20:33 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 12:20:33 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 12:20:33 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 12:20:44 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend
-2026-05-07 12:20:44 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 24.23ms
-2026-05-07 12:20:44 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend - 200 - 24.23ms
-2026-05-07 12:20:44 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/css/style.css
-2026-05-07 12:20:44 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/api.js
-2026-05-07 12:20:44 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/app.js
-2026-05-07 12:20:45 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/css/style.css | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.72ms
-2026-05-07 12:20:45 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/css/style.css - 200 - 5.72ms
-2026-05-07 12:20:45 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/api.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.09ms
-2026-05-07 12:20:45 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/api.js - 200 - 5.09ms
-2026-05-07 12:20:45 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/app.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.06ms
-2026-05-07 12:20:45 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/app.js - 200 - 5.06ms
-2026-05-07 12:20:45 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 12:20:45 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 72.48ms
-2026-05-07 12:20:45 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 72.48ms
-2026-05-07 12:20:48 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 12:20:48 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:144 - [LinDaiyu Agent] Agent创建成功，使用模型: qwen-plus
-2026-05-07 12:20:48 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:412 - [LinDaiyu Agent] 流式调用Agent，消息数: 6
-2026-05-07 12:20:54 - student_management.services.lin_daiyu_tools - INFO - lin_daiyu_tools.py:194 - 林黛玉Agent调用图像生成，prompt: Chinese classical style, a slender young woman in ...
-2026-05-07 12:21:26 - student_management.services.lin_daiyu_tools - INFO - lin_daiyu_tools.py:208 - 图像生成成功: https://dashscope-result-bj.oss-cn-beijing.aliyuncs.com/1d/85/20260507/c70535fc/e14a14ff-444f-48cf-aa83-ca4fb11173f3-1.png?Expires=1778214081&OSSAccessKeyId=STS.NZ2wUyyoDqSVcXaJ6PdpPDryX&Signature=FTSKy7uYdQAFzRR2Z6iKIGrlxs4%3D&security-token=CAIS0QJ1q6Ft5B2yfSjIr5mHPO%2FNlLBlxpG9YX7QrjYFaP98q7fSujz2IHhMeXFoBO8fsf8%2Bnm9S7%2F0flrp6SJtIXleCZtF94oxN9h2gb4fb4xt8fBSM08%2FLI3OaLjKm9u2wCryLYbGwU%2FOpbE%2B%2B5U0X6LDmdDKkckW4OJmS8%2FBOZcgWWQ%2FKBlgvRq0hRG1YpdQdKGHaONu0LxfumRCwNkdzvRdmgm4NgsbWgO%2Fks0SD0gall7ZO%2FNiqfcL%2FMvMBZskvD42Hu8VtbbfE3SJq7BxHybx7lqQs%2B02c5onAWwEMvEzZaLuOrYc2d1JjG68iFqhBrf7w0PJxpuHMnpWy0wxKMfGOwYkswiYwqiGtN5RKVr5RHd6TUxxGYmfc5wgcansbe4QdDgFERdQX%2BIMAZtfUovgr615%2BKZEDu95Cknl8CWBcOuAWsL6QFrHRT2ArpNLCuU5wGoABBht5SoZA0T4QqlzM5j20pTlSSU3Y%2FHX%2FsGNSdBaDEsd7O72qv7VvYiOEhvkET3BApoUPBza1DOAf6CuuUnIo4aZWE8yGVv%2BdZiWqZzU76ooxeK1kejh7tNkk%2BfdhzJAWTtTEnmMpveivH3tljwZzLFXJihZ%2Boklh7btH6HcK6WwgAA%3D%3D
-2026-05-07 12:21:34 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 46226.82ms
-2026-05-07 12:21:34 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 46226.82ms
-2026-05-07 12:21:34 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend
-2026-05-07 12:21:34 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 2.05ms
-2026-05-07 12:21:34 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend - 200 - 2.05ms
-2026-05-07 12:21:34 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/css/style.css
-2026-05-07 12:21:34 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/api.js
-2026-05-07 12:21:34 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/css/style.css | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 1.74ms
-2026-05-07 12:21:34 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/css/style.css - 200 - 1.74ms
-2026-05-07 12:21:34 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/api.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 1.91ms
-2026-05-07 12:21:34 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/api.js - 200 - 1.91ms
-2026-05-07 12:21:34 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/app.js
-2026-05-07 12:21:34 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/app.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 1.25ms
-2026-05-07 12:21:34 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/app.js - 200 - 1.25ms
-2026-05-07 12:21:34 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 12:21:34 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 6.51ms
-2026-05-07 12:21:34 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 6.51ms
-2026-05-07 12:21:42 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 12:21:42 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.45ms
-2026-05-07 12:21:42 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 3.45ms
-2026-05-07 12:21:56 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 12:21:56 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:412 - [LinDaiyu Agent] 流式调用Agent，消息数: 8
-2026-05-07 12:21:58 - student_management.services.lin_daiyu_tools - INFO - lin_daiyu_tools.py:194 - 林黛玉Agent调用图像生成，prompt: Chinese classical style, delicate and ethereal you...
-2026-05-07 12:22:31 - student_management.services.lin_daiyu_tools - INFO - lin_daiyu_tools.py:208 - 图像生成成功: https://dashscope-result-bj.oss-cn-beijing.aliyuncs.com/1d/6a/20260507/c70535fc/072fb6e8-81c2-4497-8f2a-bb5fd5897178-1.png?Expires=1778214146&OSSAccessKeyId=STS.NXhoB7X8jA8iCcb4MgiK6u558&Signature=qwIAVZ53q1EZIl06yYXoCuQexng%3D&security-token=CAIS0QJ1q6Ft5B2yfSjIr5vdJPiDtedL9vqCQUXT0E0yZcQamvCe2jz2IHhMeXFoBO8fsf8%2Bnm9S7%2F0flrp6SJtIXleCZtF94oxN9h2gb4fb4xEsJRWM08%2FLI3OaLjKm9u2wCryLYbGwU%2FOpbE%2B%2B5U0X6LDmdDKkckW4OJmS8%2FBOZcgWWQ%2FKBlgvRq0hRG1YpdQdKGHaONu0LxfumRCwNkdzvRdmgm4NgsbWgO%2Fks0SD0gall7ZO%2FNiqfcL%2FMvMBZskvD42Hu8VtbbfE3SJq7BxHybx7lqQs%2B02c5onAWwEMvEzZaLuOrYc2d1JjG68iFqhBrf7w0PJxpuHMnpWy0wxKMfGOwYkswiYwqiGtN5RKVr5RHd6TUxxGYsKQCQKeuEri7Sau%2BL%2Fuv371Nj4pbzJlIxqBEfSs42vhaQzYQLPO25pbv9cLiTuhk7WET35tfLzCuU5wGoABnURLGciT5dytgRYAIhTCtG%2Bpf0n7yoC1QfveA5rpaWCt4q8zAIEWNTuwuRhmOdF3bQhj0ub3N3UUSYt1pMx0Pu9ISwpMvGpirmuK79xadSS2ZMXrd8KvqytaCnhq2TgJRh9A40SmcL%2B0Y0pJFHYBdVtvkTzCGXVO%2FrlyxakItvcgAA%3D%3D
-2026-05-07 12:22:37 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 41686.24ms
-2026-05-07 12:22:37 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 41686.24ms
-2026-05-07 12:28:06 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 12:28:06 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 12:28:06 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 12:28:10 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 12:28:10 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 12:28:10 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 12:28:17 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend
-2026-05-07 12:28:17 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 29.97ms
-2026-05-07 12:28:17 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend - 200 - 29.97ms
-2026-05-07 12:28:17 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/css/style.css
-2026-05-07 12:28:17 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/api.js
-2026-05-07 12:28:17 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/app.js
-2026-05-07 12:28:17 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/css/style.css | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 7.20ms
-2026-05-07 12:28:17 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/css/style.css - 200 - 7.20ms
-2026-05-07 12:28:17 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/api.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.40ms
-2026-05-07 12:28:17 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/api.js - 200 - 5.40ms
-2026-05-07 12:28:17 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/app.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.22ms
-2026-05-07 12:28:17 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/app.js - 200 - 5.22ms
-2026-05-07 12:28:17 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 12:28:17 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 69.66ms
-2026-05-07 12:28:17 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 69.66ms
-2026-05-07 12:28:18 - student_management.main - INFO - main.py:163 - 请求开始: GET /employment/emp_info
-2026-05-07 12:28:18 - student_management.request - INFO - logger.py:295 - 请求: GET /employment/emp_info | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 17.77ms
-2026-05-07 12:28:18 - student_management.main - INFO - main.py:181 - 请求结束: GET /employment/emp_info - 200 - 17.77ms
-2026-05-07 12:28:18 - student_management.main - INFO - main.py:163 - 请求开始: POST /students/stu_query
-2026-05-07 12:28:18 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 8.19ms
-2026-05-07 12:28:18 - student_management.main - INFO - main.py:181 - 请求结束: POST /students/stu_query - 200 - 8.19ms
-2026-05-07 12:28:31 - student_management.main - INFO - main.py:163 - 请求开始: POST /login/login
-2026-05-07 12:28:32 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 228.17ms
-2026-05-07 12:28:32 - student_management.main - INFO - main.py:181 - 请求结束: POST /login/login - 200 - 228.17ms
-2026-05-07 12:28:32 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 12:28:32 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.09ms
-2026-05-07 12:28:32 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 4.09ms
-2026-05-07 12:28:48 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 12:28:48 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:144 - [LinDaiyu Agent] Agent创建成功，使用模型: qwen-plus
-2026-05-07 12:28:48 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:412 - [LinDaiyu Agent] 流式调用Agent，消息数: 10
-2026-05-07 12:28:51 - student_management.services.lin_daiyu_tools - INFO - lin_daiyu_tools.py:194 - 林黛玉Agent调用图像生成，prompt: a delicate Chinese classical style painting of a s...
-2026-05-07 12:29:19 - student_management.services.lin_daiyu_tools - INFO - lin_daiyu_tools.py:208 - 图像生成成功: https://dashscope-result-bj.oss-cn-beijing.aliyuncs.com/1d/7c/20260507/c70535fc/edd33890-0f02-4484-a3a7-e61b6493fd02-1.png?Expires=1778214558&OSSAccessKeyId=STS.NYE3h7aD32cFgpnWR2s4b35UJ&Signature=fGp6Z2vgTOBMhIMxTTwE%2BlcNVCY%3D&security-token=CAIS0QJ1q6Ft5B2yfSjIr5rweNKDjJsShaGtZVbfs1Jnf7tO3PD%2BqDz2IHhMeXFoBO8fsf8%2Bnm9S7%2F0flrp6SJtIXleCZtF94oxN9h2gb4fb4z81VhSM08%2FLI3OaLjKm9u2wCryLYbGwU%2FOpbE%2B%2B5U0X6LDmdDKkckW4OJmS8%2FBOZcgWWQ%2FKBlgvRq0hRG1YpdQdKGHaONu0LxfumRCwNkdzvRdmgm4NgsbWgO%2Fks0SD0gall7ZO%2FNiqfcL%2FMvMBZskvD42Hu8VtbbfE3SJq7BxHybx7lqQs%2B02c5onAWwEMvEzZaLuOrYc2d1JjG68iFqhBrf7w0PJxpuHMnpWy0wxKMfGOwYkswiYwqiGtN5RKVr5RHd6TUxxGIsUCMyKeuEri7Sau%2BL%2Fuv371Nj4pbzJlIxqBEfSs42vhaQzYQLPO25pbv9cLiTuhk7WETxmGYkLCuU5wGoABVhUBwr8eyWHS95qj1X0Opk9d0ZdIRitCluZXDrPBdZJ7e%2FLXPOMXlCVX8r%2F9ZlazmMiLYYMiED8Itdur1j8Gb5ILVsl7SPSleyGcd%2Fkjjbd754%2BZOrwj1tVN3C4SqifllkGMIJ9eQArQAyW44yAadn5azRC5WyORQNvaqTucIgggAA%3D%3D
-2026-05-07 12:29:28 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:476 - [LinDaiyu Agent] 流式执行完成，完整回复: ...
-2026-05-07 12:29:28 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 40600.39ms
-2026-05-07 12:29:28 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 40600.39ms
-2026-05-07 12:35:34 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 12:35:34 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 12:35:34 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 12:35:37 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 12:35:37 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 12:35:37 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 12:35:47 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend
-2026-05-07 12:35:47 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 28.46ms
-2026-05-07 12:35:47 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend - 200 - 28.46ms
-2026-05-07 12:35:47 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/css/style.css
-2026-05-07 12:35:47 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/app.js
-2026-05-07 12:35:47 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/api.js
-2026-05-07 12:35:47 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/css/style.css | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.92ms
-2026-05-07 12:35:47 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/css/style.css - 200 - 4.92ms
-2026-05-07 12:35:47 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/app.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.50ms
-2026-05-07 12:35:47 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/app.js - 200 - 4.50ms
-2026-05-07 12:35:47 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/api.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.84ms
-2026-05-07 12:35:47 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/api.js - 200 - 4.84ms
-2026-05-07 12:35:47 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 12:35:47 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 42.22ms
-2026-05-07 12:35:47 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 42.22ms
-2026-05-07 12:35:47 - student_management.main - INFO - main.py:163 - 请求开始: GET /teachers/tc_query
-2026-05-07 12:35:47 - student_management.request - INFO - logger.py:295 - 请求: GET /teachers/tc_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 6.50ms
-2026-05-07 12:35:47 - student_management.main - INFO - main.py:181 - 请求结束: GET /teachers/tc_query - 200 - 6.50ms
-2026-05-07 12:35:47 - student_management.main - INFO - main.py:163 - 请求开始: GET /teachers/tc_query
-2026-05-07 12:35:47 - student_management.request - INFO - logger.py:295 - 请求: GET /teachers/tc_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.25ms
-2026-05-07 12:35:47 - student_management.main - INFO - main.py:181 - 请求结束: GET /teachers/tc_query - 200 - 3.25ms
-2026-05-07 12:35:48 - student_management.main - INFO - main.py:163 - 请求开始: POST /students/stu_query
-2026-05-07 12:35:48 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 8.98ms
-2026-05-07 12:35:48 - student_management.main - INFO - main.py:181 - 请求结束: POST /students/stu_query - 200 - 8.98ms
-2026-05-07 12:35:48 - student_management.main - INFO - main.py:163 - 请求开始: GET /employment/emp_info
-2026-05-07 12:35:48 - student_management.request - INFO - logger.py:295 - 请求: GET /employment/emp_info | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 11.54ms
-2026-05-07 12:35:48 - student_management.main - INFO - main.py:181 - 请求结束: GET /employment/emp_info - 200 - 11.54ms
-2026-05-07 12:35:49 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 12:35:49 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.38ms
-2026-05-07 12:35:49 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 3.38ms
-2026-05-07 12:35:51 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 12:35:52 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:144 - [LinDaiyu Agent] Agent创建成功，使用模型: qwen-plus
-2026-05-07 12:35:52 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:412 - [LinDaiyu Agent] 流式调用Agent，消息数: 12
-2026-05-07 12:35:55 - student_management.services.lin_daiyu_tools - INFO - lin_daiyu_tools.py:194 - 林黛玉Agent调用图像生成，prompt: a delicate Chinese-style painting of a slender whi...
-2026-05-07 12:36:22 - student_management.services.lin_daiyu_tools - INFO - lin_daiyu_tools.py:208 - 图像生成成功: https://dashscope-result-bj.oss-cn-beijing.aliyuncs.com/1d/d1/20260507/c70535fc/e5b04df7-fbb5-4490-a913-1316afddeb29-1.png?Expires=1778214982&OSSAccessKeyId=STS.NZ59vf7gzjZ5csTX78YE71rGm&Signature=1%2B4DHj21PlEhhpZ8KUkklzJwjdw%3D&security-token=CAIS0QJ1q6Ft5B2yfSjIr5mAcszS2rhb3ZjeYVXlvDdtVcob3rfsjzz2IHhMeXFoBO8fsf8%2Bnm9S7%2F0flrp6SJtIXleCZtF94oxN9h2gb4fb4yxzdxaM08%2FLI3OaLjKm9u2wCryLYbGwU%2FOpbE%2B%2B5U0X6LDmdDKkckW4OJmS8%2FBOZcgWWQ%2FKBlgvRq0hRG1YpdQdKGHaONu0LxfumRCwNkdzvRdmgm4NgsbWgO%2Fks0SD0gall7ZO%2FNiqfcL%2FMvMBZskvD42Hu8VtbbfE3SJq7BxHybx7lqQs%2B02c5onAWwEMvEzZaLuOrYc2d1JjG68iFqhBrf7w0PJxpuHMnpWy0wxKMfGOwYkswiYwqiGtN5RKVr5RHd6TUxxGUiAyjQtdg%2BNnMFVEdV4ROIFmH12U4iUM4ol%2BlgsXTOxy0rcP%2BxwlYJ3f%2BHuYLHwIVDP7T7y7AU%2FCuU5wGoABHlTVKmnkB5Jei117P04sYg0PJpQASA2e8YaN8qB3zPL9kgB7vI9tZZi5bh9CQgmbKyRsNrYh7ThOrPyTaS2e6%2Ff%2B4bYnMk0PP2ZihmXh37N%2BmV7UNOpDCm2jHoKaupxCEL%2BjtPyReAjPkI6XILTZ4SbBKCqQQRsHlGF6LBwi4W8gAA%3D%3D
-2026-05-07 12:36:31 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:479 - [LinDaiyu Agent] 流式执行完成，完整回复: ...
-2026-05-07 12:36:33 - student_management.repositories.lin_daiyu_repository - INFO - lin_daiyu_repository.py:144 - 更新会话摘要: lin_daiyu_duyikuan2
-2026-05-07 12:36:33 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:248 - 对话摘要生成成功: lin_daiyu_duyikuan2
-2026-05-07 12:36:33 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 41457.65ms
-2026-05-07 12:36:33 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 41457.65ms
-2026-05-07 12:38:30 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 12:38:30 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:412 - [LinDaiyu Agent] 流式调用Agent，消息数: 4
-2026-05-07 12:38:34 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:479 - [LinDaiyu Agent] 流式执行完成，完整回复: ...
-2026-05-07 12:38:34 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3837.61ms
-2026-05-07 12:38:34 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 3837.61ms
-2026-05-07 12:40:35 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 12:40:35 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 12:40:35 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 12:41:29 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 12:41:29 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 12:41:29 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 12:41:33 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 12:41:33 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 12:41:33 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 12:41:47 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend
-2026-05-07 12:41:47 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 26.67ms
-2026-05-07 12:41:47 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend - 200 - 26.67ms
-2026-05-07 12:41:47 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/css/style.css
-2026-05-07 12:41:47 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/css/style.css | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 1.58ms
-2026-05-07 12:41:47 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/css/style.css - 200 - 1.58ms
-2026-05-07 12:41:47 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/app.js
-2026-05-07 12:41:47 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/api.js
-2026-05-07 12:41:47 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/app.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.80ms
-2026-05-07 12:41:47 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/app.js - 200 - 4.80ms
-2026-05-07 12:41:47 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/api.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.69ms
-2026-05-07 12:41:47 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/api.js - 200 - 4.69ms
-2026-05-07 12:41:47 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 12:41:47 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 66.24ms
-2026-05-07 12:41:47 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 66.24ms
-2026-05-07 12:41:48 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 12:41:48 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.67ms
-2026-05-07 12:41:48 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 3.67ms
-2026-05-07 12:41:48 - student_management.main - INFO - main.py:163 - 请求开始: POST /students/stu_query
-2026-05-07 12:41:48 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 9.26ms
-2026-05-07 12:41:48 - student_management.main - INFO - main.py:181 - 请求结束: POST /students/stu_query - 200 - 9.26ms
-2026-05-07 12:41:54 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 12:41:54 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:144 - [LinDaiyu Agent] Agent创建成功，使用模型: qwen-plus
-2026-05-07 12:41:54 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:412 - [LinDaiyu Agent] 流式调用Agent，消息数: 6
-2026-05-07 12:41:54 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 601.07ms
-2026-05-07 12:41:54 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 601.07ms
-2026-05-07 12:41:59 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:469 - [LinDaiyu Agent] 流式执行完成
-2026-05-07 12:45:14 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 12:45:14 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 12:45:14 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 12:45:18 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 12:45:18 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 12:45:18 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 12:45:41 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend
-2026-05-07 12:45:41 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 30.85ms
-2026-05-07 12:45:41 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend - 200 - 30.85ms
-2026-05-07 12:45:41 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/css/style.css
-2026-05-07 12:45:41 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/css/style.css | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.48ms
-2026-05-07 12:45:41 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/css/style.css - 200 - 3.48ms
-2026-05-07 12:45:41 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/api.js
-2026-05-07 12:45:41 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/app.js
-2026-05-07 12:45:41 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/api.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 6.51ms
-2026-05-07 12:45:41 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/api.js - 200 - 6.51ms
-2026-05-07 12:45:41 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/app.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.15ms
-2026-05-07 12:45:41 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/app.js - 200 - 5.15ms
-2026-05-07 12:45:41 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 12:45:41 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 80.38ms
-2026-05-07 12:45:41 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 80.38ms
-2026-05-07 12:45:42 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 12:45:42 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.11ms
-2026-05-07 12:45:42 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 4.11ms
-2026-05-07 12:45:42 - student_management.main - INFO - main.py:163 - 请求开始: POST /students/stu_query
-2026-05-07 12:45:42 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 8.67ms
-2026-05-07 12:45:42 - student_management.main - INFO - main.py:181 - 请求结束: POST /students/stu_query - 200 - 8.67ms
-2026-05-07 12:45:58 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 12:45:59 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:144 - [LinDaiyu Agent] Agent创建成功，使用模型: qwen-plus
-2026-05-07 12:45:59 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:412 - [LinDaiyu Agent] 流式调用Agent，消息数: 8
-2026-05-07 12:46:04 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5851.60ms
-2026-05-07 12:46:04 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 5851.60ms
-2026-05-07 12:46:04 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:475 - [LinDaiyu Agent] 执行完成
-2026-05-07 12:50:09 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 12:50:09 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 12:50:09 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 12:50:13 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 12:50:13 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 12:50:13 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 12:50:53 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend
-2026-05-07 12:50:53 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 27.64ms
-2026-05-07 12:50:53 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend - 200 - 27.64ms
-2026-05-07 12:50:53 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/css/style.css
-2026-05-07 12:50:53 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/css/style.css | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 2.74ms
-2026-05-07 12:50:53 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/css/style.css - 200 - 2.74ms
-2026-05-07 12:50:53 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/api.js
-2026-05-07 12:50:53 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/app.js
-2026-05-07 12:50:53 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/api.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.06ms
-2026-05-07 12:50:53 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/api.js - 200 - 5.06ms
-2026-05-07 12:50:53 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/app.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.93ms
-2026-05-07 12:50:53 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/app.js - 200 - 3.93ms
-2026-05-07 12:50:53 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 12:50:53 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 52.03ms
-2026-05-07 12:50:53 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 52.03ms
-2026-05-07 12:50:54 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 12:50:54 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.04ms
-2026-05-07 12:50:54 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 4.04ms
-2026-05-07 12:50:54 - student_management.main - INFO - main.py:163 - 请求开始: POST /students/stu_query
-2026-05-07 12:50:54 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 9.78ms
-2026-05-07 12:50:54 - student_management.main - INFO - main.py:181 - 请求结束: POST /students/stu_query - 200 - 9.78ms
-2026-05-07 12:51:22 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 12:51:22 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:144 - [LinDaiyu Agent] Agent创建成功，使用模型: qwen-plus
-2026-05-07 12:51:22 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:412 - [LinDaiyu Agent] 流式调用Agent，消息数: 10
-2026-05-07 12:51:29 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 7579.60ms
-2026-05-07 12:51:29 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 7579.60ms
-2026-05-07 12:51:29 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:475 - [LinDaiyu Agent] 执行完成
-2026-05-07 12:52:20 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 12:52:20 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:412 - [LinDaiyu Agent] 流式调用Agent，消息数: 12
-2026-05-07 12:52:26 - student_management.services.lin_daiyu_tools - INFO - lin_daiyu_tools.py:194 - 林黛玉Agent调用图像生成，prompt: a delicate Chinese-style painting of a graceful ca...
-2026-05-07 12:52:59 - student_management.services.lin_daiyu_tools - INFO - lin_daiyu_tools.py:208 - 图像生成成功: https://dashscope-result-bj.oss-cn-beijing.aliyuncs.com/1d/3c/20260507/c70535fc/ef2df156-9980-4894-91ef-ad54feb94796-1.png?Expires=1778215976&OSSAccessKeyId=STS.NZUaacQaZCFCrWGTTkr7Bpath&Signature=0jllON0Fnd6exZ5Bl5p00OZ%2BC2c%3D&security-token=CAIS0QJ1q6Ft5B2yfSjIr5ngKtvXvL579ISocHH2sFQ%2Bfrhun6Tfijz2IHhMeXFoBO8fsf8%2Bnm9S7%2F0flrp6SJtIXleCZtF94oxN9h2gb4fb43cZVhSM08%2FLI3OaLjKm9u2wCryLYbGwU%2FOpbE%2B%2B5U0X6LDmdDKkckW4OJmS8%2FBOZcgWWQ%2FKBlgvRq0hRG1YpdQdKGHaONu0LxfumRCwNkdzvRdmgm4NgsbWgO%2Fks0SD0gall7ZO%2FNiqfcL%2FMvMBZskvD42Hu8VtbbfE3SJq7BxHybx7lqQs%2B02c5onAWwEMvEzZaLuOrYc2d1JjG68iFqhBrf7w0PJxpuHMnpWy0wxKMfGOwYkswiYwqiGtN5RKVr5RHd6TUxxGAgQGMyKeuEri7Sau%2BL%2Fuv371Nj4pbzJlIxqBEfSs42vhaQzYQLPO25pbv9cLiTuhk7WET2Dm77XCuU5wGoABqrDNaJnhRqIrMlB1lqtUxjBjiGFbxrAFKCiI%2BxpXfHoCBzI7ybY55WM4YeyZPjdSZcGO%2B0Ovyk5DAJtewHQF1f2sxjBSpu81t3qpz%2B%2BMoghqxMRlGrJ3KcVMnIluh1BmmlGxb%2Bzzi3txy83V6xZ3YSMJqZfn2lahDjpzc24SvkkgAA%3D%3D
-2026-05-07 12:53:05 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 44400.61ms
-2026-05-07 12:53:05 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 44400.61ms
-2026-05-07 12:53:05 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:475 - [LinDaiyu Agent] 执行完成
-2026-05-07 12:53:06 - student_management.repositories.lin_daiyu_repository - INFO - lin_daiyu_repository.py:144 - 更新会话摘要: lin_daiyu_duyikuan2
-2026-05-07 12:53:06 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:248 - 对话摘要生成成功: lin_daiyu_duyikuan2
-2026-05-07 13:06:59 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 13:06:59 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 13:06:59 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 13:07:03 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 13:07:03 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 13:07:03 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 13:07:34 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend
-2026-05-07 13:07:34 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 28.36ms
-2026-05-07 13:07:34 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend - 200 - 28.36ms
-2026-05-07 13:07:34 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/css/style.css
-2026-05-07 13:07:34 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/api.js
-2026-05-07 13:07:34 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/app.js
-2026-05-07 13:07:34 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/css/style.css | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.48ms
-2026-05-07 13:07:34 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/css/style.css - 200 - 5.48ms
-2026-05-07 13:07:34 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/api.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.75ms
-2026-05-07 13:07:34 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/api.js - 200 - 4.75ms
-2026-05-07 13:07:34 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/app.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.03ms
-2026-05-07 13:07:34 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/app.js - 200 - 5.03ms
-2026-05-07 13:07:34 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 13:07:35 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 90.75ms
-2026-05-07 13:07:35 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 90.75ms
-2026-05-07 13:07:35 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 13:07:35 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.71ms
-2026-05-07 13:07:35 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 3.71ms
-2026-05-07 13:07:36 - student_management.main - INFO - main.py:163 - 请求开始: POST /students/stu_query
-2026-05-07 13:07:36 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 9.28ms
-2026-05-07 13:07:36 - student_management.main - INFO - main.py:181 - 请求结束: POST /students/stu_query - 200 - 9.28ms
-2026-05-07 13:07:50 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 13:07:51 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:144 - [LinDaiyu Agent] Agent创建成功，使用模型: qwen-plus
-2026-05-07 13:07:51 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:412 - [LinDaiyu Agent] 流式调用Agent，消息数: 4
-2026-05-07 13:07:57 - student_management.services.lin_daiyu_tools - INFO - lin_daiyu_tools.py:225 - 林黛玉Agent调用图像生成，prompt: a delicate Chinese-style painting of a graceful ca...
-2026-05-07 13:08:30 - student_management.services.lin_daiyu_tools - INFO - lin_daiyu_tools.py:239 - 图像生成成功: https://dashscope-result-bj.oss-cn-beijing.aliyuncs.com/1d/84/20260507/c70535fc/2a08b537-959d-4559-9992-6649f7315b41-1.png?Expires=1778216904&OSSAccessKeyId=STS.NYzd6sBvULDhUpq8Ry3MwXNUQ&Signature=2u772sXWEI9TyjfsKlk5Z%2B7RLf8%3D&security-token=CAIS0QJ1q6Ft5B2yfSjIr5rPL4zHr6l0%2B4aDV1bA3FIsP8Jbt4v%2Bszz2IHhMeXFoBO8fsf8%2Bnm9S7%2F0flrp6SJtIXleCZtF94oxN9h2gb4fb41hENBSM08%2FLI3OaLjKm9u2wCryLYbGwU%2FOpbE%2B%2B5U0X6LDmdDKkckW4OJmS8%2FBOZcgWWQ%2FKBlgvRq0hRG1YpdQdKGHaONu0LxfumRCwNkdzvRdmgm4NgsbWgO%2Fks0SD0gall7ZO%2FNiqfcL%2FMvMBZskvD42Hu8VtbbfE3SJq7BxHybx7lqQs%2B02c5onAWwEMvEzZaLuOrYc2d1JjG68iFqhBrf7w0PJxpuHMnpWy0wxKMfGOwYkswiYwqiGtN5RKVr5RHd6TUxxGQmud5Bgcansbe4QdDgFERdQX%2BIMAZtfUovgr615%2BKZEDu95Cknl8CWBcOuAWsL6QFrHRT5cKKsLCuU5wGoABpDrMEW%2B6PEJ0sFPfIt%2FWdVVmPOEIlVFd%2Bp9xTNcjwvwCrF2Nu8WtfNoHc6mjoRNnPaZSPwxAWLgK0wMXWd1wEeySxmGFGzuWQN1V1Z%2FzQOctTKHGW%2BLv0mQAPDlcQ%2FXtGvBzHdogMSgPR4DgCAly5upEwlnlrfjrkfuOZqNbVVQgAA%3D%3D
-2026-05-07 13:08:34 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 44064.14ms
-2026-05-07 13:08:34 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 44064.14ms
-2026-05-07 13:08:34 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:498 - [LinDaiyu Agent] 执行完成
-2026-05-07 13:17:00 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 13:17:00 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 13:17:00 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 13:20:45 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 13:20:45 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 13:20:45 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 13:20:49 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 13:20:49 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 13:20:49 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 13:21:45 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 13:21:45 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 13:21:45 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 13:21:49 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 13:21:49 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 13:21:49 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 13:23:06 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend
-2026-05-07 13:23:06 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 30.15ms
-2026-05-07 13:23:06 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend - 200 - 30.15ms
-2026-05-07 13:23:06 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/css/style.css
-2026-05-07 13:23:06 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/api.js
-2026-05-07 13:23:06 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/app.js
-2026-05-07 13:23:06 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/css/style.css | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 6.03ms
-2026-05-07 13:23:06 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/css/style.css - 200 - 6.03ms
-2026-05-07 13:23:06 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/api.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.54ms
-2026-05-07 13:23:06 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/api.js - 200 - 4.54ms
-2026-05-07 13:23:06 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/app.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.42ms
-2026-05-07 13:23:06 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/app.js - 200 - 5.42ms
-2026-05-07 13:23:06 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 13:23:06 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 74.75ms
-2026-05-07 13:23:06 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 74.75ms
-2026-05-07 13:23:07 - student_management.main - INFO - main.py:163 - 请求开始: GET /teachers/tc_query
-2026-05-07 13:23:07 - student_management.request - INFO - logger.py:295 - 请求: GET /teachers/tc_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 19.77ms
-2026-05-07 13:23:07 - student_management.main - INFO - main.py:181 - 请求结束: GET /teachers/tc_query - 200 - 19.77ms
-2026-05-07 13:23:07 - student_management.main - INFO - main.py:163 - 请求开始: POST /students/stu_query
-2026-05-07 13:23:07 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 12.90ms
-2026-05-07 13:23:07 - student_management.main - INFO - main.py:181 - 请求结束: POST /students/stu_query - 200 - 12.90ms
-2026-05-07 13:23:07 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 13:23:07 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.03ms
-2026-05-07 13:23:07 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 4.03ms
-2026-05-07 13:23:25 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 13:23:25 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:144 - [LinDaiyu Agent] Agent创建成功，使用模型: qwen-plus
-2026-05-07 13:23:25 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:409 - [LinDaiyu Agent] 流式调用Agent，消息数: 6
-2026-05-07 13:23:32 - student_management.services.lin_daiyu_tools - INFO - lin_daiyu_tools.py:225 - 林黛玉Agent调用图像生成，prompt: a delicate Chinese-style painting of a graceful ca...
-2026-05-07 13:24:04 - student_management.services.lin_daiyu_tools - INFO - lin_daiyu_tools.py:239 - 图像生成成功: https://dashscope-result-bj.oss-cn-beijing.aliyuncs.com/1d/fc/20260507/c70535fc/9bf01b44-260f-44db-b4ef-c12a0f8dd120-1.png?Expires=1778217839&OSSAccessKeyId=STS.NZUTvyGB4VYLVy9D4Asxo7Wag&Signature=pXuratC4uhpMaYg1joxC9nJ8mp4%3D&security-token=CAIS0QJ1q6Ft5B2yfSjIr5ngH8zNqp0V4ZunVF%2BIoDQUf%2FdD2JLKhTz2IHhMeXFoBO8fsf8%2Bnm9S7%2F0flrp6SJtIXleCZtF94oxN9h2gb4fb43pcfBSM08%2FLI3OaLjKm9u2wCryLYbGwU%2FOpbE%2B%2B5U0X6LDmdDKkckW4OJmS8%2FBOZcgWWQ%2FKBlgvRq0hRG1YpdQdKGHaONu0LxfumRCwNkdzvRdmgm4NgsbWgO%2Fks0SD0gall7ZO%2FNiqfcL%2FMvMBZskvD42Hu8VtbbfE3SJq7BxHybx7lqQs%2B02c5onAWwEMvEzZaLuOrYc2d1JjG68iFqhBrf7w0PJxpuHMnpWy0wxKMfGOwYkswiYwqiGtN5RKVr5RHd6TUxxGAk%2BRDAKeuEri7Sau%2BL%2Fuv371Nj4pbzJlIxqBEfSs42vhaQzYQLPO25pbv9cLiTuhk7WETw%2B2rWrCuU5wGoABEk1UplR0ZZjs8sQo25TIsZVSdGfHN9upGYEk%2F9XJSXAqPLpB3FtbgMDToKdy63Zd%2BCRfUQ3bwuUdjYfgNKQMxiWeo7WSXL%2FwYfE03aq%2B3zP2IM%2F74efJic2no34e5DU3aT7jiztohVnSPm91GauSLTzldJJ3yFehBz%2FHlH3uPYYgAA%3D%3D
-2026-05-07 13:24:10 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:441 - [LinDaiyu Agent] 流式执行完成
-2026-05-07 13:24:10 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 44827.73ms
-2026-05-07 13:24:10 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 44827.73ms
-2026-05-07 13:24:58 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 13:24:58 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:409 - [LinDaiyu Agent] 流式调用Agent，消息数: 8
-2026-05-07 13:25:04 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:441 - [LinDaiyu Agent] 流式执行完成
-2026-05-07 13:25:04 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5866.34ms
-2026-05-07 13:25:04 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 5866.34ms
-2026-05-07 14:04:13 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 14:04:13 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 14:04:13 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 14:04:21 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 14:04:21 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 14:04:21 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 14:06:01 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend
-2026-05-07 14:06:01 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 72.21ms
-2026-05-07 14:06:01 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend - 200 - 72.21ms
-2026-05-07 14:06:01 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/css/style.css
-2026-05-07 14:06:01 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/config.js
-2026-05-07 14:06:01 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/css/style.css | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 7.46ms
-2026-05-07 14:06:01 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/css/style.css - 200 - 7.46ms
-2026-05-07 14:06:01 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/config.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.97ms
-2026-05-07 14:06:01 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/config.js - 200 - 5.97ms
-2026-05-07 14:06:01 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/app.js
-2026-05-07 14:06:01 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/api.js
-2026-05-07 14:06:01 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/app.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 8.13ms
-2026-05-07 14:06:01 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/app.js - 200 - 8.13ms
-2026-05-07 14:06:01 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/api.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 9.09ms
-2026-05-07 14:06:01 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/api.js - 200 - 9.09ms
-2026-05-07 14:06:01 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 14:06:02 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 182.78ms
-2026-05-07 14:06:02 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 182.78ms
-2026-05-07 14:06:02 - student_management.main - INFO - main.py:163 - 请求开始: GET /favicon.ico
-2026-05-07 14:06:02 - student_management.request - WARNING - logger.py:293 - 请求: GET /favicon.ico | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 404 | 耗时: 1.14ms
-2026-05-07 14:06:02 - student_management.main - INFO - main.py:181 - 请求结束: GET /favicon.ico - 404 - 1.14ms
-2026-05-07 14:06:03 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 14:06:03 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.82ms
-2026-05-07 14:06:03 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 5.82ms
-2026-05-07 14:06:03 - student_management.main - INFO - main.py:163 - 请求开始: POST /students/stu_query
-2026-05-07 14:06:03 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 48.42ms
-2026-05-07 14:06:03 - student_management.main - INFO - main.py:181 - 请求结束: POST /students/stu_query - 200 - 48.42ms
-2026-05-07 14:06:04 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 14:06:04 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 7.82ms
-2026-05-07 14:06:04 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 7.82ms
-2026-05-07 14:06:11 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 14:06:12 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:144 - [LinDaiyu Agent] Agent创建成功，使用模型: qwen-plus
-2026-05-07 14:06:12 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:409 - [LinDaiyu Agent] 流式调用Agent，消息数: 10
-2026-05-07 14:06:20 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 9140.82ms
-2026-05-07 14:06:20 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 9140.82ms
-2026-05-07 14:06:20 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:437 - [LinDaiyu Agent] 执行完成，回复长度: 32825
-2026-05-07 14:13:39 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 14:13:39 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 14:13:39 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 14:13:45 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 14:13:45 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 14:13:45 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 14:13:47 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend
-2026-05-07 14:13:47 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 28.04ms
-2026-05-07 14:13:47 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend - 200 - 28.04ms
-2026-05-07 14:13:47 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/css/style.css
-2026-05-07 14:13:47 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/api.js
-2026-05-07 14:13:47 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/app.js
-2026-05-07 14:13:47 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/css/style.css | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.96ms
-2026-05-07 14:13:47 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/css/style.css - 200 - 4.96ms
-2026-05-07 14:13:47 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/api.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.30ms
-2026-05-07 14:13:47 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/api.js - 200 - 4.30ms
-2026-05-07 14:13:47 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/app.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.30ms
-2026-05-07 14:13:47 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/app.js - 200 - 4.30ms
-2026-05-07 14:13:47 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 14:13:47 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 72.56ms
-2026-05-07 14:13:47 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 72.56ms
-2026-05-07 14:13:49 - student_management.main - INFO - main.py:163 - 请求开始: GET /teachers/tc_query
-2026-05-07 14:13:49 - student_management.request - INFO - logger.py:295 - 请求: GET /teachers/tc_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 22.83ms
-2026-05-07 14:13:49 - student_management.main - INFO - main.py:181 - 请求结束: GET /teachers/tc_query - 200 - 22.83ms
-2026-05-07 14:13:49 - student_management.main - INFO - main.py:163 - 请求开始: POST /students/stu_query
-2026-05-07 14:13:49 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 8.47ms
-2026-05-07 14:13:49 - student_management.main - INFO - main.py:181 - 请求结束: POST /students/stu_query - 200 - 8.47ms
-2026-05-07 14:13:53 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 14:13:53 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:144 - [LinDaiyu Agent] Agent创建成功，使用模型: qwen-plus
-2026-05-07 14:13:53 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:409 - [LinDaiyu Agent] 流式调用Agent，消息数: 12
-2026-05-07 14:14:00 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 7131.99ms
-2026-05-07 14:14:00 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 7131.99ms
-2026-05-07 14:14:00 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:436 - [LinDaiyu Agent] 执行完成，回复长度: 70559
-2026-05-07 14:14:00 - student_management.services.lin_daiyu_service - ERROR - lin_daiyu_service.py:451 - [LinDaiyu Agent] 流式执行错误: (pymysql.err.DataError) (1406, "Data too long for column 'content' at row 1")
-[SQL: INSERT INTO lin_daiyu_messages (session_id, `role`, content, emotion, tool_calls, created_at) VALUES (%(session_id)s, %(role)s, %(content)s, %(emotion)s, %(tool_calls)s, now())]
-[parameters: {'session_id': 2, 'role': 'assistant', 'content': '{\'messages\': [SystemMessage(content=\'【对话摘要】用户情绪疏离，反复尝试输入诗词（如“滚滚长江东逝水”“大江东去”）及图片请求；未表露人生困惑；颦儿全程未回应、未鉴赏、未引导。\', additional_kwargs={}, response_metad ... (84207 characters truncated) ... nput_tokens\': 30128, \'output_tokens\': 190, \'total_tokens\': 30318, \'input_token_details\': {\'cache_read\': 0}, \'output_token_details\': {}})]}', 'emotion': '中性', 'tool_calls': None}]
-(Background on this error at: https://sqlalche.me/e/20/9h9h)
-2026-05-07 14:16:12 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 14:16:12 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 14:16:12 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 14:16:17 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 14:16:17 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 14:16:17 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 14:16:22 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend
-2026-05-07 14:16:22 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 47.75ms
-2026-05-07 14:16:22 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend - 200 - 47.75ms
-2026-05-07 14:16:22 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 14:16:22 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 55.04ms
-2026-05-07 14:16:22 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 55.04ms
-2026-05-07 14:16:23 - student_management.main - INFO - main.py:163 - 请求开始: GET /teachers/tc_query
-2026-05-07 14:16:23 - student_management.request - INFO - logger.py:295 - 请求: GET /teachers/tc_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 6.11ms
-2026-05-07 14:16:23 - student_management.main - INFO - main.py:181 - 请求结束: GET /teachers/tc_query - 200 - 6.11ms
-2026-05-07 14:16:23 - student_management.main - INFO - main.py:163 - 请求开始: POST /students/stu_query
-2026-05-07 14:16:23 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 13.17ms
-2026-05-07 14:16:23 - student_management.main - INFO - main.py:181 - 请求结束: POST /students/stu_query - 200 - 13.17ms
-2026-05-07 14:16:23 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 14:16:23 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.54ms
-2026-05-07 14:16:23 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 4.54ms
-2026-05-07 14:16:28 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 14:16:29 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:144 - [LinDaiyu Agent] Agent创建成功，使用模型: qwen-plus
-2026-05-07 14:16:29 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:409 - [LinDaiyu Agent] 流式调用Agent，消息数: 12
-2026-05-07 14:16:35 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:439 - [LinDaiyu Agent] 执行完成，回复长度: 0
-2026-05-07 14:16:37 - student_management.repositories.lin_daiyu_repository - INFO - lin_daiyu_repository.py:144 - 更新会话摘要: lin_daiyu_duyikuan2
-2026-05-07 14:16:37 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:248 - 对话摘要生成成功: lin_daiyu_duyikuan2
-2026-05-07 14:16:37 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 8500.60ms
-2026-05-07 14:16:37 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 8500.60ms
-2026-05-07 14:19:51 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 14:19:51 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 14:19:51 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 14:19:55 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 14:19:55 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 14:19:55 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 14:19:59 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend
-2026-05-07 14:19:59 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 54.11ms
-2026-05-07 14:19:59 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend - 200 - 54.11ms
-2026-05-07 14:19:59 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/api.js
-2026-05-07 14:19:59 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/api.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.93ms
-2026-05-07 14:19:59 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/api.js - 200 - 4.93ms
-2026-05-07 14:19:59 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/app.js
-2026-05-07 14:19:59 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/app.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.55ms
-2026-05-07 14:19:59 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/app.js - 200 - 3.55ms
-2026-05-07 14:19:59 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 14:19:59 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 75.52ms
-2026-05-07 14:19:59 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 75.52ms
-2026-05-07 14:20:04 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 14:20:04 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.72ms
-2026-05-07 14:20:04 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 3.72ms
-2026-05-07 14:20:04 - student_management.main - INFO - main.py:163 - 请求开始: POST /students/stu_query
-2026-05-07 14:20:04 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 8.45ms
-2026-05-07 14:20:04 - student_management.main - INFO - main.py:181 - 请求结束: POST /students/stu_query - 200 - 8.45ms
-2026-05-07 14:20:10 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 14:20:10 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:144 - [LinDaiyu Agent] Agent创建成功，使用模型: qwen-plus
-2026-05-07 14:20:10 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:409 - [LinDaiyu Agent] 流式调用Agent，消息数: 4
-2026-05-07 14:20:15 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:418 - [LinDaiyu Agent] 响应类型: <class 'dict'>
-2026-05-07 14:20:15 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:459 - [LinDaiyu Agent] 执行完成，回复长度: 0
-2026-05-07 14:20:15 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4587.05ms
-2026-05-07 14:20:15 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 4587.05ms
-2026-05-07 14:22:39 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 14:22:39 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 14:22:39 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 14:22:43 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 14:22:43 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 14:22:43 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 14:22:46 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend
-2026-05-07 14:22:46 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 26.51ms
-2026-05-07 14:22:46 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend - 200 - 26.51ms
-2026-05-07 14:22:46 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/css/style.css
-2026-05-07 14:22:46 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/css/style.css | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 1.70ms
-2026-05-07 14:22:46 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/css/style.css - 200 - 1.70ms
-2026-05-07 14:22:46 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 14:22:46 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 38.54ms
-2026-05-07 14:22:46 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 38.54ms
-2026-05-07 14:22:50 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 14:22:50 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:144 - [LinDaiyu Agent] Agent创建成功，使用模型: qwen-plus
-2026-05-07 14:22:50 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:409 - [LinDaiyu Agent] 流式调用Agent，消息数: 6
-2026-05-07 14:22:55 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:418 - [LinDaiyu Agent] 响应类型: <class 'dict'>
-2026-05-07 14:22:55 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:430 - [LinDaiyu Agent] 消息数量: 7
-2026-05-07 14:22:55 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[0] 类型: system, 内容类型: <class 'str'>
-2026-05-07 14:22:55 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[1] 类型: human, 内容类型: <class 'str'>
-2026-05-07 14:22:55 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[2] 类型: ai, 内容类型: <class 'str'>
-2026-05-07 14:22:55 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[3] 类型: human, 内容类型: <class 'str'>
-2026-05-07 14:22:55 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[4] 类型: ai, 内容类型: <class 'str'>
-2026-05-07 14:22:55 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[5] 类型: human, 内容类型: <class 'str'>
-2026-05-07 14:22:55 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[6] 类型: ai, 内容类型: <class 'str'>
-2026-05-07 14:22:55 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4761.44ms
-2026-05-07 14:22:55 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 4761.44ms
-2026-05-07 14:22:55 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:467 - [LinDaiyu Agent] 执行完成，回复长度: 146
-2026-05-07 14:23:54 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 14:23:54 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:409 - [LinDaiyu Agent] 流式调用Agent，消息数: 8
-2026-05-07 14:23:57 - student_management.services.lin_daiyu_tools - INFO - lin_daiyu_tools.py:225 - 林黛玉Agent调用图像生成，prompt: a delicate Chinese-style painting of a graceful ca...
-2026-05-07 14:24:29 - student_management.services.lin_daiyu_tools - INFO - lin_daiyu_tools.py:239 - 图像生成成功: https://dashscope-result-bj.oss-cn-beijing.aliyuncs.com/1d/2e/20260507/c70535fc/88e72ecf-fea9-4258-8479-17ee45b9501e-1.png?Expires=1778221463&OSSAccessKeyId=STS.NYwFuWxLu9rKTpSf2UvZK2QCG&Signature=2Vm73RAhH%2BYgjSWSaRxVPTX0CKE%3D&security-token=CAIS0QJ1q6Ft5B2yfSjIr5rCDc%2FjlZNUjrCgVlbigjIAetVn3ZTopTz2IHhMeXFoBO8fsf8%2Bnm9S7%2F0flrp6SJtIXleCZtF94oxN9h2gb4fb4xFMNBSM08%2FLI3OaLjKm9u2wCryLYbGwU%2FOpbE%2B%2B5U0X6LDmdDKkckW4OJmS8%2FBOZcgWWQ%2FKBlgvRq0hRG1YpdQdKGHaONu0LxfumRCwNkdzvRdmgm4NgsbWgO%2Fks0SD0gall7ZO%2FNiqfcL%2FMvMBZskvD42Hu8VtbbfE3SJq7BxHybx7lqQs%2B02c5onAWwEMvEzZaLuOrYc2d1JjG68iFqhBrf7w0PJxpuHMnpWy0wxKMfGOwYkswiYwqiGtN5RKVr5RHd6TUxxGYkIQCiKeuEri7Sau%2BL%2Fuv371Nj4pbzJlIxqBEfSs42vhaQzYQLPO25pbv9cLiTuhk7WETy%2BYjOXCuU5wGoABV94BH7gA8AFl%2BMKGNCUSJqJnTB6Ibx%2FGu6l6b97%2Fz4HQlmBkhecIBtW6iYhTvJ70bWS4FFVj4lwo1l6GriV5Horp8SwZIf8QzE1%2F4i40gNlW647qXEPBDUvE1RL6lxxDptoxAfYRqff0yio2tAOcbS8SVC2nNT5KDz6PIJPbMFggAA%3D%3D
-2026-05-07 14:24:34 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:418 - [LinDaiyu Agent] 响应类型: <class 'dict'>
-2026-05-07 14:24:34 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:430 - [LinDaiyu Agent] 消息数量: 11
-2026-05-07 14:24:34 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[0] 类型: system, 内容类型: <class 'str'>
-2026-05-07 14:24:34 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[1] 类型: human, 内容类型: <class 'str'>
-2026-05-07 14:24:34 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[2] 类型: ai, 内容类型: <class 'str'>
-2026-05-07 14:24:34 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[3] 类型: human, 内容类型: <class 'str'>
-2026-05-07 14:24:34 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[4] 类型: ai, 内容类型: <class 'str'>
-2026-05-07 14:24:34 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[5] 类型: human, 内容类型: <class 'str'>
-2026-05-07 14:24:34 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[6] 类型: ai, 内容类型: <class 'str'>
-2026-05-07 14:24:34 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 39869.91ms
-2026-05-07 14:24:34 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 39869.91ms
-2026-05-07 14:24:34 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[7] 类型: human, 内容类型: <class 'str'>
-2026-05-07 14:24:34 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[8] 类型: ai, 内容类型: <class 'str'>
-2026-05-07 14:24:34 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[9] 类型: tool, 内容类型: <class 'str'>
-2026-05-07 14:24:34 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[10] 类型: ai, 内容类型: <class 'str'>
-2026-05-07 14:24:34 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:467 - [LinDaiyu Agent] 执行完成，回复长度: 343
-2026-05-07 14:30:36 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 14:30:36 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:409 - [LinDaiyu Agent] 流式调用Agent，消息数: 10
-2026-05-07 14:30:42 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:418 - [LinDaiyu Agent] 响应类型: <class 'dict'>
-2026-05-07 14:30:42 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:430 - [LinDaiyu Agent] 消息数量: 11
-2026-05-07 14:30:42 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[0] 类型: system, 内容类型: <class 'str'>
-2026-05-07 14:30:42 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[1] 类型: human, 内容类型: <class 'str'>
-2026-05-07 14:30:42 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[2] 类型: ai, 内容类型: <class 'str'>
-2026-05-07 14:30:42 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[3] 类型: human, 内容类型: <class 'str'>
-2026-05-07 14:30:42 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[4] 类型: ai, 内容类型: <class 'str'>
-2026-05-07 14:30:42 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[5] 类型: human, 内容类型: <class 'str'>
-2026-05-07 14:30:42 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[6] 类型: ai, 内容类型: <class 'str'>
-2026-05-07 14:30:42 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5451.05ms
-2026-05-07 14:30:42 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 5451.05ms
-2026-05-07 14:30:42 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[7] 类型: human, 内容类型: <class 'str'>
-2026-05-07 14:30:42 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[8] 类型: ai, 内容类型: <class 'str'>
-2026-05-07 14:30:42 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[9] 类型: human, 内容类型: <class 'str'>
-2026-05-07 14:30:42 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:434 - [LinDaiyu Agent] 消息[10] 类型: ai, 内容类型: <class 'str'>
-2026-05-07 14:30:42 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:467 - [LinDaiyu Agent] 执行完成，回复长度: 702
-2026-05-07 14:32:41 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 14:32:41 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 14:32:41 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 14:34:54 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 14:34:54 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 14:34:54 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 14:34:58 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 14:34:58 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 14:34:58 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 14:35:07 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 14:35:07 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:144 - [LinDaiyu Agent] Agent创建成功，使用模型: qwen-plus
-2026-05-07 14:35:07 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:408 - [LinDaiyu Agent] 调用Agent，消息数: 12
-2026-05-07 14:35:15 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:442 - [LinDaiyu Agent] 执行完成，回复长度: 287
-2026-05-07 14:35:17 - student_management.repositories.lin_daiyu_repository - INFO - lin_daiyu_repository.py:144 - 更新会话摘要: lin_daiyu_duyikuan2
-2026-05-07 14:35:17 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:248 - 对话摘要生成成功: lin_daiyu_duyikuan2
-2026-05-07 14:35:17 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 9768.66ms
-2026-05-07 14:35:17 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 9768.66ms
-2026-05-07 14:35:30 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend
-2026-05-07 14:35:30 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 24.54ms
-2026-05-07 14:35:30 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend - 200 - 24.54ms
-2026-05-07 14:35:30 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/css/style.css
-2026-05-07 14:35:30 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/app.js
-2026-05-07 14:35:30 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/api.js
-2026-05-07 14:35:30 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/css/style.css | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.14ms
-2026-05-07 14:35:30 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/css/style.css - 200 - 5.14ms
-2026-05-07 14:35:30 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/app.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.49ms
-2026-05-07 14:35:30 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/app.js - 200 - 4.49ms
-2026-05-07 14:35:30 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/api.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.47ms
-2026-05-07 14:35:30 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/api.js - 200 - 4.47ms
-2026-05-07 14:35:30 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 14:35:30 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 11.55ms
-2026-05-07 14:35:30 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 11.55ms
-2026-05-07 14:35:31 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 14:35:31 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.46ms
-2026-05-07 14:35:31 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 3.46ms
-2026-05-07 14:35:32 - student_management.main - INFO - main.py:163 - 请求开始: POST /students/stu_query
-2026-05-07 14:35:32 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 8.56ms
-2026-05-07 14:35:32 - student_management.main - INFO - main.py:181 - 请求结束: POST /students/stu_query - 200 - 8.56ms
-2026-05-07 14:35:41 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 14:35:41 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:408 - [LinDaiyu Agent] 调用Agent，消息数: 4
-2026-05-07 14:35:47 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:442 - [LinDaiyu Agent] 执行完成，回复长度: 288
-2026-05-07 14:35:47 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 6257.28ms
-2026-05-07 14:35:47 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 6257.28ms
-2026-05-07 14:36:33 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 14:36:33 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:408 - [LinDaiyu Agent] 调用Agent，消息数: 6
-2026-05-07 14:36:35 - student_management.services.lin_daiyu_tools - INFO - lin_daiyu_tools.py:225 - 林黛玉Agent调用图像生成，prompt: a delicate Chinese-style painting of a graceful ca...
-2026-05-07 14:37:08 - student_management.services.lin_daiyu_tools - INFO - lin_daiyu_tools.py:239 - 图像生成成功: https://dashscope-result-bj.oss-cn-beijing.aliyuncs.com/1d/c4/20260507/c70535fc/173572ea-6770-4aaf-947e-9d6d2b57f8c0-1.png?Expires=1778222222&OSSAccessKeyId=STS.NZP17o2PyZRud8FrZiobpzULD&Signature=N9W43lttsaBFGuLiVSmUHwTI7Ac%3D&security-token=CAIS0QJ1q6Ft5B2yfSjIr5nleo3b349Y7ZCeZh73llo8Y%2B1clZDnpjz2IHhMeXFoBO8fsf8%2Bnm9S7%2F0flrp6SJtIXleCZtF94oxN9h2gb4fb43J1QxWM08%2FLI3OaLjKm9u2wCryLYbGwU%2FOpbE%2B%2B5U0X6LDmdDKkckW4OJmS8%2FBOZcgWWQ%2FKBlgvRq0hRG1YpdQdKGHaONu0LxfumRCwNkdzvRdmgm4NgsbWgO%2Fks0SD0gall7ZO%2FNiqfcL%2FMvMBZskvD42Hu8VtbbfE3SJq7BxHybx7lqQs%2B02c5onAWwEMvEzZaLuOrYc2d1JjG68iFqhBrf7w0PJxpuHMnpWy0wxKMfGOwYkswiYwqiGtN5RKVr5RHd6TUxxGAo4CHwKeuEri7Sau%2BL%2Fuv371Nj4pbzJlIxqBEfSs42vhaQzYQLPO25pbv9cLiTuhk7WET8quhWLCuU5wGoABrvUFEQHHG%2FZR6KmXlkwQjaact7Oz45xxiW6PlYGqaCjOM9TOAWrho97QJHhgof5jZmKGODAi0VUasxP00JAAop2Qdsv2DIMB%2BMg%2F1P3Wmp38XfJGR%2F6uElh9avrUb2L0DpgwSaxG0e3oTKIrO%2FeY%2FUW1xKEjjuGfBaOgo%2BbjQsUgAA%3D%3D
-2026-05-07 14:37:14 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:442 - [LinDaiyu Agent] 执行完成，回复长度: 217
-2026-05-07 14:37:14 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 41298.21ms
-2026-05-07 14:37:14 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 41298.21ms
-2026-05-07 14:44:46 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 14:44:46 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 14:44:46 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 14:44:50 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 14:44:50 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 14:44:50 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 14:44:54 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend
-2026-05-07 14:44:54 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 36.10ms
-2026-05-07 14:44:54 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend - 200 - 36.10ms
-2026-05-07 14:44:54 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/css/style.css
-2026-05-07 14:44:54 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/css/style.css | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 1.62ms
-2026-05-07 14:44:54 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/css/style.css - 200 - 1.62ms
-2026-05-07 14:44:54 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/api.js
-2026-05-07 14:44:54 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/app.js
-2026-05-07 14:44:54 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/api.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.15ms
-2026-05-07 14:44:54 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/api.js - 200 - 3.15ms
-2026-05-07 14:44:54 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/app.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 2.77ms
-2026-05-07 14:44:54 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/app.js - 200 - 2.77ms
-2026-05-07 14:44:54 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 14:44:54 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 88.91ms
-2026-05-07 14:44:54 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 88.91ms
-2026-05-07 14:44:55 - student_management.main - INFO - main.py:163 - 请求开始: POST /students/stu_query
-2026-05-07 14:44:55 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 9.36ms
-2026-05-07 14:44:55 - student_management.main - INFO - main.py:181 - 请求结束: POST /students/stu_query - 200 - 9.36ms
-2026-05-07 14:44:56 - student_management.main - INFO - main.py:163 - 请求开始: POST /students/stu_query
-2026-05-07 14:44:56 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.37ms
-2026-05-07 14:44:56 - student_management.main - INFO - main.py:181 - 请求结束: POST /students/stu_query - 200 - 5.37ms
-2026-05-07 14:44:56 - student_management.main - INFO - main.py:163 - 请求开始: GET /teachers/tc_query
-2026-05-07 14:44:56 - student_management.request - INFO - logger.py:295 - 请求: GET /teachers/tc_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.64ms
-2026-05-07 14:44:56 - student_management.main - INFO - main.py:181 - 请求结束: GET /teachers/tc_query - 200 - 5.64ms
-2026-05-07 14:44:57 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 14:44:57 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 6.23ms
-2026-05-07 14:44:57 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 6.23ms
-2026-05-07 14:45:07 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 14:45:08 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:144 - [LinDaiyu Agent] Agent创建成功，使用模型: qwen-plus
-2026-05-07 14:45:08 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:364 - [LinDaiyu Agent] 调用Agent，消息数: 8
-2026-05-07 14:45:12 - student_management.services.lin_daiyu_tools - INFO - lin_daiyu_tools.py:225 - 林黛玉Agent调用图像生成，prompt: Chinese ink painting style, a slender white cat si...
-2026-05-07 14:47:39 - student_management.services.lin_daiyu_tools - INFO - lin_daiyu_tools.py:239 - 图像生成成功: https://dashscope-result-bj.oss-cn-beijing.aliyuncs.com/1d/8c/20260507/c70535fc/d1dcc85b-4ab8-437c-80ea-a7d3637e8015-1.png?Expires=1778222853&OSSAccessKeyId=STS.NYmpATAiJv3BSbjCRYUASXMag&Signature=vE6LxPYFKwGdXePFdxcNYE1G%2F2g%3D&security-token=CAIS0QJ1q6Ft5B2yfSjIr5rYO%2FvgrLZrwfGpUUTbp1IMWc5%2Ft4jKhTz2IHhMeXFoBO8fsf8%2Bnm9S7%2F0flrp6SJtIXleCZtF94oxN9h2gb4fb40wgfRSM08%2FLI3OaLjKm9u2wCryLYbGwU%2FOpbE%2B%2B5U0X6LDmdDKkckW4OJmS8%2FBOZcgWWQ%2FKBlgvRq0hRG1YpdQdKGHaONu0LxfumRCwNkdzvRdmgm4NgsbWgO%2Fks0SD0gall7ZO%2FNiqfcL%2FMvMBZskvD42Hu8VtbbfE3SJq7BxHybx7lqQs%2B02c5onAWwEMvEzZaLuOrYc2d1JjG68iFqhBrf7w0PJxpuHMnpWy0wxKMfGOwYkswiYwqiGtN5RKVr5RHd6TUxxGwkmVDAKeuEri7Sau%2BL%2Fuv371Nj4pbzJlIxqBEfSs42vhaQzYQLPO25pbv9cLiTuhk7WET8OOb%2BbCuU5wGoABNrHsaLCD6la%2FVjhyJRy%2B3E0wB0rDK1h3MFgMpBlZimisi4ZXLBkiKqnc3vpPfY485t84Fz4%2BJJqAQyT50YaKuLNjQqGE4Z%2BRhUlHOe26%2Bm07okvwTW8bVofk%2FFvcGZVqy2Ms14Qu6IeW8y3DOs17v7SYmXYPzsgZ1OhABzXy4T0gAA%3D%3D
-2026-05-07 14:47:46 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:412 - [LinDaiyu Agent] 提取到图片URL: https://dashscope-result-bj.oss-cn-beijing.aliyuncs.com/1d/8c/20260507/c70535fc/d1dcc85b-4ab8-437c-80ea-a7d3637e8015-1.png?Expires=1778222853&OSSAccessKeyId=STS.NYmpATAiJv3BSbjCRYUASXMag&Signature=vE6LxPYFKwGdXePFdxcNYE1G%2F2g%3D&security-token=CAIS0QJ1q6Ft5B2yfSjIr5rYO%2FvgrLZrwfGpUUTbp1IMWc5%2Ft4jKhTz2IHhMeXFoBO8fsf8%2Bnm9S7%2F0flrp6SJtIXleCZtF94oxN9h2gb4fb40wgfRSM08%2FLI3OaLjKm9u2wCryLYbGwU%2FOpbE%2B%2B5U0X6LDmdDKkckW4OJmS8%2FBOZcgWWQ%2FKBlgvRq0hRG1YpdQdKGHaONu0LxfumRCwNkdzvRdmgm4NgsbWgO%2Fks0SD0gall7ZO%2FNiqfcL%2FMvMBZskvD42Hu8VtbbfE3SJq7BxHybx7lqQs%2B02c5onAWwEMvEzZaLuOrYc2d1JjG68iFqhBrf7w0PJxpuHMnpWy0wxKMfGOwYkswiYwqiGtN5RKVr5RHd6TUxxGwkmVDAKeuEri7Sau%2BL%2Fuv371Nj4pbzJlIxqBEfSs42vhaQzYQLPO25pbv9cLiTuhk7WET8OOb%2BbCuU5wGoABNrHsaLCD6la%2FVjhyJRy%2B3E0wB0rDK1h3MFgMpBlZimisi4ZXLBkiKqnc3vpPfY485t84Fz4%2BJJqAQyT50YaKuLNjQqGE4Z%2BRhUlHOe26%2Bm07okvwTW8bVofk%2FFvcGZVqy2Ms14Qu6IeW8y3DOs17v7SYmXYPzsgZ1OhABzXy4T0gAA%3D%3D
-2026-05-07 14:47:46 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:422 - [LinDaiyu Agent] 执行完成，回复长度: 237，图片数: 1
-2026-05-07 14:47:46 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 158860.08ms
-2026-05-07 14:47:46 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 158860.08ms
-2026-05-07 14:52:19 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 14:52:19 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 14:52:19 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 14:52:23 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 14:52:23 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 14:52:23 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 14:52:45 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend
-2026-05-07 14:52:45 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 26.96ms
-2026-05-07 14:52:45 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend - 200 - 26.96ms
-2026-05-07 14:52:45 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/css/style.css
-2026-05-07 14:52:46 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/app.js
-2026-05-07 14:52:46 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/api.js
-2026-05-07 14:52:46 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/css/style.css | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.99ms
-2026-05-07 14:52:46 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/css/style.css - 200 - 5.99ms
-2026-05-07 14:52:46 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/app.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 6.67ms
-2026-05-07 14:52:46 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/app.js - 200 - 6.67ms
-2026-05-07 14:52:46 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/api.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 6.91ms
-2026-05-07 14:52:46 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/api.js - 200 - 6.91ms
-2026-05-07 14:52:46 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 14:52:46 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 71.42ms
-2026-05-07 14:52:46 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 71.42ms
-2026-05-07 14:52:55 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 14:52:56 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:144 - [LinDaiyu Agent] Agent创建成功，使用模型: qwen-plus
-2026-05-07 14:52:56 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:364 - [LinDaiyu Agent] 调用Agent，消息数: 10
-2026-05-07 14:53:07 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:422 - [LinDaiyu Agent] 执行完成，回复长度: 380，图片数: 0
-2026-05-07 14:53:07 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 11526.20ms
-2026-05-07 14:53:07 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 11526.20ms
-2026-05-07 14:53:51 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 14:53:51 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:364 - [LinDaiyu Agent] 调用Agent，消息数: 12
-2026-05-07 14:54:02 - student_management.services.lin_daiyu_tools - INFO - lin_daiyu_tools.py:225 - 林黛玉Agent调用图像生成，prompt: Chinese classical style portrait of Lin Daiyu, del...
-2026-05-07 14:54:34 - student_management.services.lin_daiyu_tools - INFO - lin_daiyu_tools.py:239 - 图像生成成功: https://dashscope-result-bj.oss-cn-beijing.aliyuncs.com/1d/c2/20260507/c70535fc/b1333b18-e2a8-44be-b0cb-b7bf2d49a6a0-1.png?Expires=1778223271&OSSAccessKeyId=STS.NZ6crewgTMpcPdFnfma66FCAC&Signature=hLlI8fHDkq%2B5kI8wKwK%2FPOvMfgg%3D&security-token=CAIS0QJ1q6Ft5B2yfSjIr5mDKMjRmrh1%2BrKIUkL3imY4bbkaqYbqoTz2IHhMeXFoBO8fsf8%2Bnm9S7%2F0flrp6SJtIXleCZtF94oxN9h2gb4fb4yEGGBOM08%2FLI3OaLjKm9u2wCryLYbGwU%2FOpbE%2B%2B5U0X6LDmdDKkckW4OJmS8%2FBOZcgWWQ%2FKBlgvRq0hRG1YpdQdKGHaONu0LxfumRCwNkdzvRdmgm4NgsbWgO%2Fks0SD0gall7ZO%2FNiqfcL%2FMvMBZskvD42Hu8VtbbfE3SJq7BxHybx7lqQs%2B02c5onAWwEMvEzZaLuOrYc2d1JjG68iFqhBrf7w0PJxpuHMnpWy0wxKMfGOwYkswiYwqiGtN5RKVr5RHd6TUxxG0oVZ4wIcansbe4QdDgFERdQX%2BIMAZtfUovgr615%2BKZEDu95Cknl8CWBcOuAWsL6QFrHRT%2FAswODCuU5wGoABOCPaONDZBz6Ck82lnE%2Br4g3ycvUi0HC5K96RYwmJHz796%2FPs63lGyVggg0Of8marJFScFDILFUIQijpni7lsrpiBO1xxZ3%2BSMHpkiATxehAfnzDX2iL5jsNm21%2FegTCICSL5IgFHIhnRARpIq2yTDxlMBac2aqSdkZeSDGNUrXsgAA%3D%3D
-2026-05-07 14:54:42 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:412 - [LinDaiyu Agent] 提取到图片URL: https://dashscope-result-bj.oss-cn-beijing.aliyuncs.com/1d/c2/20260507/c70535fc/b1333b18-e2a8-44be-b0cb-b7bf2d49a6a0-1.png?Expires=1778223271&OSSAccessKeyId=STS.NZ6crewgTMpcPdFnfma66FCAC&Signature=hLlI8fHDkq%2B5kI8wKwK%2FPOvMfgg%3D&security-token=CAIS0QJ1q6Ft5B2yfSjIr5mDKMjRmrh1%2BrKIUkL3imY4bbkaqYbqoTz2IHhMeXFoBO8fsf8%2Bnm9S7%2F0flrp6SJtIXleCZtF94oxN9h2gb4fb4yEGGBOM08%2FLI3OaLjKm9u2wCryLYbGwU%2FOpbE%2B%2B5U0X6LDmdDKkckW4OJmS8%2FBOZcgWWQ%2FKBlgvRq0hRG1YpdQdKGHaONu0LxfumRCwNkdzvRdmgm4NgsbWgO%2Fks0SD0gall7ZO%2FNiqfcL%2FMvMBZskvD42Hu8VtbbfE3SJq7BxHybx7lqQs%2B02c5onAWwEMvEzZaLuOrYc2d1JjG68iFqhBrf7w0PJxpuHMnpWy0wxKMfGOwYkswiYwqiGtN5RKVr5RHd6TUxxG0oVZ4wIcansbe4QdDgFERdQX%2BIMAZtfUovgr615%2BKZEDu95Cknl8CWBcOuAWsL6QFrHRT%2FAswODCuU5wGoABOCPaONDZBz6Ck82lnE%2Br4g3ycvUi0HC5K96RYwmJHz796%2FPs63lGyVggg0Of8marJFScFDILFUIQijpni7lsrpiBO1xxZ3%2BSMHpkiATxehAfnzDX2iL5jsNm21%2FegTCICSL5IgFHIhnRARpIq2yTDxlMBac2aqSdkZeSDGNUrXsgAA%3D%3D
-2026-05-07 14:54:42 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:422 - [LinDaiyu Agent] 执行完成，回复长度: 330，图片数: 1
-2026-05-07 14:54:45 - student_management.repositories.lin_daiyu_repository - INFO - lin_daiyu_repository.py:144 - 更新会话摘要: lin_daiyu_duyikuan2
-2026-05-07 14:54:45 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:204 - 对话摘要生成成功: lin_daiyu_duyikuan2
-2026-05-07 14:54:45 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 54125.22ms
-2026-05-07 14:54:45 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 54125.22ms
-2026-05-07 14:55:41 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 14:55:41 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:364 - [LinDaiyu Agent] 调用Agent，消息数: 4
-2026-05-07 14:55:51 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:422 - [LinDaiyu Agent] 执行完成，回复长度: 346，图片数: 0
-2026-05-07 14:55:51 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 9961.36ms
-2026-05-07 14:55:51 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 9961.36ms
-2026-05-07 14:56:10 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 14:56:10 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:364 - [LinDaiyu Agent] 调用Agent，消息数: 6
-2026-05-07 14:56:19 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:422 - [LinDaiyu Agent] 执行完成，回复长度: 379，图片数: 0
-2026-05-07 14:56:19 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 9352.21ms
-2026-05-07 14:56:19 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 9352.21ms
-2026-05-07 14:57:01 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 14:57:01 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:364 - [LinDaiyu Agent] 调用Agent，消息数: 8
-2026-05-07 14:57:03 - student_management.services.lin_daiyu_tools - INFO - lin_daiyu_tools.py:225 - 林黛玉Agent调用图像生成，prompt: Chinese classical painting style, Sun Wukong the M...
-2026-05-07 14:57:31 - student_management.services.lin_daiyu_tools - INFO - lin_daiyu_tools.py:239 - 图像生成成功: https://dashscope-result-bj.oss-cn-beijing.aliyuncs.com/1d/5d/20260507/c70535fc/f540275a-b5d8-4d24-9375-17bec0bb3a5a-1.png?Expires=1778223450&OSSAccessKeyId=STS.NY2yza9T6eimybF8dNspWCrSx&Signature=Xzknu92fSLJ3azq41xxM4lwHnkk%3D&security-token=CAIS0QJ1q6Ft5B2yfSjIr5qHMsDV1IsX0quGe0T33GQbf%2F97rLf4mjz2IHhMeXFoBO8fsf8%2Bnm9S7%2F0flrp6SJtIXleCZtF94oxN9h2gb4fb4xc%2BQBWM08%2FLI3OaLjKm9u2wCryLYbGwU%2FOpbE%2B%2B5U0X6LDmdDKkckW4OJmS8%2FBOZcgWWQ%2FKBlgvRq0hRG1YpdQdKGHaONu0LxfumRCwNkdzvRdmgm4NgsbWgO%2Fks0SD0gall7ZO%2FNiqfcL%2FMvMBZskvD42Hu8VtbbfE3SJq7BxHybx7lqQs%2B02c5onAWwEMvEzZaLuOrYc2d1JjG68iFqhBrf7w0PJxpuHMnpWy0wxKMfGOwYkswiYwqiGtN5RKVr5RHd6TUxxGYsQZIAKeuEri7Sau%2BL%2Fuv371Nj4pbzJlIxqBEfSs42vhaQzYQLPO25pbv9cLiTuhk7WET6FvSzPCuU5wGoABRz3%2FbYa2G30pWM2bKxj6G1krsmYE8iWC1WB9UkZ2CQmxFSOaYgIlXeVzJudh36w1%2BX6x7Ie6%2FnwvFKvijA5pmfaBb%2FMtejNnZAZJuQJ1VmL%2F2oOwDakpftdPl50AKCsLYpvFehegkFomfSLCDukkjCH7NVpgmt%2BB1NfIXtMwgRwgAA%3D%3D
-2026-05-07 14:57:41 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:412 - [LinDaiyu Agent] 提取到图片URL: https://dashscope-result-bj.oss-cn-beijing.aliyuncs.com/1d/5d/20260507/c70535fc/f540275a-b5d8-4d24-9375-17bec0bb3a5a-1.png?Expires=1778223450&OSSAccessKeyId=STS.NY2yza9T6eimybF8dNspWCrSx&Signature=Xzknu92fSLJ3azq41xxM4lwHnkk%3D&security-token=CAIS0QJ1q6Ft5B2yfSjIr5qHMsDV1IsX0quGe0T33GQbf%2F97rLf4mjz2IHhMeXFoBO8fsf8%2Bnm9S7%2F0flrp6SJtIXleCZtF94oxN9h2gb4fb4xc%2BQBWM08%2FLI3OaLjKm9u2wCryLYbGwU%2FOpbE%2B%2B5U0X6LDmdDKkckW4OJmS8%2FBOZcgWWQ%2FKBlgvRq0hRG1YpdQdKGHaONu0LxfumRCwNkdzvRdmgm4NgsbWgO%2Fks0SD0gall7ZO%2FNiqfcL%2FMvMBZskvD42Hu8VtbbfE3SJq7BxHybx7lqQs%2B02c5onAWwEMvEzZaLuOrYc2d1JjG68iFqhBrf7w0PJxpuHMnpWy0wxKMfGOwYkswiYwqiGtN5RKVr5RHd6TUxxGYsQZIAKeuEri7Sau%2BL%2Fuv371Nj4pbzJlIxqBEfSs42vhaQzYQLPO25pbv9cLiTuhk7WET6FvSzPCuU5wGoABRz3%2FbYa2G30pWM2bKxj6G1krsmYE8iWC1WB9UkZ2CQmxFSOaYgIlXeVzJudh36w1%2BX6x7Ie6%2FnwvFKvijA5pmfaBb%2FMtejNnZAZJuQJ1VmL%2F2oOwDakpftdPl50AKCsLYpvFehegkFomfSLCDukkjCH7NVpgmt%2BB1NfIXtMwgRwgAA%3D%3D
-2026-05-07 14:57:41 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:422 - [LinDaiyu Agent] 执行完成，回复长度: 438，图片数: 1
-2026-05-07 14:57:41 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 39891.98ms
-2026-05-07 14:57:41 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 39891.98ms
-2026-05-07 16:10:40 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 16:10:40 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 16:10:40 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 16:10:43 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
-2026-05-07 16:10:43 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
-2026-05-07 16:10:43 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
-2026-05-07 16:10:50 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend
-2026-05-07 16:10:50 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 30.68ms
-2026-05-07 16:10:50 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend - 200 - 30.68ms
-2026-05-07 16:10:50 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/css/style.css
-2026-05-07 16:10:50 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/config.js
-2026-05-07 16:10:50 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/api.js
-2026-05-07 16:10:50 - student_management.main - INFO - main.py:163 - 请求开始: GET /frontend/js/app.js
-2026-05-07 16:10:50 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/css/style.css | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 7.81ms
-2026-05-07 16:10:50 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/css/style.css - 200 - 7.81ms
-2026-05-07 16:10:50 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/config.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 8.42ms
-2026-05-07 16:10:50 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/config.js - 200 - 8.42ms
-2026-05-07 16:10:50 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/api.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 6.50ms
-2026-05-07 16:10:50 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/api.js - 200 - 6.50ms
-2026-05-07 16:10:50 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/app.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 6.70ms
-2026-05-07 16:10:50 - student_management.main - INFO - main.py:181 - 请求结束: GET /frontend/js/app.js - 200 - 6.70ms
-2026-05-07 16:10:50 - student_management.main - INFO - main.py:163 - 请求开始: GET /classes/cls_query
-2026-05-07 16:10:50 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 46.72ms
-2026-05-07 16:10:50 - student_management.main - INFO - main.py:181 - 请求结束: GET /classes/cls_query - 200 - 46.72ms
-2026-05-07 16:11:05 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/lin-daiyu/chat
-2026-05-07 16:11:05 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 2.52ms
-2026-05-07 16:11:05 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/lin-daiyu/chat - 200 - 2.52ms
-2026-05-07 16:44:25 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/chat
-2026-05-07 16:44:26 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 1080.49ms
-2026-05-07 16:44:26 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/chat - 200 - 1080.49ms
-2026-05-07 16:44:50 - student_management.main - INFO - main.py:163 - 请求开始: GET /ai/chat
-2026-05-07 16:44:51 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 636.07ms
-2026-05-07 16:44:51 - student_management.main - INFO - main.py:181 - 请求结束: GET /ai/chat - 200 - 636.07ms
+2026-05-08 10:46:53 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-05-08 10:46:53 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-05-08 10:46:53 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-05-08 10:46:58 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-05-08 10:46:58 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-05-08 10:46:58 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-05-08 10:47:18 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-05-08 10:47:18 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-05-08 10:47:18 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-05-08 10:47:22 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-05-08 10:47:22 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-05-08 10:47:22 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-05-08 10:47:42 - student_management.main - INFO - main.py:164 - 请求开始: GET /docs
+2026-05-08 10:47:42 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.61ms
+2026-05-08 10:47:42 - student_management.main - INFO - main.py:182 - 请求结束: GET /docs - 200 - 0.61ms
+2026-05-08 10:47:45 - student_management.main - INFO - main.py:164 - 请求开始: GET /openapi.json
+2026-05-08 10:47:45 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 245.45ms
+2026-05-08 10:47:45 - student_management.main - INFO - main.py:182 - 请求结束: GET /openapi.json - 200 - 245.45ms
+2026-05-08 10:47:46 - student_management.main - INFO - main.py:164 - 请求开始: GET /docs
+2026-05-08 10:47:46 - student_management.request - INFO - logger.py:295 - 请求: GET /docs | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.45ms
+2026-05-08 10:47:46 - student_management.main - INFO - main.py:182 - 请求结束: GET /docs - 200 - 0.45ms
+2026-05-08 10:47:46 - student_management.main - INFO - main.py:164 - 请求开始: GET /openapi.json
+2026-05-08 10:47:46 - student_management.request - INFO - logger.py:295 - 请求: GET /openapi.json | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 1.72ms
+2026-05-08 10:47:46 - student_management.main - INFO - main.py:182 - 请求结束: GET /openapi.json - 200 - 1.72ms
+2026-05-08 10:47:49 - student_management.main - INFO - main.py:164 - 请求开始: GET /frontend
+2026-05-08 10:47:49 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 35.09ms
+2026-05-08 10:47:49 - student_management.main - INFO - main.py:182 - 请求结束: GET /frontend - 200 - 35.09ms
+2026-05-08 10:47:49 - student_management.main - INFO - main.py:164 - 请求开始: GET /frontend
+2026-05-08 10:47:49 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 1.22ms
+2026-05-08 10:47:49 - student_management.main - INFO - main.py:182 - 请求结束: GET /frontend - 200 - 1.22ms
+2026-05-08 10:47:49 - student_management.main - INFO - main.py:164 - 请求开始: GET /frontend/css/style.css
+2026-05-08 10:47:49 - student_management.main - INFO - main.py:164 - 请求开始: GET /frontend/js/config.js
+2026-05-08 10:47:49 - student_management.main - INFO - main.py:164 - 请求开始: GET /frontend/js/api.js
+2026-05-08 10:47:49 - student_management.main - INFO - main.py:164 - 请求开始: GET /frontend/js/app.js
+2026-05-08 10:47:49 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/css/style.css | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 7.57ms
+2026-05-08 10:47:49 - student_management.main - INFO - main.py:182 - 请求结束: GET /frontend/css/style.css - 200 - 7.57ms
+2026-05-08 10:47:49 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/config.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 6.51ms
+2026-05-08 10:47:49 - student_management.main - INFO - main.py:182 - 请求结束: GET /frontend/js/config.js - 200 - 6.51ms
+2026-05-08 10:47:49 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/app.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.13ms
+2026-05-08 10:47:49 - student_management.main - INFO - main.py:182 - 请求结束: GET /frontend/js/app.js - 200 - 5.13ms
+2026-05-08 10:47:49 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/js/api.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 6.51ms
+2026-05-08 10:47:49 - student_management.main - INFO - main.py:182 - 请求结束: GET /frontend/js/api.js - 200 - 6.51ms
+2026-05-08 10:47:50 - student_management.main - INFO - main.py:164 - 请求开始: GET /classes/cls_query
+2026-05-08 10:47:50 - student_management.main - INFO - main.py:164 - 请求开始: GET /favicon.ico
+2026-05-08 10:47:50 - student_management.request - WARNING - logger.py:293 - 请求: GET /favicon.ico | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 404 | 耗时: 1.13ms
+2026-05-08 10:47:50 - student_management.main - INFO - main.py:182 - 请求结束: GET /favicon.ico - 404 - 1.13ms
+2026-05-08 10:47:50 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 66.43ms
+2026-05-08 10:47:50 - student_management.main - INFO - main.py:182 - 请求结束: GET /classes/cls_query - 200 - 66.43ms
+2026-05-08 10:47:51 - student_management.main - INFO - main.py:164 - 请求开始: GET /teachers/tc_query
+2026-05-08 10:47:51 - student_management.request - INFO - logger.py:295 - 请求: GET /teachers/tc_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 8.41ms
+2026-05-08 10:47:51 - student_management.main - INFO - main.py:182 - 请求结束: GET /teachers/tc_query - 200 - 8.41ms
+2026-05-08 10:47:51 - student_management.main - INFO - main.py:164 - 请求开始: POST /students/stu_query
+2026-05-08 10:47:51 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 9.72ms
+2026-05-08 10:47:51 - student_management.main - INFO - main.py:182 - 请求结束: POST /students/stu_query - 200 - 9.72ms
+2026-05-08 10:47:55 - student_management.main - INFO - main.py:164 - 请求开始: POST /api/files/parse-realtime-audio
+2026-05-08 10:48:01 - student_management.request - INFO - logger.py:295 - 请求: POST /api/files/parse-realtime-audio | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 6385.01ms
+2026-05-08 10:48:01 - student_management.main - INFO - main.py:182 - 请求结束: POST /api/files/parse-realtime-audio - 200 - 6385.01ms
+2026-05-08 10:48:26 - student_management.main - INFO - main.py:164 - 请求开始: GET /ai/lin-daiyu
+2026-05-08 10:48:26 - student_management.request - WARNING - logger.py:293 - 请求: GET /ai/lin-daiyu | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 404 | 耗时: 0.54ms
+2026-05-08 10:48:26 - student_management.main - INFO - main.py:182 - 请求结束: GET /ai/lin-daiyu - 404 - 0.54ms
+2026-05-08 10:50:32 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-05-08 10:50:32 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-05-08 10:50:32 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-05-08 10:50:49 - student_management.main - INFO - main.py:164 - 请求开始: GET /ai/lin-daiyu
+2026-05-08 10:50:49 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:144 - [LinDaiyu Agent] Agent创建成功，使用模型: qwen-plus
+2026-05-08 10:50:49 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:364 - [LinDaiyu Agent] 调用Agent，消息数: 12
+2026-05-08 10:50:56 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:422 - [LinDaiyu Agent] 执行完成，回复长度: 329，图片数: 0
+2026-05-08 10:50:58 - student_management.repositories.lin_daiyu_repository - INFO - lin_daiyu_repository.py:144 - 更新会话摘要: lin_daiyu_duyikuan2
+2026-05-08 10:50:58 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:204 - 对话摘要生成成功: lin_daiyu_duyikuan2
+2026-05-08 10:50:58 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 9697.96ms
+2026-05-08 10:50:58 - student_management.main - INFO - main.py:182 - 请求结束: GET /ai/lin-daiyu - 200 - 9697.96ms
+2026-05-08 10:51:42 - student_management.main - INFO - main.py:164 - 请求开始: GET /ai/lin-daiyu
+2026-05-08 10:51:42 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:364 - [LinDaiyu Agent] 调用Agent，消息数: 4
+2026-05-08 10:51:50 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:422 - [LinDaiyu Agent] 执行完成，回复长度: 267，图片数: 0
+2026-05-08 10:51:50 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 8502.04ms
+2026-05-08 10:51:50 - student_management.main - INFO - main.py:182 - 请求结束: GET /ai/lin-daiyu - 200 - 8502.04ms
+2026-05-08 10:53:00 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-05-08 10:53:00 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-05-08 10:53:00 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-05-08 10:53:07 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-05-08 10:53:07 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-05-08 10:53:07 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-05-08 10:53:11 - student_management.main - INFO - main.py:164 - 请求开始: GET /frontend
+2026-05-08 10:53:11 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 159.54ms
+2026-05-08 10:53:11 - student_management.main - INFO - main.py:182 - 请求结束: GET /frontend - 200 - 159.54ms
+2026-05-08 10:53:12 - student_management.main - INFO - main.py:164 - 请求开始: GET /classes/cls_query
+2026-05-08 10:53:12 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 105.20ms
+2026-05-08 10:53:12 - student_management.main - INFO - main.py:182 - 请求结束: GET /classes/cls_query - 200 - 105.20ms
+2026-05-08 10:53:15 - student_management.main - INFO - main.py:164 - 请求开始: GET /employment/emp_info
+2026-05-08 10:53:15 - student_management.request - INFO - logger.py:295 - 请求: GET /employment/emp_info | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 63.68ms
+2026-05-08 10:53:15 - student_management.main - INFO - main.py:182 - 请求结束: GET /employment/emp_info - 200 - 63.68ms
+2026-05-08 10:53:18 - student_management.main - INFO - main.py:164 - 请求开始: GET /ai/lin-daiyu
+2026-05-08 10:53:19 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:144 - [LinDaiyu Agent] Agent创建成功，使用模型: qwen-plus
+2026-05-08 10:53:19 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:364 - [LinDaiyu Agent] 调用Agent，消息数: 6
+2026-05-08 10:53:27 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:422 - [LinDaiyu Agent] 执行完成，回复长度: 415，图片数: 0
+2026-05-08 10:53:27 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 9025.76ms
+2026-05-08 10:53:27 - student_management.main - INFO - main.py:182 - 请求结束: GET /ai/lin-daiyu - 200 - 9025.76ms
+2026-05-08 10:53:47 - student_management.main - INFO - main.py:164 - 请求开始: GET /ai/lin-daiyu
+2026-05-08 10:53:47 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:364 - [LinDaiyu Agent] 调用Agent，消息数: 8
+2026-05-08 10:53:54 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:422 - [LinDaiyu Agent] 执行完成，回复长度: 346，图片数: 0
+2026-05-08 10:53:54 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 6890.07ms
+2026-05-08 10:53:54 - student_management.main - INFO - main.py:182 - 请求结束: GET /ai/lin-daiyu - 200 - 6890.07ms
+2026-05-08 10:54:07 - student_management.main - INFO - main.py:164 - 请求开始: POST /login/login
+2026-05-08 10:54:07 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 398.76ms
+2026-05-08 10:54:07 - student_management.main - INFO - main.py:182 - 请求结束: POST /login/login - 200 - 398.76ms
+2026-05-08 10:54:07 - student_management.main - INFO - main.py:164 - 请求开始: GET /classes/cls_query
+2026-05-08 10:54:07 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.17ms
+2026-05-08 10:54:07 - student_management.main - INFO - main.py:182 - 请求结束: GET /classes/cls_query - 200 - 5.17ms
+2026-05-08 10:54:13 - student_management.main - INFO - main.py:164 - 请求开始: GET /ai/lin-daiyu
+2026-05-08 10:54:13 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:364 - [LinDaiyu Agent] 调用Agent，消息数: 7
+2026-05-08 10:54:25 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:422 - [LinDaiyu Agent] 执行完成，回复长度: 450，图片数: 0
+2026-05-08 10:54:25 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 12376.97ms
+2026-05-08 10:54:25 - student_management.main - INFO - main.py:182 - 请求结束: GET /ai/lin-daiyu - 200 - 12376.97ms
+2026-05-08 10:54:35 - student_management.main - INFO - main.py:164 - 请求开始: POST /login/login
+2026-05-08 10:54:36 - student_management.request - INFO - logger.py:295 - 请求: POST /login/login | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 315.54ms
+2026-05-08 10:54:36 - student_management.main - INFO - main.py:182 - 请求结束: POST /login/login - 200 - 315.54ms
+2026-05-08 10:54:36 - student_management.main - INFO - main.py:164 - 请求开始: GET /classes/cls_query
+2026-05-08 10:54:36 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.58ms
+2026-05-08 10:54:36 - student_management.main - INFO - main.py:182 - 请求结束: GET /classes/cls_query - 200 - 5.58ms
+2026-05-08 10:54:39 - student_management.main - INFO - main.py:164 - 请求开始: GET /ai/lin-daiyu
+2026-05-08 10:54:39 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:364 - [LinDaiyu Agent] 调用Agent，消息数: 10
+2026-05-08 10:54:48 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:422 - [LinDaiyu Agent] 执行完成，回复长度: 472，图片数: 0
+2026-05-08 10:54:48 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/lin-daiyu | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 8679.37ms
+2026-05-08 10:54:48 - student_management.main - INFO - main.py:182 - 请求结束: GET /ai/lin-daiyu - 200 - 8679.37ms
+2026-05-08 10:55:11 - student_management.main - INFO - main.py:164 - 请求开始: POST /api/files/parse-realtime-audio
+2026-05-08 10:55:17 - student_management.request - INFO - logger.py:295 - 请求: POST /api/files/parse-realtime-audio | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5581.79ms
+2026-05-08 10:55:17 - student_management.main - INFO - main.py:182 - 请求结束: POST /api/files/parse-realtime-audio - 200 - 5581.79ms
+2026-05-08 10:55:40 - student_management.main - INFO - main.py:164 - 请求开始: POST /ai/lin-daiyu/chat-with-media
+2026-05-08 10:55:40 - student_management.services.file_storage_service - INFO - file_storage_service.py:197 - 文件保存成功: FileInfo(file_id='a16eb8a9-9edc-4866-b757-0283c738bd06', original_name='d56bfbd77992de9bd70f8b01b998e977.mp4', stored_path='users_file\\duyikuan2\\a16eb8a9-9edc-4866-b757-0283c738bd06.mp4', file_type=<FileType.VIDEO: 'video'>, size=887690, mime_type='video/mp4', user_id='duyikuan2', created_at=datetime.datetime(2026, 5, 8, 10, 55, 40, 279593))
+2026-05-08 10:55:40 - student_management.controllers.lin_daiyu_controller - INFO - lin_daiyu_controller.py:100 - 文件上传成功: d56bfbd77992de9bd70f8b01b998e977.mp4, 类型: video
+2026-05-08 10:55:40 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:474 - [LinDaiyu Agent] 正在解析文件: d56bfbd77992de9bd70f8b01b998e977.mp4, 类型: video
+2026-05-08 10:56:13 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:489 - [LinDaiyu Agent] 文件解析成功: d56bfbd77992de9bd70f8b01b998e977.mp4
+2026-05-08 10:56:13 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:516 - [LinDaiyu Agent] 增强输入，附加 1 个多媒体文件
+2026-05-08 10:56:13 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:364 - [LinDaiyu Agent] 调用Agent，消息数: 12
+2026-05-08 10:56:21 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:422 - [LinDaiyu Agent] 执行完成，回复长度: 496，图片数: 0
+2026-05-08 10:56:24 - student_management.repositories.lin_daiyu_repository - INFO - lin_daiyu_repository.py:144 - 更新会话摘要: lin_daiyu_duyikuan2
+2026-05-08 10:56:24 - student_management.services.lin_daiyu_service - INFO - lin_daiyu_service.py:204 - 对话摘要生成成功: lin_daiyu_duyikuan2
+2026-05-08 10:56:24 - student_management.request - INFO - logger.py:295 - 请求: POST /ai/lin-daiyu/chat-with-media | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 43864.24ms
+2026-05-08 10:56:24 - student_management.main - INFO - main.py:182 - 请求结束: POST /ai/lin-daiyu/chat-with-media - 200 - 43864.24ms

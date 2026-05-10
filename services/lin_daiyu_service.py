@@ -445,6 +445,80 @@ class LinDaiyuService:
 
         finally:
             db.close()
+    
+    def chat_with_media(self, user_input: str, user_id: str, session_id: Optional[str] = None, 
+                        uploaded_files: list = None) -> Tuple[str, str, list]:
+        """
+        林黛玉聊天接口 - 支持多媒体输入
+        
+        Args:
+            user_input: 用户输入
+            user_id: 用户账号
+            session_id: 会话ID（可选）
+            uploaded_files: 已上传的文件列表（FileInfo对象）
+        
+        Returns:
+            Tuple[str, str, List[dict]]: (回复内容, 情绪类型, 图片列表)
+        """
+        from services.multimedia_parser_service import multimedia_parser_service
+        from services.file_storage_service import FileType
+        
+        if not uploaded_files:
+            return self.chat(user_input, user_id, session_id)
+        
+        # 构建多媒体描述
+        media_descriptions = []
+        
+        for file_info in uploaded_files:
+            try:
+                logger.info(f"[LinDaiyu Agent] 正在解析文件: {file_info.original_name}, 类型: {file_info.file_type.value}")
+                
+                # 解析文件
+                result = multimedia_parser_service.parse_file(
+                    file_path=file_info.stored_path,
+                    file_type=file_info.file_type
+                )
+                
+                if result.success:
+                    media_descriptions.append({
+                        "type": file_info.file_type.value,
+                        "name": file_info.original_name,
+                        "description": result.content,
+                        "file_id": file_info.file_id
+                    })
+                    logger.info(f"[LinDaiyu Agent] 文件解析成功: {file_info.original_name}")
+                else:
+                    media_descriptions.append({
+                        "type": file_info.file_type.value,
+                        "name": file_info.original_name,
+                        "description": f"【{file_info.original_name}】文件解析失败: {result.error}",
+                        "file_id": file_info.file_id
+                    })
+                    logger.warning(f"[LinDaiyu Agent] 文件解析失败: {file_info.original_name}, {result.error}")
+                    
+            except Exception as e:
+                logger.error(f"[LinDaiyu Agent] 文件处理异常: {file_info.original_name}, {str(e)}")
+                media_descriptions.append({
+                    "type": file_info.file_type.value,
+                    "name": file_info.original_name,
+                    "description": f"【{file_info.original_name}】文件处理异常: {str(e)}",
+                    "file_id": file_info.file_id
+                })
+        
+        # 构建增强的用户输入
+        if media_descriptions:
+            media_intro = "\n\n" + "=" * 40 + "\n【用户上传的多媒体文件】\n"
+            for md in media_descriptions:
+                media_intro += f"\n【{md['type'].upper()}】{md['name']}\n{md['description']}\n"
+            media_intro += "=" * 40 + "\n"
+            
+            enhanced_input = user_input + media_intro
+            logger.info(f"[LinDaiyu Agent] 增强输入，附加 {len(media_descriptions)} 个多媒体文件")
+        else:
+            enhanced_input = user_input
+        
+        # 调用原有的chat方法
+        return self.chat(enhanced_input, user_id, session_id)
 
 
 # 全局实例
@@ -454,3 +528,9 @@ lin_daiyu_service = LinDaiyuService()
 def chat(user_input: str, user_id: str, session_id: Optional[str] = None) -> Tuple[str, str]:
     """林黛玉聊天便捷函数"""
     return lin_daiyu_service.chat(user_input, user_id, session_id)
+
+
+def chat_with_media(user_input: str, user_id: str, session_id: Optional[str] = None, 
+                    uploaded_files: list = None) -> Tuple[str, str, list]:
+    """林黛玉聊天便捷函数 - 支持多媒体输入"""
+    return lin_daiyu_service.chat_with_media(user_input, user_id, session_id, uploaded_files)
