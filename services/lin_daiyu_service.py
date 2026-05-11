@@ -87,10 +87,12 @@ class LinDaiyuService:
 
         # 使用create_agent创建Agent（不使用middleware，敏感词检查在调用前进行）
         from langchain.agents import create_agent
+        from middleware.agent_middleware import get_agent_middleware
         self._agent = create_agent(
             tools=self.tools,
             model=llm,
-            system_prompt=system_prompt
+            system_prompt=system_prompt,
+            middleware=get_agent_middleware()
         )
 
         logger.info(f"[学生助手Agent] Agent创建成功，角色: {self.persona}，使用模型: {model_name}")

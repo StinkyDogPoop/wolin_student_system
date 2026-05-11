@@ -226,7 +226,7 @@ const AppLayout = {
             <KBManagementPage v-if="currentPage === 'kb' && isTeacher" @navigate="navigate" />
           </main>
         </div>
-        <AgentChat :is-teacher="isTeacher" @navigate="navigate" />
+        <AgentChat :is-teacher="isTeacher" :theme="currentTheme" @navigate="navigate" />
       </template>
     </div>
   `,
@@ -294,6 +294,6 @@ const AppLayout = {
       currentPage.value = 'dashboard'
     }
 
-    return { sidebarOpen, currentPage, loggedIn, isTeacher, userName, theme, navigate, onLoginSuccess, onLogout }
+    return { sidebarOpen, currentPage, loggedIn, isTeacher, userName, theme, currentTheme: theme.current, navigate, onLoginSuccess, onLogout }
   },
 }

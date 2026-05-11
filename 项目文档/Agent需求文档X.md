@@ -29,14 +29,14 @@ student_management/                            # 根目录
 │   └── teaching_controller.py                 #   教学助手 Agent 控制器
 │
 ├── services/                                  # 业务服务层（Agent 相关 11 文件）
-│   ├── lin_daiyu_service.py                   #   学生助手核心服务（ReAct Agent + 多角色）
+│   ├── lin_daiyu_service.py                   #   学生助手核心服务（ReAct Agent + 多角色 + 中间件注入）
 │   ├── lin_daiyu_tools.py                     #   学生助手才艺工具（飞花令/对联/作文点评/图像生成等，6个Tool）
 │   ├── lin_daiyu_career_tools.py              #   学生助手求职工具（简历优化&模拟面试 RAG检索）
-│   ├── lin_daiyu_crud_tools.py                #   学生助手 CRUD 工具（AI问数/心理预警/校长信箱，已定义未集成）
-│   ├── lin_daiyu_analysis_tools.py            #   学生助手智能分析+图表工具（已定义未集成）
+│   ├── lin_daiyu_crud_tools.py                #   学生助手 CRUD 工具（成绩波动/行为异常/心理预警/校长信箱/AI问数，前4个已集成）
+│   ├── lin_daiyu_analysis_tools.py            #   学生助手智能分析+图表工具（教学助手模块复用）
 │   ├── emotion_service.py                     #   情绪识别服务（13种情绪 + 3级强度 + 二级红标词）
 │   ├── emotion_advanced_service.py            #   高级情绪分析（成绩波动/行为异常检测）
-│   ├── teaching_service.py                    #   教学助手核心服务
+│   ├── teaching_service.py                    #   教学助手核心服务（ReAct Agent + 3条直接管道 + 中间件注入）
 │   ├── teaching_tools.py                      #   教学助手工具集（13个工具）
 │   ├── multimedia_parser_service.py           #   多媒体解析服务（图片/视频/音频/文档）
 │   └── ai/rag_service.py                      #   RAG 问答核心服务
@@ -70,7 +70,9 @@ student_management/                            # 根目录
 │   └── teaching_config.py                     #   教学助手角色配置
 │
 ├── middleware/                                 # 中间件层
-│   └── lin_daiyu_middleware.py                #   敏感词过滤 + 模型路由（qwen ↔ deepseek 自动切换）
+│   ├── lin_daiyu_middleware.py                #   敏感词过滤 + 模型路由（qwen ↔ deepseek 自动切换）
+│   ├── agent_middleware.py                    #   Agent工具调用限制中间件（ToolCallLimit + ModelCallLimit）
+│   └── permission.py                          #   通用权限中间件
 │
 ├── dtos/                                      # Pydantic 请求/响应模型
 │   ├── rag.py                                 #   RAG 问答 + 知识库管理 DTO
@@ -118,8 +120,11 @@ student_management/                            # 根目录
     ├── 情绪识别 → services/emotion_service.py
     ├── 红标词预警 → 自动邮件发送 (services/email_service.py)
     ├── 对话上下文 → repositories/lin_daiyu_repository.py
-    ├── LangChain ReAct Agent
+    ├── LangChain ReAct Agent (create_agent)
     │   ├── LLM: 通义千问 qwen-plus (主) / DeepSeek-chat (备)
+    │   ├── Middleware: agent_middleware.get_agent_middleware()
+    │   │   ├── ToolCallLimitMiddleware (run_limit=8, exit_behavior="continue")
+    │   │   └── ModelCallLimitMiddleware (run_limit=12, exit_behavior="end")
     │   ├── Tools (11个 LangChain Tool)
     │   │   ├── 才艺工具 (lin_daiyu_tools.py): 飞花令/对联/作文点评/文学分析/情绪识别/图像生成
     │   │   ├── 求职工具 (lin_daiyu_career_tools.py): 求职知识检索（RAG召回简历/面试规范）
@@ -350,6 +355,21 @@ Content-Type: multipart/form-data
 - **响应清理**：自动移除 ReAct Agent 思考过程残留（Thought/Action/Observation 行、工具调用 JSON 块）
 - **响应兜底**：清理后若为空，按情绪类型分发角色配置的规则回复；规则回复未命中则使用硬编码 fallback (13种情绪×1条)
 - **连接管理**：每个请求结束后自动关闭数据库连接（`finally: db.close()`）
+
+#### 4.5.8 Agent 工具调用限制中间件
+
+为防止 Agent 陷入无限工具调用循环（Tool Call Loop），系统通过 LangChain 内置的 `ToolCallLimitMiddleware` 和 `ModelCallLimitMiddleware` 进行限制：
+
+| 中间件 | 单次限制 | 超限行为 | 环境变量 |
+|--------|---------|---------|---------|
+| `ToolCallLimitMiddleware` | 8 次工具调用 | `exit_behavior="continue"`：阻止后续工具调用，让模型基于已有信息继续回复 | `AGENT_TOOL_CALL_RUN_LIMIT` |
+| `ModelCallLimitMiddleware` | 12 轮模型调用 | `exit_behavior="end"`：直接终止执行，注入提示消息 | `AGENT_MODEL_CALL_RUN_LIMIT` |
+
+**双重保护机制**：
+1. 第一层（ToolCallLimit）：当 Agent 工具调用次数达到 8 次，后续 `tool_call` 会被替换为错误消息返回给模型，模型看到错误后可自然结束对话
+2. 第二层（ModelCallLimit）：当 LLM 调用轮数达到 12 轮，Agent 立即终止执行，防止无限循环耗尽资源
+
+**集成方式**：通过 `create_agent(middleware=get_agent_middleware())` 一次性注入两个中间件，学生助手和教学助手均受此保护。默认值可通过环境变量配置。
 
 ---
 
@@ -616,18 +636,24 @@ Content-Type: multipart/form-data
     ↓ REST (GET multipart + POST multipart)
 控制器 teaching_controller.py  [require_teacher 鉴权]
     ↓
-服务 teaching_service.py (核心调度)
-    ├── System Prompt: 专业严谨的教学助手角色设定
-    ├── LangChain ReAct Agent
+服务 teaching_service.py (核心调度 — 关键词路由 + Agent + 直接管道)
+    ├── 关键词路由层（最先匹配）:
+    │   ├── _is_resource_request() → _direct_resource_gen()（绕过Agent直接生成文件）
+    │   ├── _is_analysis_request() → _direct_analysis()（绕过Agent直接生成图表）
+    │   └── _is_data_query() → _direct_data_query()（绕过Agent直接Text2SQL查询）
+    ├── System Prompt: 专业严谨的教学助手角色设定（含数据查询铁律——必须先调工具再回答）
+    ├── LangChain ReAct Agent（仅非以上三类请求时走Agent路径）
+    │   ├── Middleware: agent_middleware.get_agent_middleware()
+    │   │   ├── ToolCallLimitMiddleware (run_limit=8, exit_behavior="continue")
+    │   │   └── ModelCallLimitMiddleware (run_limit=12, exit_behavior="end")
     │   ├── Tools (13个 LangChain Tool)
     │   │   ├── 数据查询: AI问数 / 班级统计 / 智能分析
     │   │   ├── 内容生成: 资源生成 / 行政辅助
     │   │   ├── 批量导入: 批量导入学生 / 成绩 / 就业 / 教师
     │   │   ├── 批量操作: 批量分配班级 / 批量删除学生 / 批量删除成绩
     │   │   └── 辅助工具: 模板下载
-    │   ├── 直接资源生成管道: 绕过Agent直接调用LLM生成文件
-    │   └── System Prompt: 专业严谨的教学助手角色设定
-    ├── 响应后处理: ReAct 残留清理
+    │   └── 数据查询预检: 检测到数据查询关键词时注入强制工具调用提醒
+    ├── 响应后处理: ReAct 残留清理 / 图表URL提取 / 文件生成保存
     └── 持久化: 保存消息 → 定期摘要生成
 ```
 
@@ -750,13 +776,51 @@ Content-Type: multipart/form-data
 |--------|------|---------|
 | `模板下载` | 生成批量导入 Excel 模板 | `template_type`: student / teacher / score / employment |
 
-#### 6.5.3 直接资源生成管道
+#### 6.5.3 请求路由与直接管道
 
-系统内置"直接资源生成管道"（`_direct_resource_gen`），当检测到明确的内容生成意图时，**绕过 LangChain Agent 直接调用 LLM**生成文件：
+教学助手系统采用**三层关键词路由 + Agent 兜底**的架构，优先通过直接管道处理高频场景，避免 Agent 不可靠工具调用：
 
-- 减少中间工具调用开销
-- 保证结构化输出质量
-- 支持直接输出为可下载文件（pptx / pdf / docx / xlsx / csv）
+```
+用户请求 → 关键词匹配（按优先级）
+    │
+    ├── ① _is_resource_request()    → _direct_resource_gen()   (绕过Agent，直接调用LLM+生成文件)
+    │   检测词: ppt, pdf, word, excel, csv, 生成文件, 导出为...
+    │
+    ├── ② _is_analysis_request()   → _direct_analysis()       (绕过Agent，LLM解析参数 → 调用智能分析工具 → 生成图表PNG)
+    │   检测词: 饼图, 分析, 占比, 分布, 排名, 统计, 图表, 可视化, 男女, 各班...
+    │
+    ├── ③ _is_data_query()         → _direct_data_query()     (绕过Agent，直接Text2SQL → 查询MySQL → LLM格式化)
+    │   检测词: 有多少, 成绩, 薪资, 就业, 排名, 名单, 查询...
+    │
+    └── ④ 以上均不匹配             → LangChain ReAct Agent     (通用对话、备课、行政辅助、批量操作等)
+```
+
+**三条直接管道的设计理由**：ReAct Agent 存在"跳过工具直接编造数据"的倾向，对于数据查询、图表分析和文件生成这三类高频场景，直接管道更可靠、更快。
+
+**① _direct_data_query（直接数据查询管道）**：
+1. 调用 `text2sql_service.generate_sql()` 生成 SQL
+2. 验证 SQL 安全性（仅允许 SELECT）
+3. 直接在 MySQL 执行查询
+4. 将查询结果（JSON）送入 LLM 格式化为自然语言回复
+5. 返回格式化的回复 + `tool_calls=["AI问数"]`
+
+**② _direct_analysis（直接智能分析管道）**：
+1. 用 LLM 从用户自然语言中解析出 `analysis_type`, `class_id`, `top_n` 等参数（JSON）
+2. 验证 analysis_type 在支持的 6 种类型之内；无效则用 `_infer_analysis_type()` 关键词推断兜底
+3. 直接调用 `lin_daiyu_analysis_tools.create_analysis_tools()` 中的 `智能分析` 工具
+4. 工具内部执行 Text2SQL 查询 → 数据处理 → Matplotlib 生成图表 PNG 到 `static/charts/`
+5. 将分析结果数据送入 LLM 格式化为 Markdown 回复
+6. 返回 `(reply, ["智能分析"], [], [{url, prompt}])`
+
+**③ _direct_resource_gen（直接资源生成管道）**：
+1. 从用户输入检测输出格式（`_detect_output_format()`）
+2. 直接调用 LLM（非Agent）生成内容，避免中间工具调用开销
+3. 若用户明确要求文件格式（pptx/pdf/docx/xlsx/csv），调用 `file_generator_service.generate_file()` 生成可下载文件
+4. 若用户未明确要求文件，仅返回 Markdown 文本
+
+**Agent 数据查询预检**：在 Agent 路径中，如果检测到用户输入包含数据查询关键词，会在消息中注入强制提醒 SystemMessage，强调"必须先调用工具再回答，禁止编造数据"。
+
+**图表显示**：智能分析生成的 PNG 图表保存到 `static/charts/` 目录，前端通过 `<img>` 标签渲染，支持点击放大查看。
 
 #### 6.5.4 文件上传与表格解析
 
@@ -799,12 +863,13 @@ Content-Type: multipart/form-data
 | **目标用户** | 学生为主，教师亦可 | 所有用户 | 教师/教务专用 |
 | **核心能力** | 心理陪伴 + 校园服务 + 学习辅导 | 知识检索 + 文档问答 | 备课辅助 + 资源生成 + 数据管理 |
 | **角色系统** | 多角色可切换（林黛玉/温柔大姐姐） | 无 | 固定（专业教学助手） |
-| **Agent 范式** | LangChain ReAct | 传统 RAG 管线 | LangChain ReAct |
+| **Agent 范式** | LangChain ReAct | 传统 RAG 管线 | LangChain ReAct + 3条直接管道 |
 | **工具数量** | 11 个（+2个已定义未集成） | 无（检索管线） | 13 个 |
 | **检索方式** | Text2SQL (NL→SQL) | Milvus 混合检索 (Dense+Sparse) | Text2SQL (NL→SQL) |
 | **文件支持** | 多媒体输入（图片/视频/音频/文档） | 文档入库（txt/md/docx/pdf/xlsx/csv） | 表格解析+文件上传 |
 | **情绪感知** | 13种情绪 + 3级强度 + 红标词预警 | 无 | 无 |
-| **输出格式** | 纯文本 + 图片 | 纯文本 + 引用 | markdown/pptx/pdf/docx/xlsx/csv + 文件下载 |
+| **输出格式** | 纯文本 + 图片 | 纯文本 + 引用 | markdown/pptx/pdf/docx/xlsx/csv + 文件下载 + 图表PNG |
+| **中间件** | ToolCallLimit + ModelCallLimit + 敏感词过滤 + 模型路由 | 无 | ToolCallLimit + ModelCallLimit + 敏感词过滤 + 模型路由 |
 | **对话模型** | `lin_daiyu_sessions/messages` | `rag_conversations` | `teaching_sessions/messages` |
 | **鉴权级别** | `require_auth_or_api_key` | `require_auth_or_api_key` | `require_teacher` |
 | **模型** | qwen-plus (主) / deepseek-chat (备) | qwen-plus | qwen-plus (主) / deepseek-chat (备) |
@@ -950,7 +1015,8 @@ WANX_API_KEY=sk-xxxxxxxx
 | 教学助手-控制器 | `controllers/teaching_controller.py` | 2个端点函数 | 159 |
 | 教学助手-核心服务 | `services/teaching_service.py` | `TeachingService` / `chat()` | ~400 |
 | 教学助手-工具 | `services/teaching_tools.py` | 13个 LangChain Tool | ~800 |
-| 中间件 | `middleware/lin_daiyu_middleware.py` | `_check_sensitive_content()` / 模型路由 | ~200 |
+| 中间件-风格 | `middleware/lin_daiyu_middleware.py` | `_check_sensitive_content()` / 模型路由 | ~200 |
+| 中间件-Agent限制 | `middleware/agent_middleware.py` | `ToolCallLimitMiddleware` / `ModelCallLimitMiddleware` | ~63 |
 | 邮件服务 | `services/email_service.py` | `send_red_flag_alert()` / `send_error_report()` / `send_daily_suggestions()` | 226 |
 | 前端-对话组件 | `Frontend/vue/js/AgentChat.js` | AgentChat 组件 | ~700 |
 | 前端-API 客户端 | `Frontend/vue/js/api-client.js` | LinDaiyuAPI / RAGAPI / TeachingAPI | ~600 |

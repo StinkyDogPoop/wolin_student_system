@@ -1973,3 +1973,199 @@ WHERE s.exam_order = 4 AND s.is_deleted = 0 AND st.is_deleted = 0 AND c.is_delet
 2026-05-11 15:33:33 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
 2026-05-11 15:33:36 - student_management.main - INFO - main.py:314 - [求职KB] 求职指导知识库已存在，跳过创建
 2026-05-11 15:33:36 - student_management.main - INFO - main.py:269 - [启动] 求职指导知识库初始化完成
+2026-05-11 15:33:48 - student_management.main - INFO - main.py:177 - 请求开始: GET /frontend/v2
+2026-05-11 15:33:48 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/v2 | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 48.43ms
+2026-05-11 15:33:48 - student_management.main - INFO - main.py:195 - 请求结束: GET /frontend/v2 - 200 - 48.43ms
+2026-05-11 15:33:48 - student_management.main - INFO - main.py:177 - 请求开始: GET /frontend/v2/js/api-client.js
+2026-05-11 15:33:48 - student_management.main - INFO - main.py:177 - 请求开始: GET /frontend/v2/js/pages/LoginPage.js
+2026-05-11 15:33:48 - student_management.main - INFO - main.py:177 - 请求开始: GET /frontend/v2/js/pages/StudentProfilePage.js
+2026-05-11 15:33:48 - student_management.main - INFO - main.py:177 - 请求开始: GET /frontend/v2/js/AgentChat.js
+2026-05-11 15:33:48 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/v2/js/api-client.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 9.29ms
+2026-05-11 15:33:48 - student_management.main - INFO - main.py:195 - 请求结束: GET /frontend/v2/js/api-client.js - 200 - 9.29ms
+2026-05-11 15:33:48 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/v2/js/pages/LoginPage.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 8.55ms
+2026-05-11 15:33:48 - student_management.main - INFO - main.py:195 - 请求结束: GET /frontend/v2/js/pages/LoginPage.js - 200 - 8.55ms
+2026-05-11 15:33:48 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/v2/js/pages/StudentProfilePage.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 10.51ms
+2026-05-11 15:33:48 - student_management.main - INFO - main.py:195 - 请求结束: GET /frontend/v2/js/pages/StudentProfilePage.js - 200 - 10.51ms
+2026-05-11 15:33:48 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/v2/js/AgentChat.js | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 9.58ms
+2026-05-11 15:33:48 - student_management.main - INFO - main.py:195 - 请求结束: GET /frontend/v2/js/AgentChat.js - 200 - 9.58ms
+2026-05-11 15:33:49 - student_management.main - INFO - main.py:177 - 请求开始: POST /students/stu_query
+2026-05-11 15:33:49 - student_management.main - INFO - main.py:177 - 请求开始: GET /static/avatars/ai.png
+2026-05-11 15:33:49 - student_management.request - INFO - logger.py:295 - 请求: GET /static/avatars/ai.png | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 304 | 耗时: 4.97ms
+2026-05-11 15:33:49 - student_management.main - INFO - main.py:195 - 请求结束: GET /static/avatars/ai.png - 304 - 4.97ms
+2026-05-11 15:33:49 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 65.18ms
+2026-05-11 15:33:49 - student_management.main - INFO - main.py:195 - 请求结束: POST /students/stu_query - 200 - 65.18ms
+2026-05-11 15:33:49 - student_management.main - INFO - main.py:177 - 请求开始: GET /teachers/tc_query
+2026-05-11 15:33:49 - student_management.request - INFO - logger.py:295 - 请求: GET /teachers/tc_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 10.42ms
+2026-05-11 15:33:49 - student_management.main - INFO - main.py:195 - 请求结束: GET /teachers/tc_query - 200 - 10.42ms
+2026-05-11 15:33:49 - student_management.main - INFO - main.py:177 - 请求开始: GET /classes/cls_query
+2026-05-11 15:33:49 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 11.17ms
+2026-05-11 15:33:49 - student_management.main - INFO - main.py:195 - 请求结束: GET /classes/cls_query - 200 - 11.17ms
+2026-05-11 15:33:49 - student_management.main - INFO - main.py:177 - 请求开始: GET /employment/emp_info
+2026-05-11 15:33:49 - student_management.request - INFO - logger.py:295 - 请求: GET /employment/emp_info | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 20.94ms
+2026-05-11 15:33:49 - student_management.main - INFO - main.py:195 - 请求结束: GET /employment/emp_info - 200 - 20.94ms
+2026-05-11 15:33:50 - student_management.main - INFO - main.py:177 - 请求开始: GET /ai/student-assistant/personas
+2026-05-11 15:33:50 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/student-assistant/personas | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 2.30ms
+2026-05-11 15:33:50 - student_management.main - INFO - main.py:195 - 请求结束: GET /ai/student-assistant/personas - 200 - 2.30ms
+2026-05-11 15:33:51 - student_management.main - INFO - main.py:177 - 请求开始: GET /ai/rag/knowledge-bases
+2026-05-11 15:33:51 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/rag/knowledge-bases | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 62.48ms
+2026-05-11 15:33:51 - student_management.main - INFO - main.py:195 - 请求结束: GET /ai/rag/knowledge-bases - 200 - 62.48ms
+2026-05-11 15:33:59 - student_management.main - INFO - main.py:177 - 请求开始: GET /ai/teaching/chat
+2026-05-11 15:33:59 - student_management.services.teaching_service - INFO - teaching_service.py:806 - [Teaching Agent] 检测到智能分析请求，使用直接管道
+2026-05-11 15:34:01 - student_management.services.teaching_service - INFO - teaching_service.py:539 - [Teaching Agent] 直接智能分析 - 解析参数: {'analysis_type': 'class_score_avg', 'class_id': None, 'exam_order': 4, 'top_n': 10}
+2026-05-11 15:34:04 - student_management.services.text2sql_service - INFO - text2sql_service.py:182 - 生成的SQL: SELECT c.class_name, s.score
+FROM score s
+JOIN student st ON s.stu_id = st.stu_id
+JOIN class_info c ON st.class_id = c.class_id
+WHERE s.exam_order = 4 AND s.is_deleted = 0 AND st.is_deleted = 0 AND c.is_deleted = 0
+2026-05-11 15:34:04 - student_management.services.chart_service - INFO - chart_service.py:88 - 柱状图生成: 各班级平均成绩对比 (第4次考试) -> /static/charts/chart_9ccb8505f2.png
+2026-05-11 15:34:10 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/teaching/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 10543.94ms
+2026-05-11 15:34:10 - student_management.main - INFO - main.py:195 - 请求结束: GET /ai/teaching/chat - 200 - 10543.94ms
+2026-05-11 15:34:10 - student_management.main - INFO - main.py:177 - 请求开始: GET /static/charts/chart_9ccb8505f2.png
+2026-05-11 15:34:10 - student_management.request - INFO - logger.py:295 - 请求: GET /static/charts/chart_9ccb8505f2.png | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 1.84ms
+2026-05-11 15:34:10 - student_management.main - INFO - main.py:195 - 请求结束: GET /static/charts/chart_9ccb8505f2.png - 200 - 1.84ms
+2026-05-11 15:34:15 - student_management.main - INFO - main.py:177 - 请求开始: GET /static/charts/chart_9ccb8505f2.png
+2026-05-11 15:34:15 - student_management.request - INFO - logger.py:295 - 请求: GET /static/charts/chart_9ccb8505f2.png | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 304 | 耗时: 1.99ms
+2026-05-11 15:34:15 - student_management.main - INFO - main.py:195 - 请求结束: GET /static/charts/chart_9ccb8505f2.png - 304 - 1.99ms
+2026-05-11 15:35:54 - student_management.main - INFO - main.py:177 - 请求开始: GET /static/charts/chart_9ccb8505f2.png
+2026-05-11 15:35:54 - student_management.request - INFO - logger.py:295 - 请求: GET /static/charts/chart_9ccb8505f2.png | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 304 | 耗时: 2.67ms
+2026-05-11 15:35:54 - student_management.main - INFO - main.py:195 - 请求结束: GET /static/charts/chart_9ccb8505f2.png - 304 - 2.67ms
+2026-05-11 15:51:45 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-05-11 15:51:45 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-05-11 15:51:45 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-05-11 15:51:48 - student_management.main - INFO - main.py:314 - [求职KB] 求职指导知识库已存在，跳过创建
+2026-05-11 15:51:48 - student_management.main - INFO - main.py:269 - [启动] 求职指导知识库初始化完成
+2026-05-11 15:51:52 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-05-11 15:51:52 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-05-11 15:51:52 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-05-11 15:51:54 - student_management.main - INFO - main.py:314 - [求职KB] 求职指导知识库已存在，跳过创建
+2026-05-11 15:51:54 - student_management.main - INFO - main.py:269 - [启动] 求职指导知识库初始化完成
+2026-05-11 15:52:04 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-05-11 15:52:04 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-05-11 15:52:04 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-05-11 15:52:06 - student_management.main - INFO - main.py:314 - [求职KB] 求职指导知识库已存在，跳过创建
+2026-05-11 15:52:06 - student_management.main - INFO - main.py:269 - [启动] 求职指导知识库初始化完成
+2026-05-11 15:53:14 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-05-11 15:53:14 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-05-11 15:53:14 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-05-11 15:53:14 - student_management.middleware.agent_middleware - INFO - agent_middleware.py:39 - [Agent中间件] 工具调用限制: 单次最多 8 次
+2026-05-11 15:53:14 - student_management.middleware.agent_middleware - INFO - agent_middleware.py:53 - [Agent中间件] 模型调用限制: 单次最多 12 轮
+2026-05-11 15:53:34 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-05-11 15:53:34 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-05-11 15:53:34 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-05-11 15:53:49 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-05-11 15:53:49 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-05-11 15:53:49 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-05-11 15:55:03 - student_management.main - INFO - main.py:177 - 请求开始: GET /ai/rag/knowledge-bases
+2026-05-11 15:55:03 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/rag/knowledge-bases | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 73.52ms
+2026-05-11 15:55:03 - student_management.main - INFO - main.py:195 - 请求结束: GET /ai/rag/knowledge-bases - 200 - 73.52ms
+2026-05-11 15:55:04 - student_management.main - INFO - main.py:177 - 请求开始: GET /static/avatars/教学助手.png
+2026-05-11 15:55:04 - student_management.main - INFO - main.py:177 - 请求开始: GET /static/charts/chart_9ccb8505f2.png
+2026-05-11 15:55:04 - student_management.request - INFO - logger.py:295 - 请求: GET /static/avatars/教学助手.png | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 304 | 耗时: 34.62ms
+2026-05-11 15:55:04 - student_management.main - INFO - main.py:195 - 请求结束: GET /static/avatars/教学助手.png - 304 - 34.62ms
+2026-05-11 15:55:04 - student_management.request - INFO - logger.py:295 - 请求: GET /static/charts/chart_9ccb8505f2.png | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 304 | 耗时: 34.45ms
+2026-05-11 15:55:04 - student_management.main - INFO - main.py:195 - 请求结束: GET /static/charts/chart_9ccb8505f2.png - 304 - 34.45ms
+2026-05-11 15:56:15 - student_management.main - INFO - main.py:177 - 请求开始: GET /ai/teaching/chat
+2026-05-11 15:56:15 - student_management.services.teaching_service - INFO - teaching_service.py:803 - [Teaching Agent] 检测到资源生成请求，使用直接管道
+2026-05-11 15:56:15 - student_management.services.teaching_service - INFO - teaching_service.py:402 - [Teaching Agent] 从用户输入检测到输出格式: docx (关键词: word)
+2026-05-11 15:56:42 - student_management.services.file_storage_service - INFO - file_storage_service.py:202 - 文件保存成功: FileInfo(file_id='0e39ccf8-026c-43d2-a166-4b9c49edcbd9', original_name='我要给初中生讲辛亥革命，帮我生成一份word文档，用来给同学们做课堂导入.docx', stored_path='users_file\\duyikuan2\\0e39ccf8-026c-43d2-a166-4b9c49edcbd9.docx', file_type=<FileType.DOCUMENT: 'document'>, size=39141, mime_type='application/vnd.openxmlformats-officedocument.wordprocessingml.document', user_id='duyikuan2', created_at=datetime.datetime(2026, 5, 11, 15, 56, 42, 849383))
+2026-05-11 15:56:42 - student_management.services.file_generator_service - INFO - file_generator_service.py:152 - [FileGen] Word文档 生成成功: 0e39ccf8-026c-43d2-a166-4b9c49edcbd9
+2026-05-11 15:56:42 - student_management.services.teaching_service - INFO - teaching_service.py:674 - [Teaching Agent] 直接管道生成 docx 文件: 0e39ccf8-026c-43d2-a166-4b9c49edcbd9
+2026-05-11 15:56:42 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/teaching/chat | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 26945.24ms
+2026-05-11 15:56:42 - student_management.main - INFO - main.py:195 - 请求结束: GET /ai/teaching/chat - 200 - 26945.24ms
+2026-05-11 15:56:48 - student_management.main - INFO - main.py:177 - 请求开始: GET /api/files/download/0e39ccf8-026c-43d2-a166-4b9c49edcbd9
+2026-05-11 15:56:48 - student_management.request - INFO - logger.py:295 - 请求: GET /api/files/download/0e39ccf8-026c-43d2-a166-4b9c49edcbd9 | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 2.60ms
+2026-05-11 15:56:48 - student_management.main - INFO - main.py:195 - 请求结束: GET /api/files/download/0e39ccf8-026c-43d2-a166-4b9c49edcbd9 - 200 - 2.60ms
+2026-05-11 16:01:20 - student_management.main - INFO - main.py:177 - 请求开始: GET /ai/rag/knowledge-bases
+2026-05-11 16:01:20 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/rag/knowledge-bases | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 64.92ms
+2026-05-11 16:01:20 - student_management.main - INFO - main.py:195 - 请求结束: GET /ai/rag/knowledge-bases - 200 - 64.92ms
+2026-05-11 16:01:21 - student_management.main - INFO - main.py:177 - 请求开始: GET /ai/student-assistant/personas
+2026-05-11 16:01:21 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/student-assistant/personas | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.02ms
+2026-05-11 16:01:21 - student_management.main - INFO - main.py:195 - 请求结束: GET /ai/student-assistant/personas - 200 - 3.02ms
+2026-05-11 16:01:21 - student_management.main - INFO - main.py:177 - 请求开始: GET /static/avatars/林黛玉.png
+2026-05-11 16:01:21 - student_management.request - INFO - logger.py:295 - 请求: GET /static/avatars/林黛玉.png | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 304 | 耗时: 3.90ms
+2026-05-11 16:01:21 - student_management.main - INFO - main.py:195 - 请求结束: GET /static/avatars/林黛玉.png - 304 - 3.90ms
+2026-05-11 16:01:24 - student_management.main - INFO - main.py:177 - 请求开始: GET /ai/student-assistant/personas
+2026-05-11 16:01:24 - student_management.request - INFO - logger.py:295 - 请求: GET /ai/student-assistant/personas | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 1.15ms
+2026-05-11 16:01:24 - student_management.main - INFO - main.py:195 - 请求结束: GET /ai/student-assistant/personas - 200 - 1.15ms
+2026-05-11 16:02:38 - student_management.main - INFO - main.py:177 - 请求开始: GET /static/charts/chart_9ccb8505f2.png
+2026-05-11 16:02:38 - student_management.request - INFO - logger.py:295 - 请求: GET /static/charts/chart_9ccb8505f2.png | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 304 | 耗时: 1.34ms
+2026-05-11 16:02:38 - student_management.main - INFO - main.py:195 - 请求结束: GET /static/charts/chart_9ccb8505f2.png - 304 - 1.34ms
+2026-05-11 16:44:42 - student_management.main - INFO - main.py:177 - 请求开始: GET /classes/cls_query
+2026-05-11 16:44:42 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 22.24ms
+2026-05-11 16:44:42 - student_management.main - INFO - main.py:195 - 请求结束: GET /classes/cls_query - 200 - 22.24ms
+2026-05-11 16:44:47 - student_management.main - INFO - main.py:177 - 请求开始: GET /teachers/tc_query
+2026-05-11 16:44:47 - student_management.request - INFO - logger.py:295 - 请求: GET /teachers/tc_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 9.67ms
+2026-05-11 16:44:47 - student_management.main - INFO - main.py:195 - 请求结束: GET /teachers/tc_query - 200 - 9.67ms
+2026-05-11 16:44:48 - student_management.main - INFO - main.py:177 - 请求开始: POST /students/stu_query
+2026-05-11 16:44:48 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 43.45ms
+2026-05-11 16:44:48 - student_management.main - INFO - main.py:195 - 请求结束: POST /students/stu_query - 200 - 43.45ms
+2026-05-11 16:44:48 - student_management.main - INFO - main.py:177 - 请求开始: POST /students/stu_query
+2026-05-11 16:44:48 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 7.56ms
+2026-05-11 16:44:48 - student_management.main - INFO - main.py:195 - 请求结束: POST /students/stu_query - 200 - 7.56ms
+2026-05-11 16:44:48 - student_management.main - INFO - main.py:177 - 请求开始: GET /teachers/tc_query
+2026-05-11 16:44:48 - student_management.request - INFO - logger.py:295 - 请求: GET /teachers/tc_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.81ms
+2026-05-11 16:44:48 - student_management.main - INFO - main.py:195 - 请求结束: GET /teachers/tc_query - 200 - 4.81ms
+2026-05-11 16:44:48 - student_management.main - INFO - main.py:177 - 请求开始: GET /classes/cls_query
+2026-05-11 16:44:48 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 6.95ms
+2026-05-11 16:44:48 - student_management.main - INFO - main.py:195 - 请求结束: GET /classes/cls_query - 200 - 6.95ms
+2026-05-11 16:44:48 - student_management.main - INFO - main.py:177 - 请求开始: GET /employment/emp_info
+2026-05-11 16:44:48 - student_management.request - INFO - logger.py:295 - 请求: GET /employment/emp_info | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 18.09ms
+2026-05-11 16:44:48 - student_management.main - INFO - main.py:195 - 请求结束: GET /employment/emp_info - 200 - 18.09ms
+2026-05-11 16:47:30 - student_management.main - INFO - main.py:177 - 请求开始: POST /students/stu_query
+2026-05-11 16:47:30 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 46.82ms
+2026-05-11 16:47:30 - student_management.main - INFO - main.py:195 - 请求结束: POST /students/stu_query - 200 - 46.82ms
+2026-05-11 16:47:31 - student_management.main - INFO - main.py:177 - 请求开始: GET /teachers/tc_query
+2026-05-11 16:47:31 - student_management.request - INFO - logger.py:295 - 请求: GET /teachers/tc_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 6.71ms
+2026-05-11 16:47:31 - student_management.main - INFO - main.py:195 - 请求结束: GET /teachers/tc_query - 200 - 6.71ms
+2026-05-11 16:47:31 - student_management.main - INFO - main.py:177 - 请求开始: GET /classes/cls_query
+2026-05-11 16:47:31 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 4.84ms
+2026-05-11 16:47:31 - student_management.main - INFO - main.py:195 - 请求结束: GET /classes/cls_query - 200 - 4.84ms
+2026-05-11 16:47:31 - student_management.main - INFO - main.py:177 - 请求开始: GET /employment/emp_info
+2026-05-11 16:47:31 - student_management.request - INFO - logger.py:295 - 请求: GET /employment/emp_info | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 10.43ms
+2026-05-11 16:47:31 - student_management.main - INFO - main.py:195 - 请求结束: GET /employment/emp_info - 200 - 10.43ms
+2026-05-11 16:47:33 - student_management.main - INFO - main.py:177 - 请求开始: POST /students/stu_query
+2026-05-11 16:47:33 - student_management.request - INFO - logger.py:295 - 请求: POST /students/stu_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 8.42ms
+2026-05-11 16:47:33 - student_management.main - INFO - main.py:195 - 请求结束: POST /students/stu_query - 200 - 8.42ms
+2026-05-11 16:47:33 - student_management.main - INFO - main.py:177 - 请求开始: GET /teachers/tc_query
+2026-05-11 16:47:33 - student_management.request - INFO - logger.py:295 - 请求: GET /teachers/tc_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.20ms
+2026-05-11 16:47:33 - student_management.main - INFO - main.py:195 - 请求结束: GET /teachers/tc_query - 200 - 5.20ms
+2026-05-11 16:47:33 - student_management.main - INFO - main.py:177 - 请求开始: GET /classes/cls_query
+2026-05-11 16:47:33 - student_management.request - INFO - logger.py:295 - 请求: GET /classes/cls_query | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 5.17ms
+2026-05-11 16:47:33 - student_management.main - INFO - main.py:195 - 请求结束: GET /classes/cls_query - 200 - 5.17ms
+2026-05-11 16:47:33 - student_management.main - INFO - main.py:177 - 请求开始: GET /employment/emp_info
+2026-05-11 16:47:33 - student_management.request - INFO - logger.py:295 - 请求: GET /employment/emp_info | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 13.09ms
+2026-05-11 16:47:33 - student_management.main - INFO - main.py:195 - 请求结束: GET /employment/emp_info - 200 - 13.09ms
+2026-05-11 17:16:37 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-05-11 17:16:37 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-05-11 17:16:37 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-05-11 17:16:39 - student_management.main - INFO - main.py:177 - 请求开始: GET /frontend/v2/
+2026-05-11 17:16:39 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/v2/ | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 3.20ms
+2026-05-11 17:16:39 - student_management.main - INFO - main.py:195 - 请求结束: GET /frontend/v2/ - 200 - 3.20ms
+2026-05-11 17:16:39 - student_management.main - INFO - main.py:314 - [求职KB] 求职指导知识库已存在，跳过创建
+2026-05-11 17:16:39 - student_management.main - INFO - main.py:269 - [启动] 求职指导知识库初始化完成
+2026-05-11 17:18:24 - student_management.main - INFO - main.py:177 - 请求开始: GET /frontend/v2/
+2026-05-11 17:18:24 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/v2/ | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.82ms
+2026-05-11 17:18:24 - student_management.main - INFO - main.py:195 - 请求结束: GET /frontend/v2/ - 200 - 0.82ms
+2026-05-11 17:18:31 - student_management.main - INFO - main.py:177 - 请求开始: GET /frontend/v2/
+2026-05-11 17:18:31 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/v2/ | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.88ms
+2026-05-11 17:18:31 - student_management.main - INFO - main.py:195 - 请求结束: GET /frontend/v2/ - 200 - 0.88ms
+2026-05-11 17:18:36 - student_management.main - INFO - main.py:177 - 请求开始: GET /frontend/v2/
+2026-05-11 17:18:36 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/v2/ | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 1.04ms
+2026-05-11 17:18:36 - student_management.main - INFO - main.py:195 - 请求结束: GET /frontend/v2/ - 200 - 1.04ms
+2026-05-11 17:18:53 - student_management.main - INFO - main.py:177 - 请求开始: GET /frontend/v2/
+2026-05-11 17:18:53 - student_management.request - INFO - logger.py:295 - 请求: GET /frontend/v2/ | 客户端: 127.0.0.1 | 用户: 匿名 | 状态: 200 | 耗时: 0.95ms
+2026-05-11 17:18:53 - student_management.main - INFO - main.py:195 - 请求结束: GET /frontend/v2/ - 200 - 0.95ms
+2026-05-11 17:20:04 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-05-11 17:20:04 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-05-11 17:20:04 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-05-11 17:20:09 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-05-11 17:20:09 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-05-11 17:20:09 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-05-11 17:20:44 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-05-11 17:20:44 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-05-11 17:20:44 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-05-11 17:20:48 - student_management - INFO - logger.py:144 - 日志记录器已启动，日志级别: INFO
+2026-05-11 17:20:48 - student_management - INFO - logger.py:145 - 常规日志文件: D:\AI80\student_management\logs\app.log
+2026-05-11 17:20:48 - student_management - INFO - logger.py:146 - 错误日志文件: D:\AI80\student_management\logs\error.log
+2026-05-11 17:20:50 - student_management.main - INFO - main.py:314 - [求职KB] 求职指导知识库已存在，跳过创建
+2026-05-11 17:20:50 - student_management.main - INFO - main.py:269 - [启动] 求职指导知识库初始化完成

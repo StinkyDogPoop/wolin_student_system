@@ -15,7 +15,7 @@ const DashboardPage = {
       <!-- 统计卡片 -->
       <div class="stats-cards">
         <div class="stat-card">
-          <div class="stat-card-icon blue">
+          <div class="stat-card-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
           <div class="stat-card-body">
@@ -24,7 +24,7 @@ const DashboardPage = {
           </div>
         </div>
         <div class="stat-card">
-          <div class="stat-card-icon green">
+          <div class="stat-card-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           </div>
           <div class="stat-card-body">
@@ -33,7 +33,7 @@ const DashboardPage = {
           </div>
         </div>
         <div class="stat-card">
-          <div class="stat-card-icon purple">
+          <div class="stat-card-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
           </div>
           <div class="stat-card-body">
@@ -42,7 +42,7 @@ const DashboardPage = {
           </div>
         </div>
         <div class="stat-card">
-          <div class="stat-card-icon orange">
+          <div class="stat-card-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
           </div>
           <div class="stat-card-body">
@@ -83,15 +83,15 @@ const DashboardPage = {
           </p>
           <div class="activity-list">
             <div class="activity-item">
-              <div class="activity-dot add"></div>
+              <div class="activity-dot"></div>
               <div class="activity-content"><p>学生助手 Agent — 多角色智能对话、心理健康预警、数据查询</p></div>
             </div>
             <div class="activity-item">
-              <div class="activity-dot score"></div>
+              <div class="activity-dot"></div>
               <div class="activity-content"><p>知识库问答 — 基于文档的知识检索与问答</p></div>
             </div>
             <div class="activity-item" v-if="isTeacher">
-              <div class="activity-dot mail"></div>
+              <div class="activity-dot"></div>
               <div class="activity-content"><p>教学助手 — 备课、资源生成、批量数据导入</p></div>
             </div>
           </div>

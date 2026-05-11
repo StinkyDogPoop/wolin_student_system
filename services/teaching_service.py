@@ -173,10 +173,12 @@ class TeachingService:
         )
 
         from langchain.agents import create_agent
+        from middleware.agent_middleware import get_agent_middleware
         self._agent = create_agent(
             tools=self.tools,
             model=llm,
-            system_prompt=SYSTEM_PROMPT
+            system_prompt=SYSTEM_PROMPT,
+            middleware=get_agent_middleware()
         )
 
         logger.info(f"[Teaching Agent] Agent创建成功，使用模型: {model_name}")

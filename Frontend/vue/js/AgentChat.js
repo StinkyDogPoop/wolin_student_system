@@ -27,7 +27,7 @@ const AgentChat = {
         @mousedown.prevent="startFabDrag"
         :title="visible ? '收起助手' : '打开智能助手'"
       >
-        <img v-if="!visible" class="fab-icon-img" src="/static/avatars/ai.png" alt="智能助手" />
+        <img v-if="!visible" class="fab-icon-img" :src="fabAvatar" alt="智能助手" />
         <svg v-else class="fab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18"/>
           <line x1="6" y1="6" x2="18" y2="18"/>
@@ -229,6 +229,7 @@ const AgentChat = {
 
   props: {
     isTeacher: { type: Boolean, default: false },
+    theme: { type: String, default: 'light' },
   },
 
   data() {
@@ -355,6 +356,12 @@ const AgentChat = {
     interviewModeLabel() {
       const m = this.interviewModes.find(x => x.key === this.interviewMode)
       return m ? m.label : '切换模式'
+    },
+
+    fabAvatar() {
+      if (this.theme === 'pink') return '/static/avatars/粉色ai.png'
+      if (this.theme === 'light') return '/static/avatars/蓝色ai.png'
+      return '/static/avatars/ai.png'
     },
 
     rootStyle() {
