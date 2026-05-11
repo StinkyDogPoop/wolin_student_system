@@ -84,7 +84,7 @@ const DashboardPage = {
           <div class="activity-list">
             <div class="activity-item">
               <div class="activity-dot add"></div>
-              <div class="activity-content"><p>林黛玉 Agent — 诗意对话、数据查询、心理健康预警</p></div>
+              <div class="activity-content"><p>学生助手 Agent — 多角色智能对话、心理健康预警、数据查询</p></div>
             </div>
             <div class="activity-item">
               <div class="activity-dot score"></div>

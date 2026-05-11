@@ -213,6 +213,7 @@ class VectorDatabase:
             limit=limit,
             search_params=search_params,
             anns_field=anns_field,
+            output_fields=["*"],
         )
         return res
 

@@ -214,5 +214,18 @@ def create_langchain_tools(user_role: str = "student", user_id: str = None):
         result = emotion_recognize_impl(user_input)
         return json.dumps(result, ensure_ascii=False)
     
-    return [flying_flower_tool, couplet_tool, essay_critique_tool,
-            literature_analysis_tool, emotion_recognize_tool, image_generation_tool]
+    from services.lin_daiyu_career_tools import create_career_tools
+    from services.lin_daiyu_crud_tools import create_crud_tools
+    from services.lin_daiyu_analysis_tools import create_analysis_tools
+
+    career_tools = create_career_tools()
+    crud_tools = create_crud_tools(user_role, user_id)
+    analysis_tools = create_analysis_tools(user_role)
+
+    all_tools = [flying_flower_tool, couplet_tool, essay_critique_tool,
+                 literature_analysis_tool, emotion_recognize_tool, image_generation_tool]
+    all_tools.extend(career_tools)
+    all_tools.extend(analysis_tools)
+    # 集成 CRUD 工具：成绩波动预警 / 行为异常检测 / 发送心理预警邮件 / 校长信箱（排除 AI问数）
+    all_tools.extend([t for t in crud_tools if t.name != "AI问数"])
+    return all_tools

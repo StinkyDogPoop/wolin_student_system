@@ -48,6 +48,10 @@ const LoginPage = {
             <input v-model="regForm.password" type="password" class="form-input" placeholder="请输入密码" required />
           </div>
           <div class="form-field">
+            <label>确认密码</label>
+            <input v-model="regForm.confirmPassword" type="password" class="form-input" placeholder="请再次输入密码" required />
+          </div>
+          <div class="form-field">
             <label>姓名</label>
             <input v-model="regForm.name" type="text" class="form-input" placeholder="请输入真实姓名" required />
           </div>
@@ -55,8 +59,12 @@ const LoginPage = {
             <label>手机号</label>
             <input v-model="regForm.phone" type="text" class="form-input" placeholder="请输入手机号" required />
           </div>
+          <div class="form-field">
+            <label>学生ID <span class="field-hint">（选填）</span></label>
+            <input v-model="regForm.stuId" type="number" class="form-input" placeholder="若已知学生ID可填写，留空则按姓名自动匹配" />
+          </div>
           <div class="reg-hint">
-            系统将根据姓名和手机号自动匹配教师表：若匹配成功则注册为<strong>教师</strong>角色，否则注册为<strong>学生</strong>角色。
+            系统将根据姓名和手机号自动匹配教师表：若匹配成功则注册为<strong>教师</strong>角色；否则为<strong>学生</strong>角色，并按姓名自动关联学生记录。
           </div>
           <button type="submit" class="btn-primary login-btn" :disabled="loading">
             {{ loading ? '注册中...' : '注 册' }}
@@ -74,7 +82,7 @@ const LoginPage = {
       error: '',
       loading: false,
       loginForm: { username: '', password: '' },
-      regForm: { username: '', password: '', name: '', phone: '' },
+      regForm: { username: '', password: '', confirmPassword: '', name: '', phone: '', stuId: '' },
     }
   },
 
@@ -111,9 +119,13 @@ const LoginPage = {
         this.error = '姓名和手机号为必填项'
         return
       }
+      if (this.regForm.password !== this.regForm.confirmPassword) {
+        this.error = '两次密码不一致'
+        return
+      }
       this.loading = true
       try {
-        const res = await AuthAPI.register(this.regForm.username, this.regForm.password, this.regForm.name, this.regForm.phone)
+        const res = await AuthAPI.register(this.regForm.username, this.regForm.password, this.regForm.confirmPassword, this.regForm.name, this.regForm.phone, this.regForm.stuId)
         if (res.code === 200 || res.message === '注册成功') {
           // 注册成功后自动登录
           const loginRes = await AuthAPI.login(this.regForm.username, this.regForm.password)

@@ -3,17 +3,51 @@ from repositories.student_repository import (
     delete_student, query_students
 )
 from models.student import Student
+from models.class_ import ClassInfo
+from models.teacher import Teacher
 from fastapi import HTTPException
 from utils.logger import get_logger
 
 logger = get_logger(__name__)
 
 
+def _enrich_student_with_teachers(db, student):
+    """为单个学生对象附加班主任、授课老师、顾问信息"""
+    data = student.to_dict()
+    # 班级名称
+    if student.class_id:
+        cls = db.query(ClassInfo).filter(ClassInfo.class_id == student.class_id, ClassInfo.is_deleted == 0).first()
+        if cls:
+            data['class_name'] = cls.class_name
+            # 班主任
+            if cls.head_teacher_id:
+                ht = db.query(Teacher).filter(Teacher.teacher_id == cls.head_teacher_id, Teacher.is_deleted == 0).first()
+                if ht:
+                    data['head_teacher_name'] = ht.name
+                    data['head_teacher_phone'] = ht.phone
+                    data['head_teacher_position'] = ht.position
+            # 授课老师（与班主任不同时显示）
+            if cls.teacher_id and cls.teacher_id != cls.head_teacher_id:
+                ct = db.query(Teacher).filter(Teacher.teacher_id == cls.teacher_id, Teacher.is_deleted == 0).first()
+                if ct:
+                    data['class_teacher_name'] = ct.name
+                    data['class_teacher_phone'] = ct.phone
+                    data['class_teacher_position'] = ct.position
+    # 顾问
+    if student.advisor_id:
+        advisor = db.query(Teacher).filter(Teacher.teacher_id == student.advisor_id, Teacher.is_deleted == 0).first()
+        if advisor:
+            data['advisor_name'] = advisor.name
+            data['advisor_phone'] = advisor.phone
+            data['advisor_position'] = advisor.position
+    return data
+
+
 def get_stu_info(db, stu_id):
-    """获取学生个人信息"""
+    """获取学生个人信息（含老师信息）"""
     result = get_student_by_id(db, stu_id)
     if result:
-        return result
+        return _enrich_student_with_teachers(db, result)
     return "未能找到相关信息"
 
 
@@ -130,7 +164,8 @@ def stu_query(db, class_id, name, origin, graduate_school, major,
         }
         result, total = query_students(db, filters, page, limit)
         if result:
-            return {"code": 200, "message": "已找到学员信息", "total": total, "data": result}
+            enriched = [_enrich_student_with_teachers(db, s) for s in result]
+            return {"code": 200, "message": "已找到学员信息", "total": total, "data": enriched}
         return {"code": 200, "message": "未找到符合条件的学员信息", "total": total, "data": result}
     except Exception as e:
         logger.error(f'学生查询错误：{e}')

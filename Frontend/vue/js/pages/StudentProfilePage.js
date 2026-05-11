@@ -70,6 +70,46 @@ const StudentProfilePage = {
           </div>
         </div>
 
+        <!-- ===== 老师信息卡片 ===== -->
+        <div class="profile-section" v-if="hasTeacherInfo">
+          <h3 class="dash-card-title">老师信息</h3>
+          <div class="profile-info-grid">
+            <!-- 顾问 -->
+            <template v-if="studentInfo.advisor_name">
+              <div class="profile-info-item">
+                <span class="profile-label">顾问</span>
+                <span class="profile-value">{{ studentInfo.advisor_name }}</span>
+              </div>
+              <div class="profile-info-item" v-if="studentInfo.advisor_phone">
+                <span class="profile-label">顾问电话</span>
+                <span class="profile-value">{{ studentInfo.advisor_phone }}</span>
+              </div>
+            </template>
+            <!-- 班主任 -->
+            <template v-if="studentInfo.head_teacher_name">
+              <div class="profile-info-item">
+                <span class="profile-label">班主任</span>
+                <span class="profile-value">{{ studentInfo.head_teacher_name }}</span>
+              </div>
+              <div class="profile-info-item" v-if="studentInfo.head_teacher_phone">
+                <span class="profile-label">班主任电话</span>
+                <span class="profile-value">{{ studentInfo.head_teacher_phone }}</span>
+              </div>
+            </template>
+            <!-- 授课老师 -->
+            <template v-if="studentInfo.class_teacher_name">
+              <div class="profile-info-item">
+                <span class="profile-label">授课老师</span>
+                <span class="profile-value">{{ studentInfo.class_teacher_name }}</span>
+              </div>
+              <div class="profile-info-item" v-if="studentInfo.class_teacher_phone">
+                <span class="profile-label">授课老师电话</span>
+                <span class="profile-value">{{ studentInfo.class_teacher_phone }}</span>
+              </div>
+            </template>
+          </div>
+        </div>
+
         <!-- ===== 成绩信息 ===== -->
         <div class="profile-section">
           <h3 class="dash-card-title">考试成绩</h3>
@@ -127,6 +167,14 @@ const StudentProfilePage = {
       scores: [],
       employment: [],
     }
+  },
+
+  computed: {
+    hasTeacherInfo() {
+      const s = this.studentInfo
+      if (!s) return false
+      return !!(s.advisor_name || s.head_teacher_name || s.class_teacher_name)
+    },
   },
 
   mounted() {

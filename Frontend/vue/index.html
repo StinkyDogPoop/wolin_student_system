@@ -964,9 +964,8 @@
        ================================================================ */
     .agent-chat-root {
       position: fixed;
-      right: 24px;
-      bottom: 24px;
       z-index: 9999;
+      user-select: none;
     }
 
     /* 悬浮球 */
@@ -976,7 +975,7 @@
       border-radius: 50%;
       background: var(--c-fab-bg);
       color: #fff;
-      cursor: pointer;
+      cursor: grab;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -989,11 +988,24 @@
       transform: scale(1.08);
       box-shadow: 0 6px 32px rgba(99,102,241,.5);
     }
+    .agent-fab:active {
+      cursor: grabbing;
+    }
     .agent-fab.is-open {
       animation: none;
     }
+    .agent-fab.is-dragging {
+      animation: none;
+      transform: scale(1.05);
+    }
     .fab-icon {
       width: 26px; height: 26px;
+    }
+    .fab-icon-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
     }
 
     /* 呼吸灯动效 */
@@ -1012,9 +1024,7 @@
       position: absolute;
       right: 0;
       bottom: 72px;
-      width: 420px;
       max-width: calc(100vw - 48px);
-      height: 560px;
       max-height: calc(100vh - 140px);
       background: var(--c-surface);
       border: 1px solid var(--c-border);
@@ -1023,6 +1033,37 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+    }
+
+    /* 面板拖拽把手 */
+    .agent-panel-header {
+      cursor: grab;
+    }
+    .agent-panel-header:active {
+      cursor: grabbing;
+    }
+
+    /* 拉伸调整大小把手（左上角） */
+    .resize-handle {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 16px;
+      height: 16px;
+      cursor: nwse-resize;
+      z-index: 10;
+      background: linear-gradient(135deg,
+        transparent 0%, transparent 30%,
+        var(--c-text-muted) 30%, var(--c-text-muted) 35%,
+        transparent 35%, transparent 65%,
+        var(--c-text-muted) 65%, var(--c-text-muted) 70%,
+        transparent 70%
+      );
+      opacity: 0.4;
+      transition: opacity .2s;
+    }
+    .resize-handle:hover {
+      opacity: 1;
     }
 
     /* ---- Agent Tabs ---- */
@@ -1074,6 +1115,61 @@
       background: var(--c-surface-hover);
     }
 
+    /* 求职快捷入口 */
+    .agent-quick-actions {
+      display: flex;
+      gap: 6px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--c-border);
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .agent-quick-btn {
+      padding: 4px 10px;
+      border-radius: 14px;
+      border: 1px solid var(--c-primary);
+      background: var(--c-bg);
+      color: var(--c-primary);
+      font-size: 11px;
+      cursor: pointer;
+      transition: all .2s;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .agent-quick-btn:hover,
+    .agent-quick-btn.active {
+      background: var(--c-primary);
+      color: #fff;
+    }
+    .agent-mode-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+    .agent-mode-menu {
+      position: absolute;
+      bottom: 100%;
+      left: 0;
+      background: var(--c-bg);
+      border: 1px solid var(--c-border);
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0,0,0,.12);
+      padding: 4px 0;
+      min-width: 110px;
+      z-index: 20;
+      margin-bottom: 4px;
+    }
+    .agent-mode-item {
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      color: var(--c-text);
+      transition: background .15s;
+    }
+    .agent-mode-item:hover {
+      background: var(--c-surface-hover);
+    }
+
     /* 消息列表 */
     .agent-message-list {
       flex: 1;
@@ -1102,6 +1198,13 @@
       font-size: 12px;
       font-weight: 700;
       flex-shrink: 0;
+      overflow: hidden;
+    }
+    .agent-avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
     }
     .agent-msg-avatar-user {
       background: var(--c-primary);
@@ -1236,7 +1339,7 @@
       padding: 0 2px;
     }
 
-    /* 林黛玉情感标签 */
+    /* 情感标签 */
     .emotion-tag {
       display: inline-block;
       margin-top: 6px;
@@ -1261,6 +1364,16 @@
       cursor: pointer;
       border: 1px solid var(--c-border);
     }
+    .agent-chart-img {
+      width: 100%; max-width: 400px;
+      height: auto;
+      aspect-ratio: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid var(--c-border);
+      background: #fff;
+    }
 
     /* 知识库引用 */
     .rag-refs {
@@ -1278,6 +1391,13 @@
     .rag-ref-item {
       color: var(--c-text-muted);
       line-height: 1.5;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .rag-ref-idx {
+      color: var(--c-text-secondary);
+      margin-right: 2px;
     }
 
     /* Tool calls */
@@ -1323,6 +1443,26 @@
       cursor: pointer;
     }
     .kb-select:focus {
+      border-color: #6366f1;
+    }
+
+    /* 角色选择器 */
+    .persona-selector-bar {
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--c-border);
+    }
+    .persona-select {
+      width: 100%;
+      padding: 6px 10px;
+      border: 1px solid var(--c-border);
+      border-radius: 6px;
+      background: var(--c-surface);
+      color: var(--c-text);
+      font-size: 13px;
+      outline: none;
+      cursor: pointer;
+    }
+    .persona-select:focus {
       border-color: #6366f1;
     }
 

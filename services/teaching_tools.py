@@ -338,11 +338,12 @@ def create_teaching_tools():
     def ai_data_query_tool(question: str) -> str:
         """AI智能数据查询工具。用自然语言查询学生、成绩、班级、就业等信息。
 
-        触发场景：
-        - 查学生：查询3班所有学生、找姓张的同学、计算机专业的男生
-        - 查成绩：张三考了多少分、第一次考试成绩
-        - 查班级：有哪些班级、3班怎么样
-        - 查就业：在腾讯工作的、薪资高于10000的
+        触发场景（以下任一情况必须先调用此工具，不可直接回答）：
+        - 查学生：查询3班所有学生、找姓张的同学、计算机专业的男生、学生人数
+        - 查成绩：张三考了多少分、第一次考试成绩、分数段
+        - 查班级：有哪些班级、3班怎么样、班级人数
+        - 查就业：在腾讯工作的、薪资高于10000的、就业率
+        - 查教师：有哪些老师、班主任是谁
         """
         db = _get_db()
         try:
@@ -351,15 +352,37 @@ def create_teaching_tools():
             sql = text2sql_service.generate_sql(question)
 
             if not text2sql_service.validate_sql(sql):
-                return json.dumps({"code": 400, "message": "生成的SQL未通过安全验证，仅支持SELECT操作"}, ensure_ascii=False)
+                return json.dumps({
+                    "code": 400,
+                    "instruction": "SQL安全验证未通过。请如实告知用户：查询无法执行，请换一种方式描述需求。绝对不可编造数据替代查询结果。",
+                    "data": None
+                }, ensure_ascii=False)
 
             result = text2sql_service.execute_query(db, sql)
+            data_list = result.get('data', [])
+            total = result.get('total', 0)
+
+            if not data_list:
+                return json.dumps({
+                    "code": 200,
+                    "instruction": f"查询成功，但数据库中没有匹配的记录（共0条）。请如实告知用户：未查询到相关数据。绝对不可编造数据！",
+                    "data": result,
+                    "count": 0
+                }, ensure_ascii=False)
+
             return json.dumps(_orm_to_json({
-                "code": 200, "message": "查询成功", "data": result
+                "code": 200,
+                "instruction": f"查询成功，共返回 {total} 条记录。请基于以下真实数据回答用户的问题，用友好清晰的方式呈现。不可编造、修改或添加任何不存在于数据中的信息。",
+                "data": result,
+                "count": total
             }), ensure_ascii=False)
         except Exception as e:
             logger.error(f"[Teaching] AI问数失败: {str(e)}")
-            return json.dumps({"code": 400, "message": f"查询失败: {str(e)}，请告知用户查询出错，不可编造数据。"}, ensure_ascii=False)
+            return json.dumps({
+                "code": 400,
+                "instruction": f"查询执行失败: {str(e)}。请如实告知用户查询出错，并建议用户检查查询条件或换一种方式描述。绝对不可编造任何数据来替代查询结果！",
+                "data": None
+            }, ensure_ascii=False)
         finally:
             db.close()
 
@@ -369,11 +392,11 @@ def create_teaching_tools():
                          exam_order: Optional[int] = None, top_n: int = 10) -> str:
         """班级统计分析工具。支持性别分布、班级平均分、成绩分布、薪资排名、年龄分布、班级人数统计。
 
-        触发场景：
+        触发场景（以下任一情况必须先调用此工具，不可直接回答）：
         - 各班级的平均分对比
         - 查看班级性别比例
         - 成绩分数段分布
-        - 哪个班级人数最多
+        - 哪个班级人数最多、各班人数统计
         """
         db = _get_db()
         try:
@@ -392,15 +415,38 @@ def create_teaching_tools():
             sql = text2sql_service.generate_sql(question)
 
             if not text2sql_service.validate_sql(sql):
-                return json.dumps({"code": 400, "message": "SQL安全验证失败"}, ensure_ascii=False)
+                return json.dumps({
+                    "code": 400,
+                    "instruction": "SQL安全验证未通过。请如实告知用户：统计无法执行。绝对不可编造统计数据替代。",
+                    "data": None
+                }, ensure_ascii=False)
 
             result = text2sql_service.execute_query(db, sql)
+            data_list = result.get('data', [])
+            total = result.get('total', 0)
+
+            if not data_list:
+                return json.dumps({
+                    "code": 200,
+                    "instruction": "查询成功，但数据库中没有匹配的数据。请如实告知用户：未查询到相关统计数据。绝对不可编造数据！",
+                    "data": result,
+                    "count": 0
+                }, ensure_ascii=False)
+
             return json.dumps(_orm_to_json({
-                "code": 200, "analysis_type": analysis_type, "data": result
+                "code": 200,
+                "instruction": f"查询成功，共返回 {total} 条记录。请基于以下真实数据进行分析和呈现，用友好清晰的格式展示。不可编造、修改或添加任何不存在于数据中的信息。",
+                "analysis_type": analysis_type,
+                "data": result,
+                "count": total
             }), ensure_ascii=False)
         except Exception as e:
             logger.error(f"[Teaching] 班级统计失败: {str(e)}")
-            return json.dumps({"code": 400, "message": f"统计失败: {str(e)}"}, ensure_ascii=False)
+            return json.dumps({
+                "code": 400,
+                "instruction": f"统计执行失败: {str(e)}。请如实告知用户查询出错。绝对不可编造任何统计数据来替代！",
+                "data": None
+            }, ensure_ascii=False)
         finally:
             db.close()
 

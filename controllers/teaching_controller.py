@@ -39,7 +39,7 @@ async def teaching_chat(
         - tool_calls: 使用的工具列表
     """
     try:
-        reply, tool_calls, download_files = teaching_service.chat(
+        reply, tool_calls, download_files, images = teaching_service.chat(
             user_input=message,
             user_id=current_user.username,
             session_id=session_id
@@ -49,7 +49,8 @@ async def teaching_chat(
             "code": 200,
             "content": reply,
             "tool_calls": tool_calls,
-            "download_files": download_files
+            "download_files": download_files,
+            "images": images
         })
 
     except Exception as e:
@@ -103,7 +104,7 @@ async def teaching_chat_with_media(
                 logger.error(f"[Teaching] 文件处理异常: {file.filename}, {str(e)}")
 
         if not uploaded_files:
-            reply, tool_calls, download_files = teaching_service.chat(
+            reply, tool_calls, download_files, images = teaching_service.chat(
                 user_input=message,
                 user_id=current_user.username,
                 session_id=session_id
@@ -113,10 +114,11 @@ async def teaching_chat_with_media(
                 "content": reply,
                 "tool_calls": tool_calls,
                 "parsed_files": [],
-                "download_files": download_files
+                "download_files": download_files,
+                "images": images
             })
 
-        reply, tool_calls, parsed_files, download_files = teaching_service.chat_with_media(
+        reply, tool_calls, parsed_files, download_files, images = teaching_service.chat_with_media(
             user_input=message,
             user_id=current_user.username,
             session_id=session_id,
@@ -147,7 +149,8 @@ async def teaching_chat_with_media(
             "content": reply,
             "tool_calls": tool_calls,
             "parsed_files": response_parsed_files,
-            "download_files": download_files
+            "download_files": download_files,
+            "images": images
         })
 
     except Exception as e:

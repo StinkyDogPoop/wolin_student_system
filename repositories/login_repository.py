@@ -1,6 +1,7 @@
 from datetime import datetime, timedelta
 from models.login import Login
 from models.teacher import Teacher
+from models.student import Student
 from sqlalchemy.orm import Session
 
 
@@ -14,9 +15,19 @@ def check_teacher_identity(db: Session, name: str, phone: str):
     return db.query(Teacher).filter(Teacher.name == name, Teacher.phone == phone).first()
 
 
-def create_user(db: Session, username: str, hashed_password: str, name: str, phone: str, role: str):
+def check_student_identity(db: Session, name: str):
+    """校验学生身份（按姓名匹配），返回匹配的学生记录"""
+    return db.query(Student).filter(Student.name == name, Student.is_deleted == 0).first()
+
+
+def get_student_by_id(db: Session, stu_id: int):
+    """根据学生ID查询学生记录"""
+    return db.query(Student).filter(Student.stu_id == stu_id, Student.is_deleted == 0).first()
+
+
+def create_user(db: Session, username: str, hashed_password: str, name: str, phone: str, role: str, stu_id: int = None):
     """创建登录用户"""
-    user = Login(username=username, password=hashed_password, name=name, phone=phone, role=role)
+    user = Login(username=username, password=hashed_password, name=name, phone=phone, role=role, stu_id=stu_id)
     db.add(user)
     db.commit()
     db.refresh(user)

@@ -17,6 +17,7 @@ class LinDaiyuSession(Base):
     session_id = Column(String(64), unique=True, nullable=False, index=True, comment="会话ID")
     user_id = Column(String(64), nullable=False, index=True, comment="用户账号")
     summary = Column(Text, nullable=True, comment="上下文摘要")
+    persona = Column(String(32), default="lin_daiyu", nullable=True, comment="角色标识")
     created_at = Column(DateTime, default=func.now(), nullable=False)
     updated_at = Column(DateTime, default=func.now(), onupdate=func.now(), nullable=False)
     expires_at = Column(DateTime, default=lambda: datetime.now() + timedelta(days=30), nullable=False)

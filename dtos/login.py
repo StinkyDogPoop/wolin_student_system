@@ -12,6 +12,7 @@ class LoginRegistration(BaseModel):
     confirm_password: str = Field(..., pattern=r"^[a-zA-Z][a-zA-Z0-9_]{3,15}$", description='请确认密码')
     name: str = Field(..., description='请输入真实姓名')
     phone: str = Field(..., pattern=r'^1[3-9]\d{9}$', description='请输入手机号')
+    stu_id: Optional[int] = Field(None, description='学生ID（可选，用于关联学生记录；留空则按姓名自动匹配）')
 
     @model_validator(mode="after")
     def check_password(self):

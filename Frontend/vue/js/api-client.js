@@ -169,8 +169,10 @@ const AuthAPI = {
         return API.handleResponse(response);
     },
 
-    async register(username, password, name, phone) {
-        return API.postJson('/login/register', { username, password, name, phone });
+    async register(username, password, confirmPassword, name, phone, stuId = null) {
+        const body = { username, password, confirm_password: confirmPassword, name, phone };
+        if (stuId) body.stu_id = parseInt(stuId);
+        return API.postJson('/login/register', body);
     },
 };
 
@@ -275,10 +277,10 @@ const EmploymentAPI = {
     }
 };
 
-// ==================== 林黛玉 Agent ====================
+// ==================== 学生助手 Agent（原林黛玉Agent） ====================
 const LinDaiyuAPI = {
-    async chat(message, sessionId = null) {
-        let url = '/ai/lin-daiyu?message=' + encodeURIComponent(message);
+    async chat(message, sessionId = null, persona = 'lin_daiyu') {
+        let url = '/ai/lin-daiyu?message=' + encodeURIComponent(message) + '&persona=' + encodeURIComponent(persona);
         if (sessionId) url += '&session_id=' + encodeURIComponent(sessionId);
         const response = await fetch(url, {
             method: 'GET',
@@ -293,9 +295,10 @@ const LinDaiyuAPI = {
         };
     },
 
-    async chatWithMedia(message, files, sessionId = null) {
+    async chatWithMedia(message, files, sessionId = null, persona = 'lin_daiyu') {
         const formData = new FormData();
         formData.append('message', message);
+        formData.append('persona', persona);
         if (sessionId) formData.append('session_id', sessionId);
         if (files && files.length > 0) {
             for (let i = 0; i < files.length; i++) {
@@ -315,6 +318,16 @@ const LinDaiyuAPI = {
             images: data.images || [],
             parsed_media: data.parsed_media || []
         };
+    },
+
+    async fetchPersonas() {
+        const response = await fetch('/ai/student-assistant/personas', {
+            method: 'GET',
+            headers: { 'Authorization': `Bearer ${TokenManager.get()}` }
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || data.detail || '请求失败');
+        return data.personas || [];
     },
 
     async uploadFile(file) {
@@ -368,7 +381,8 @@ const TeachingAPI = {
         return {
             content: data.content || '',
             tool_calls: data.tool_calls || [],
-            download_files: data.download_files || []
+            download_files: data.download_files || [],
+            images: data.images || []
         };
     },
 
@@ -390,7 +404,8 @@ const TeachingAPI = {
             content: data.content || '',
             tool_calls: data.tool_calls || [],
             parsed_files: data.parsed_files || [],
-            download_files: data.download_files || []
+            download_files: data.download_files || [],
+            images: data.images || []
         };
     },
 

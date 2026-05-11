@@ -58,13 +58,23 @@ class RagService:
         return None
 
     def _resolve_kb(self, db_session, kb_id: str = None) -> str:
-        """解析目标 KB ID：指定则用指定，否则自动选第一个活跃 KB"""
+        """解析目标 KB ID：指定则用指定，否则自动选第一个有数据的活跃 KB"""
         if kb_id:
             return kb_id
         if db_session:
             kbs = self.kb_service.list_kbs(db_session)
-            if kbs:
-                return kbs[0].kb_id
+            if not kbs:
+                return None
+            # 优先选有实际向量数据的 KB，避免选中空 Collection
+            for kb in kbs:
+                stats = self.kb_service.get_kb_stats(kb.kb_id)
+                if stats.get("chunk_count", 0) > 0 or stats.get("qa_count", 0) > 0:
+                    logger.info(f"[RAG] 自动选择有数据的 KB: {kb.name} ({kb.kb_id}), "
+                                f"chunks={stats['chunk_count']}, qa={stats['qa_count']}")
+                    return kb.kb_id
+            # 所有 KB 都为空，fallback 到第一个
+            logger.warning(f"[RAG] 所有 KB 均无数据，fallback 到第一个: {kbs[0].name} ({kbs[0].kb_id})")
+            return kbs[0].kb_id
         return None
 
     def _chunks_coll(self, kb_id: str) -> str:
@@ -312,9 +322,19 @@ class RagService:
         chunks_coll = self._chunks_coll(target_kb)
         qa_coll = self._qa_coll(target_kb)
 
+        kb_info = self._get_kb_info(db_session, target_kb)
+        kb_name = kb_info["name"] if kb_info else "未知"
+        milvus_collections = self.db.list_collections()
+        logger.info(f"[RAG] 查询 KB: {kb_name} ({target_kb}), "
+                    f"Milvus现有集合: {milvus_collections}, "
+                    f"目标 chunks_coll={chunks_coll}, qa_coll={qa_coll}")
+
         # 防御：Milvus 重启后 Collection 可能丢失，查询前确保存在
-        self.db.ensure_file_chunk_collection(chunks_coll, with_sparse=True)
-        self.db.ensure_qa_collection(qa_coll, with_sparse=True)
+        created_chunks = self.db.ensure_file_chunk_collection(chunks_coll, with_sparse=True)
+        created_qa = self.db.ensure_qa_collection(qa_coll, with_sparse=True)
+        if created_chunks or created_qa:
+            logger.warning(f"[RAG] Collection 缺失，已重建空集合 (chunks={created_chunks}, qa={created_qa}) — "
+                           f"Milvus 可能刚重启，原数据已丢失")
         self.db.ensure_hybrid_indexes(chunks_coll)
         self.db.ensure_hybrid_indexes(qa_coll)
 
@@ -336,6 +356,8 @@ class RagService:
         file_chunks = self.search_file_chunks(query=rewritten, collection_name=chunks_coll, limit=top_k_chunks)
         qa_pairs = self.search_qa_pairs(query=rewritten, collection_name=qa_coll, limit=top_k_qa)
 
+        logger.info(f"[RAG] 检索结果: chunks={len(file_chunks)}, qa_pairs={len(qa_pairs)}")
+
         # 重排序
         if enable_rerank:
             file_chunks, qa_pairs = self._apply_rerank(rewritten, file_chunks, qa_pairs, top_k_chunks, top_k_qa)
@@ -345,8 +367,7 @@ class RagService:
         if db_session and session_id:
             conv_history = self.memory_service.get_context_window(db_session, session_id)
 
-        # 构建 Prompt
-        kb_info = self._get_kb_info(db_session, target_kb)
+        # 构建 Prompt（kb_info 已在检索前获取）
         prompt = self.build_prompt(question, file_chunks, qa_pairs, kb_info, conv_history)
 
         # 系统 Prompt
@@ -436,9 +457,16 @@ class RagService:
         chunks_coll = self._chunks_coll(target_kb)
         qa_coll = self._qa_coll(target_kb)
 
+        kb_info = self._get_kb_info(db_session, target_kb)
+        kb_name = kb_info["name"] if kb_info else "未知"
+        logger.info(f"[RAG-hybrid] 查询 KB: {kb_name} ({target_kb}), "
+                    f"chunks_coll={chunks_coll}, qa_coll={qa_coll}")
+
         # 防御：Milvus 重启后 Collection 可能丢失，查询前确保存在
-        self.db.ensure_file_chunk_collection(chunks_coll, with_sparse=True)
-        self.db.ensure_qa_collection(qa_coll, with_sparse=True)
+        created_chunks = self.db.ensure_file_chunk_collection(chunks_coll, with_sparse=True)
+        created_qa = self.db.ensure_qa_collection(qa_coll, with_sparse=True)
+        if created_chunks or created_qa:
+            logger.warning(f"[RAG-hybrid] Collection 缺失，已重建空集合 (chunks={created_chunks}, qa={created_qa})")
         self.db.ensure_hybrid_indexes(chunks_coll)
         self.db.ensure_hybrid_indexes(qa_coll)
 
@@ -481,7 +509,7 @@ class RagService:
         if db_session and session_id:
             conv_history = self.memory_service.get_context_window(db_session, session_id)
 
-        kb_info = self._get_kb_info(db_session, target_kb)
+        # 构建 Prompt（kb_info 已在检索前获取）
         prompt = self.build_prompt(question, file_chunks, qa_pairs_results, kb_info, conv_history)
 
         if kb_info:

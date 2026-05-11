@@ -1,7 +1,7 @@
 """重排序服务 — DashScope gte-rerank"""
 import os
+import requests
 from typing import List, Dict, Any
-from openai import OpenAI
 from utils.logger import get_logger
 
 logger = get_logger(__name__)
@@ -14,13 +14,6 @@ class RerankService:
         self.api_key = api_key or os.getenv("DASHSCOPE_API_KEY")
         self.model = model
         self.base_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
-        self._client = None
-
-    @property
-    def client(self):
-        if self._client is None:
-            self._client = OpenAI(api_key=self.api_key, base_url=self.base_url)
-        return self._client
 
     def rerank(self, query: str, documents: List[str], top_n: int = 3) -> List[Dict[str, Any]]:
         """对候选文档重排序，返回 top_n 结果"""
@@ -32,8 +25,9 @@ class RerankService:
                     for i, doc in enumerate(documents[:top_n])]
 
         try:
-            response = self.client.post(
-                "/rerank",
+            response = requests.post(
+                f"{self.base_url}/rerank",
+                headers={"Authorization": f"Bearer {self.api_key}"},
                 json={
                     "model": self.model,
                     "input": {

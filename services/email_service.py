@@ -166,7 +166,7 @@ def send_red_flag_alert(
 {conversation_text}
 
 ----------------------------------------
-此邮件由林黛玉Agent心理健康预警系统自动发送
+此邮件由学生助手Agent心理健康预警系统自动发送
 请心理老师及时与学生取得联系
 ========================================
 """
@@ -219,7 +219,7 @@ def send_daily_suggestions(suggestions, summary_date: str) -> bool:
 {items_text}
 
 ========================================
-此邮件由林黛玉Agent校长信箱系统自动发送
+此邮件由学生助手Agent校长信箱系统自动发送
 ========================================
 """
     return send_email(cfg["admin_email"], subject, content)

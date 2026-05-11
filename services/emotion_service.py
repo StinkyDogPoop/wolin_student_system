@@ -255,19 +255,31 @@ class EmotionRecognizer:
                 return True
         return False
 
-    def get_emotion_response(self, emotion: EmotionType, intensity: str = "normal") -> str:
+    def get_emotion_response(self, emotion: EmotionType, intensity: str = "normal", persona_key: str = "lin_daiyu") -> str:
         """
-        根据情绪类型和强度获取林黛玉风格的共情回应模板
+        根据情绪类型、强度和角色获取共情回应模板
 
         Args:
             emotion: 情绪类型
             intensity: 强度级别 — "normal" / "elevated" / "severe"
+            persona_key: 角色标识
 
         Returns:
             共情话语
         """
-        # 红标词/严重级别使用更强的安抚
+        try:
+            from config.personas import get_persona
+            persona = get_persona(persona_key)
+        except Exception:
+            persona = None
+
+        emotion_key = emotion.value if hasattr(emotion, 'value') else str(emotion)
+
+        # severe 级别使用强安抚模板
         if intensity == "severe":
+            if persona and emotion_key in persona.emotion_severe:
+                return persona.emotion_severe[emotion_key]
+            # fallback
             severe_templates = {
                 EmotionType.焦虑: "我瞧你心神不宁，定是心中有事压着。世间烦恼虽多，却也并非无解。你且将心事说与我听，颦儿虽不能替你分忧，至少能听你说说。",
                 EmotionType.难过: "见你这般伤心，我心里也不好受的。人生在世，谁没个不如意的时候呢？你且莫要太过伤怀，身子要紧。",
@@ -281,8 +293,11 @@ class EmotionRecognizer:
             if emotion in severe_templates:
                 return severe_templates[emotion]
 
-        # elevated级别使用增强关怀模板
+        # elevated 级别使用增强关怀模板
         if intensity == "elevated":
+            if persona and emotion_key in persona.emotion_elevated:
+                return persona.emotion_elevated[emotion_key]
+            # fallback
             elevated_templates = {
                 EmotionType.焦虑: "我瞧你心事重重的，想必是遇到了难处。你且慢慢说，颦儿听着呢。",
                 EmotionType.难过: "看你这般难过，我心里也沉沉的。不如将心事说一说，说出来了，大约会好受些。",
@@ -293,7 +308,10 @@ class EmotionRecognizer:
             if emotion in elevated_templates:
                 return elevated_templates[emotion]
 
-        # 正常/轻度使用标准模板
+        # normal 强度使用标准模板
+        if persona and emotion_key in persona.emotion_empathy:
+            return persona.emotion_empathy[emotion_key]
+        # fallback
         templates = {
             EmotionType.焦虑: "想来这位同学心中定是烦躁不安的，",
             EmotionType.委屈: "听闻此言，我见你眉宇间颇有委屈之色，",
@@ -311,25 +329,35 @@ class EmotionRecognizer:
         }
         return templates.get(emotion, "")
 
-    def get_crisis_response(self) -> str:
+    def get_crisis_response(self, persona_key: str = "lin_daiyu") -> str:
         """获取危机干预引导回应（HIGH级红标词触发时使用）"""
-        return (
-            "听你这样说，我心里好生担忧。你莫要一个人扛着，"
-            "世间虽有万般不如意，却也有法子化解。"
-            "你若心中实在难受，不妨与信得过的老师谈谈，"
-            "或是去学校的心理咨询中心坐坐——那里的老师比我更懂得如何助你。"
-            "你可愿意与颦儿说说，究竟是什么事让你如此难过？"
-        )
+        try:
+            from config.personas import get_persona
+            persona = get_persona(persona_key)
+            return persona.crisis_response
+        except Exception:
+            return (
+                "听你这样说，我心里好生担忧。你莫要一个人扛着，"
+                "世间虽有万般不如意，却也有法子化解。"
+                "你若心中实在难受，不妨与信得过的老师谈谈，"
+                "或是去学校的心理咨询中心坐坐——那里的老师比我更懂得如何助你。"
+                "你可愿意与颦儿说说，究竟是什么事让你如此难过？"
+            )
 
-    def get_moderate_red_flag_response(self) -> str:
+    def get_moderate_red_flag_response(self, persona_key: str = "lin_daiyu") -> str:
         """获取中等风险红标词回应（MODERATE级触发时使用，强调寻求帮助但不自动发邮件）"""
-        return (
-            "听你这般言语，我心中着实不安。你莫要把心事都藏在心底，"
-            "这世间的苦楚，说出来了，便轻了几分。"
-            "你若愿意，可与颦儿细细道来；若觉得难以开口，"
-            "不妨去学校的心理咨询中心走一走，那里的老师比我更懂得如何开解人心。"
-            "你要记得，凡事总有转圜的余地，莫要一个人硬撑。"
-        )
+        try:
+            from config.personas import get_persona
+            persona = get_persona(persona_key)
+            return persona.moderate_red_flag_response
+        except Exception:
+            return (
+                "听你这般言语，我心中着实不安。你莫要把心事都藏在心底，"
+                "这世间的苦楚，说出来了，便轻了几分。"
+                "你若愿意，可与颦儿细细道来；若觉得难以开口，"
+                "不妨去学校的心理咨询中心走一走，那里的老师比我更懂得如何开解人心。"
+                "你要记得，凡事总有转圜的余地，莫要一个人硬撑。"
+            )
 
 
 # 全局实例
@@ -349,18 +377,19 @@ def recognize_emotion(text: str) -> Tuple[EmotionType, float, str, str]:
     return emotion_recognizer.recognize(text)
 
 
-def get_empathy_response(emotion: EmotionType, intensity: str = "normal") -> str:
+def get_empathy_response(emotion: EmotionType, intensity: str = "normal", persona_key: str = "lin_daiyu") -> str:
     """
     便捷函数：获取共情回应
 
     Args:
         emotion: 情绪类型
         intensity: 强度级别
+        persona_key: 角色标识
 
     Returns:
         共情话语
     """
-    return emotion_recognizer.get_emotion_response(emotion, intensity)
+    return emotion_recognizer.get_emotion_response(emotion, intensity, persona_key)
 
 
 def has_red_flag(text: str) -> bool:
@@ -373,12 +402,13 @@ def get_red_flag_tier(text: str) -> Optional[str]:
     return emotion_recognizer.get_red_flag_tier(text)
 
 
-def emotion_recognize_impl(user_input: str) -> dict:
+def emotion_recognize_impl(user_input: str, persona_key: str = "lin_daiyu") -> dict:
     """
     便捷函数：识别情绪并返回字典格式（供 Agent 和 service 层使用）
 
     Args:
         user_input: 用户输入文本
+        persona_key: 角色标识
 
     Returns:
         {"emotion": str, "empathy": str, "intensity": str,
@@ -389,13 +419,13 @@ def emotion_recognize_impl(user_input: str) -> dict:
     red_flag_tier = emotion_recognizer.get_red_flag_tier(user_input)
     has_rf = emotion_recognizer.has_red_flag(user_input)
 
-    empathy = emotion_recognizer.get_emotion_response(emotion_type, intensity)
+    empathy = emotion_recognizer.get_emotion_response(emotion_type, intensity, persona_key)
     if has_rf:
         # HIGH级红标词 → 危机干预回应
-        empathy = emotion_recognizer.get_crisis_response()
+        empathy = emotion_recognizer.get_crisis_response(persona_key)
     elif red_flag_tier == "MODERATE":
         # MODERATE级红标词 → 增强安抚+建议咨询
-        empathy = emotion_recognizer.get_moderate_red_flag_response()
+        empathy = emotion_recognizer.get_moderate_red_flag_response(persona_key)
 
     return {
         "emotion": emotion_type.value,

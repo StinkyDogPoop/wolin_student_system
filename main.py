@@ -68,31 +68,18 @@ X-API-Key: <your_api_key>
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 FRONTEND_DIR = os.path.join(BASE_DIR, 'Frontend')
 VUE_DIR = os.path.join(BASE_DIR, 'Frontend', 'vue')
+PNG_DIR = os.path.join(BASE_DIR, 'png')
+CHARTS_DIR = os.path.join(BASE_DIR, 'static', 'charts')
+os.makedirs(CHARTS_DIR, exist_ok=True)
 
 
-# ==================== 前端页面路由（传统版本） ====================
+# ==================== 旧版前端已弃用，重定向到 Vue 版本 ====================
 @app.get('/frontend', tags=['前端目录'])
-async def frontend_index():
-    """前端首页"""
-    return FileResponse(os.path.join(FRONTEND_DIR, 'index.html'))
-
-
 @app.get('/frontend/', tags=['前端目录'])
-async def frontend_index_slash():
-    """前端首页（带斜杠）"""
-    return FileResponse(os.path.join(FRONTEND_DIR, 'index.html'))
-
-
-@app.get('/frontend/css/{file_path:path}', tags=['前端目录'])
-async def frontend_css(file_path: str):
-    """前端CSS样式"""
-    return FileResponse(os.path.join(FRONTEND_DIR, 'css', file_path))
-
-
-@app.get('/frontend/js/{file_path:path}', tags=['前端目录'])
-async def frontend_js(file_path: str):
-    """前端JS脚本"""
-    return FileResponse(os.path.join(FRONTEND_DIR, 'js', file_path))
+async def frontend_redirect():
+    """旧版前端已弃用，重定向到 Vue 3 版本"""
+    from fastapi.responses import RedirectResponse
+    return RedirectResponse(url='/frontend/v2')
 
 
 # ==================== 前端页面路由（Vue 3 版本） ====================
@@ -114,11 +101,14 @@ async def frontend_vue_js(file_path: str):
     return FileResponse(os.path.join(VUE_DIR, 'js', file_path))
 
 
+# 挂载头像静态资源目录
+app.mount("/static/avatars", StaticFiles(directory=PNG_DIR), name="avatars")
+# 挂载图表静态资源目录
+app.mount("/static/charts", StaticFiles(directory=CHARTS_DIR), name="charts")
+
 # 更新白名单
 WHITE_LIST.extend([
-    '/frontend', '/frontend/', '/frontend/index.html',
-    '/frontend/css/style.css',
-    '/frontend/js/config.js', '/frontend/js/api.js', '/frontend/js/app.js',
+    '/frontend', '/frontend/',
     '/frontend/v2', '/frontend/v2/',
 ])
 
@@ -219,13 +209,12 @@ async def auth_middleware(request: Request, call_next):
 
     # 前端页面和静态资源白名单
     frontend_whitelist = [
-        '/frontend', '/frontend/', '/frontend/index.html',
-        '/frontend/css/', '/frontend/js/',
+        '/frontend', '/frontend/',
         '/frontend/v2', '/frontend/v2/', '/frontend/v2/js/',
     ]
     is_frontend = any(path.startswith(p) for p in frontend_whitelist)
 
-    if path in WHITE_LIST or path.startswith("/static/") or is_frontend:
+    if path in WHITE_LIST or path.startswith("/static/") or path.startswith("/api/files/download/") or is_frontend:
         return await call_next(request)
 
     # 其他路径放行，由路由层的认证依赖处理
@@ -272,6 +261,64 @@ def combined_auth(
     return CurrentUser(username=token_data.username, role=token_data.role)
 
 
+# ==================== 应用启动初始化 ====================
+@app.on_event("startup")
+async def startup_event():
+    """应用启动时执行的初始化任务"""
+    ensure_career_knowledge_base()
+    logger.info("[启动] 求职指导知识库初始化完成")
+
+
+def ensure_career_knowledge_base():
+    """确保求职指导知识库存在（MySQL记录 + Milvus集合）"""
+    from database import SessionLocal
+    from models.knowledge_base import KnowledgeBase
+    from repositories.vector_db import VectorDatabase
+
+    CAREER_KB_ID = "career_guidance"
+    CHUNKS_COLL = "kb_career_guidance_file_chunks"
+    QA_COLL = "kb_career_guidance_qa_pairs"
+
+    db = SessionLocal()
+    try:
+        existing = db.query(KnowledgeBase).filter(
+            KnowledgeBase.kb_id == CAREER_KB_ID
+        ).first()
+
+        if not existing:
+            # 1. 创建 MySQL 记录（使用固定 kb_id）
+            kb = KnowledgeBase(
+                kb_id=CAREER_KB_ID,
+                name="求职指导",
+                domain="职业发展",
+                description="简历优化、面试技巧、STAR法则、行业面试题库等求职相关资料",
+                chunk_size=1200,
+                chunk_overlap=120,
+                chunk_method="recursive",
+                enable_hybrid=1,
+                created_by="system",
+            )
+            db.add(kb)
+            db.commit()
+            db.refresh(kb)
+
+            # 2. 创建 Milvus 集合并加载到内存
+            vdb = VectorDatabase()
+            vdb.create_file_chunk_collection(CHUNKS_COLL, with_sparse=True)
+            vdb.create_qa_collection(QA_COLL, with_sparse=True)
+            vdb.load_collection(CHUNKS_COLL)
+            vdb.load_collection(QA_COLL)
+
+            logger.info(f"[求职KB] 求职指导知识库创建成功: kb_id={CAREER_KB_ID}")
+        else:
+            logger.info("[求职KB] 求职指导知识库已存在，跳过创建")
+    except Exception as e:
+        db.rollback()
+        logger.error(f"[求职KB] 知识库初始化失败: {e}")
+    finally:
+        db.close()
+
+
 # ==================== 路由注册 ====================
 # 登录/注册路由：不需要认证（由中间件白名单控制）
 app.include_router(login_controller.login_router, prefix='/login', tags=['登入模块'])
@@ -287,7 +334,7 @@ app.include_router(statistics_controller.statistics_router, prefix='/statistics'
 app.include_router(ai_controller.ai_router, prefix='/ai', tags=["AI问答模块"])
 app.include_router(ai_sql_router, prefix='/ai', tags=["AI问答模块"])
 app.include_router(ai_rag_controller.rag_router, prefix='/ai', tags=["AI问答模块"])
-app.include_router(lin_daiyu_controller.lin_daiyu_router, prefix='/ai', tags=["林黛玉Agent模块"])
+app.include_router(lin_daiyu_controller.lin_daiyu_router, prefix='/ai', tags=["学生助手Agent模块"])
 app.include_router(teaching_controller.teaching_router, prefix='/ai', tags=["教学助手模块"])
 app.include_router(rag_kb_controller.rag_kb_router, prefix='/ai', tags=["知识库管理模块"])
 app.include_router(file_controller.file_router, tags=["文件管理模块"])

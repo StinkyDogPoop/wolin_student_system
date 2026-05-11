@@ -1,5 +1,6 @@
 from repositories.login_repository import (
-    get_user_by_username, check_teacher_identity, create_user,
+    get_user_by_username, check_teacher_identity, check_student_identity,
+    get_student_by_id, create_user,
     is_account_locked, increment_failed_attempts, reset_failed_attempts
 )
 from dtos.login import verify_password, get_password_hash
@@ -57,7 +58,7 @@ def user_login(db, username, password):
 
 
 def user_register(db, user):
-    """用户注册：验证教师身份 + 用户名唯一性 + 密码加密存储"""
+    """用户注册：验证教师/学生身份 + 用户名唯一性 + 密码加密存储"""
     hashed_pwd = get_password_hash(user.password)
     try:
         # 验证用户名唯一性
@@ -67,17 +68,34 @@ def user_register(db, user):
 
         # 验证教师身份（name + phone 匹配）
         teacher_db = check_teacher_identity(db, user.name, user.phone)
-        role = 'teacher' if teacher_db else 'student'
+        if teacher_db:
+            role = 'teacher'
+            stu_id = None
+        else:
+            role = 'student'
+            # 关联学生ID：优先使用用户显式提供的 stu_id，否则按姓名匹配
+            stu_id = None
+            if getattr(user, 'stu_id', None):
+                student = get_student_by_id(db, user.stu_id)
+                if student:
+                    stu_id = student.stu_id
+                else:
+                    return {'success': False, 'message': f'学生ID {user.stu_id} 不存在'}
+            else:
+                student = check_student_identity(db, user.name)
+                if student:
+                    stu_id = student.stu_id
 
         # 创建用户
-        new_user = create_user(db, user.username, hashed_pwd, user.name, user.phone, role)
+        new_user = create_user(db, user.username, hashed_pwd, user.name, user.phone, role, stu_id)
         return {
             'success': True,
             'user': {
                 'username': new_user.username,
                 'name': new_user.name,
                 'role': new_user.role,
-                'phone': new_user.phone
+                'phone': new_user.phone,
+                'stu_id': new_user.stu_id
             }
         }
     except Exception as e:

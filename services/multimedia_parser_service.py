@@ -350,21 +350,21 @@ class DocumentParser:
         try:
             from langchain_community.document_loaders import (
                 TextLoader,
-                PDFLoader,
+                PyPDFLoader,
                 UnstructuredWordDocumentLoader,
                 UnstructuredPowerPointLoader,
                 UnstructuredExcelLoader,
-                MarkdownLoader
+                UnstructuredMarkdownLoader
             )
             
             ext = os.path.splitext(file_path)[1].lower()
             content = ""
             
             # 根据文件类型选择加载器
-            if ext == '.txt' or ext == '.md':
-                loader = TextLoader(file_path) if ext == '.txt' else MarkdownLoader(file_path)
+            if ext in ('.txt', '.md'):
+                loader = TextLoader(file_path) if ext == '.txt' else UnstructuredMarkdownLoader(file_path)
             elif ext == '.pdf':
-                loader = PDFLoader(file_path)
+                loader = PyPDFLoader(file_path)
             elif ext in ['.doc', '.docx']:
                 loader = UnstructuredWordDocumentLoader(file_path)
             elif ext in ['.ppt', '.pptx']:

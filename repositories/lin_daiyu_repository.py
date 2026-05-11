@@ -21,14 +21,15 @@ class LinDaiyuRepository:
     def __init__(self, db: Session):
         self.db = db
 
-    def get_or_create_session(self, session_id: str, user_id: str) -> LinDaiyuSession:
+    def get_or_create_session(self, session_id: str, user_id: str, persona: str = "lin_daiyu") -> LinDaiyuSession:
         """
         获取或创建会话
-        
+
         Args:
             session_id: 会话ID
             user_id: 用户账号
-            
+            persona: 角色标识
+
         Returns:
             会话对象
         """
@@ -39,12 +40,13 @@ class LinDaiyuRepository:
         if not session:
             session = LinDaiyuSession(
                 session_id=session_id,
-                user_id=user_id
+                user_id=user_id,
+                persona=persona,
             )
             self.db.add(session)
             self.db.commit()
             self.db.refresh(session)
-            logger.info(f"创建新会话: {session_id}, 用户: {user_id}")
+            logger.info(f"创建新会话: {session_id}, 用户: {user_id}, 角色: {persona}")
 
         return session
 
