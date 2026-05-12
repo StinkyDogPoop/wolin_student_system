@@ -50,7 +50,7 @@ def create_analysis_tools(user_role: str = "student"):
             db.close()
             raise
 
-    @tool("智能分析", args_schema=AnalysisInput)
+    @tool("smart_analysis", args_schema=AnalysisInput)
     def intelligent_analysis_tool(analysis_type: str, class_id: int = None,
                                   exam_order: int = None, top_n: int = 10) -> str:
         """数据分析与图表生成工具。当用户想要统计分析、数据可视化、生成图表时必须调用此工具。

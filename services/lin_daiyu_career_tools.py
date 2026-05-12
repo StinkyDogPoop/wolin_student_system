@@ -32,7 +32,7 @@ def create_career_tools():
     from database import SessionLocal
     from models.kb_document import KBDocument
 
-    @tool("求职知识检索", args_schema=CareerKnowledgeInput)
+    @tool("career_knowledge_search", args_schema=CareerKnowledgeInput)
     def career_knowledge_search(query: str) -> str:
         """
         当需要获取简历优化、面试技巧、STAR法则、行业面试题库等求职相关专业知识时调用。

@@ -5273,3 +5273,15 @@ WHERE lin_daiyu_sessions.session_id = %(session_id_1)s AND lin_daiyu_sessions.us
 文档加载器未安装: `pypdf` package not found, please install it with `pip install pypdf`
 ========================================
 
+
+========================================
+时间: 2026-05-12 12:19:07
+模块: student_management.services.teaching_service
+级别: ERROR
+文件: teaching_service.py:1061
+函数: chat_with_intent
+-----------------------------------
+错误信息:
+[Teaching Agent] chat_with_intent 执行错误: Error code: 400 - {'error': {'message': "Invalid 'tools[0].function.name': string does not match pattern. Expected a string that matches the pattern '^[a-zA-Z0-9_-]+$'.", 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request_error'}}
+========================================
+

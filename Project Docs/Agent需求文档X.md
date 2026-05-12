@@ -293,19 +293,19 @@ Content-Type: multipart/form-data
 
 | 工具名 | 分类 | 功能描述 | 输入参数 |
 |--------|------|---------|---------|
-| `飞花令` | 才艺游戏 | 飞花令诗词游戏 | `char: str` |
-| `对联` | 才艺游戏 | 对联游戏（出上联→回下联+评价） | `upper: str` |
-| `作文点评` | 学习辅导 | 林黛玉风格作文点评 | `essay: str` |
-| `文学分析` | 学习辅导 | 文学作品情感+悲剧美学分析 | `title: str`, `focus: str` |
-| `情绪识别` | 心理辅助 | 手动触发情绪识别 | `user_input: str` |
-| `图像生成` | 创意生成 | 通义万相 wanx-v1 文生图 | `prompt: str` |
-| `求职知识检索` | 求职服务 | 从求职知识库检索简历规范/面试题库/STAR法则 | `query: str` |
-| `成绩波动预警` | 心理健康 | 检测学生成绩异常（不及格/下滑） | `stu_id: int`(可选) |
-| `行为异常检测` | 心理健康 | 检测多日未访问/深夜频繁使用 | 无 |
-| `发送心理预警邮件` | 心理健康 | HIGH级红标词时通知心理老师 | 无 |
-| `校长信箱` | 校园服务 | 提交意见建议（支持匿名） | `content: str`, `is_anonymous: bool` |
+| `flying_flower_game` | 才艺游戏 | 飞花令诗词游戏 | `char: str` |
+| `couplet_game` | 才艺游戏 | 对联游戏（出上联→回下联+评价） | `upper: str` |
+| `essay_critique` | 学习辅导 | 林黛玉风格作文点评 | `essay: str` |
+| `literature_analysis` | 学习辅导 | 文学作品情感+悲剧美学分析 | `title: str`, `focus: str` |
+| `emotion_recognition` | 心理辅助 | 手动触发情绪识别 | `user_input: str` |
+| `image_generation` | 创意生成 | 通义万相 wanx-v1 文生图 | `prompt: str` |
+| `career_knowledge_search` | 求职服务 | 从求职知识库检索简历规范/面试题库/STAR法则 | `query: str` |
+| `score_alert` | 心理健康 | 检测学生成绩异常（不及格/下滑） | `stu_id: int`(可选) |
+| `behavior_anomaly_detection` | 心理健康 | 检测多日未访问/深夜频繁使用 | 无 |
+| `send_red_flag_alert` | 心理健康 | HIGH级红标词时通知心理老师 | 无 |
+| `principal_mailbox` | 校园服务 | 提交意见建议（支持匿名） | `content: str`, `is_anonymous: bool` |
 
-另有 2 个工具已定义在代码中但 **当前未集成到 Agent**：`AI问数`（lin_daiyu_crud_tools.py）、`智能分析`（lin_daiyu_analysis_tools.py）。
+另有 2 个工具已定义在代码中但 **当前未集成到学生助手 Agent**：`ai_data_query`（lin_daiyu_crud_tools.py）、`smart_analysis`（lin_daiyu_analysis_tools.py）。
 
 #### 4.5.5 对话管理
 
@@ -734,16 +734,16 @@ Content-Type: multipart/form-data
 
 | 工具名 | 功能 | 输入参数 |
 |--------|------|---------|
-| `AI问数` | 自然语言跨表查询学生/成绩/班级/就业 | `question: str` |
-| `班级统计` | 6种统计分析：性别分布 / 班级平均分 / 成绩分布 / 薪资排名 / 年龄分布 / 班级人数 | `analysis_type`, `class_id`, `exam_order`, `top_n` |
-| `智能分析` | 数据分析 + 图表生成（饼图/柱状图/直方图） | `analysis_type`, `class_id`, `top_n` |
+| `ai_data_query` | 自然语言跨表查询学生/成绩/班级/就业 | `question: str` |
+| `class_stats` | 6种统计分析：性别分布 / 班级平均分 / 成绩分布 / 薪资排名 / 年龄分布 / 班级人数 | `analysis_type`, `class_id`, `exam_order`, `top_n` |
+| `smart_analysis` | 数据分析 + 图表生成（饼图/柱状图/直方图） | `analysis_type`, `class_id`, `top_n` |
 
 **内容生成类（2个）**：
 
 | 工具名 | 功能 | 资源类型 | 输出格式 |
 |--------|------|---------|---------|
-| `资源生成` | 教学资源生成 | 教案(lesson_plan) / PPT大纲(ppt_outline) / 课堂活动(classroom_activity) / 练习题(exercise_set) / 板书设计(board_design) / 互动游戏(interactive_game) | markdown(默认) / pptx / pdf / docx / xlsx / csv |
-| `行政辅助` | 行政文档生成 | 家长信(parent_letter) / 班级通知(class_notice) / 期末评语(final_evaluation) | markdown(默认) / docx / pdf |
+| `resource_generation` | 教学资源生成 | 教案(lesson_plan) / PPT大纲(ppt_outline) / 课堂活动(classroom_activity) / 练习题(exercise_set) / 板书设计(board_design) / 互动游戏(interactive_game) | markdown(默认) / pptx / pdf / docx / xlsx / csv |
+| `admin_document` | 行政文档生成 | 家长信(parent_letter) / 班级通知(class_notice) / 期末评语(final_evaluation) | markdown(默认) / docx / pdf |
 
 **output_format 使用规则（重要）**：
 - 用户说「生成PPT」→ 必须设 `output_format=pptx`
@@ -757,24 +757,24 @@ Content-Type: multipart/form-data
 
 | 工具名 | 功能 | 触发条件 |
 |--------|------|---------|
-| `批量导入学生` | 批量导入学生信息 | 老师上传 Excel/CSV 并确认 |
-| `批量导入成绩` | 批量导入考试成绩 | 老师上传 Excel/CSV 并确认 |
-| `批量导入就业` | 批量导入就业信息 | 老师上传 Excel/CSV 并确认 |
-| `批量导入教师` | 批量导入教师信息 | 老师上传 Excel/CSV 并确认 |
+| `batch_import_students` | 批量导入学生信息 | 老师上传 Excel/CSV 并确认 |
+| `batch_import_scores` | 批量导入考试成绩 | 老师上传 Excel/CSV 并确认 |
+| `batch_import_employment` | 批量导入就业信息 | 老师上传 Excel/CSV 并确认 |
+| `batch_import_teachers` | 批量导入教师信息 | 老师上传 Excel/CSV 并确认 |
 
 **批量操作类（3个）**：
 
 | 工具名 | 功能 | 安全约束 |
 |--------|------|---------|
-| `批量分配班级` | 批量将学生分配到指定班级 | 需先列出名单和目标班级，确认后执行 |
-| `批量删除学生` | 批量软删除学生 | **不可逆！**需先列出待删除项 → 二次确认 → 才可执行 |
-| `批量删除成绩` | 批量删除成绩记录 | **不可逆！**需先列出待删除项 → 二次确认 → 才可执行 |
+| `batch_assign_class` | 批量将学生分配到指定班级 | 需先列出名单和目标班级，确认后执行 |
+| `batch_delete_students` | 批量软删除学生 | **不可逆！**需先列出待删除项 → 二次确认 → 才可执行 |
+| `batch_delete_scores` | 批量删除成绩记录 | **不可逆！**需先列出待删除项 → 二次确认 → 才可执行 |
 
 **辅助工具（1个）**：
 
 | 工具名 | 功能 | 输入参数 |
 |--------|------|---------|
-| `模板下载` | 生成批量导入 Excel 模板 | `template_type`: student / teacher / score / employment |
+| `template_download` | 生成批量导入 Excel 模板 | `template_type`: student / teacher / score / employment |
 
 #### 6.5.3 请求路由与直接管道
 

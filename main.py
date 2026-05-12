@@ -11,6 +11,7 @@ from controllers import lin_daiyu_controller
 from controllers import teaching_controller
 from controllers import rag_kb_controller
 from controllers import file_controller
+from controllers import unified_chat_controller
 from services.ai.text2sql_router import ai_sql_router
 from fastapi import FastAPI, Depends, Request, Security
 from fastapi.responses import JSONResponse
@@ -336,6 +337,7 @@ app.include_router(ai_sql_router, prefix='/ai', tags=["AI问答模块"])
 app.include_router(ai_rag_controller.rag_router, prefix='/ai', tags=["AI问答模块"])
 app.include_router(lin_daiyu_controller.lin_daiyu_router, prefix='/ai', tags=["学生助手Agent模块"])
 app.include_router(teaching_controller.teaching_router, prefix='/ai', tags=["教学助手模块"])
+app.include_router(unified_chat_controller.unified_router, prefix='/ai', tags=["AI问答模块"])
 app.include_router(rag_kb_controller.rag_kb_router, prefix='/ai', tags=["知识库管理模块"])
 app.include_router(file_controller.file_router, tags=["文件管理模块"])
 

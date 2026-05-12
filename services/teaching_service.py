@@ -19,7 +19,7 @@ from config.teaching_config import TeachingConfig
 from utils.logger import get_logger
 logger = get_logger(__name__)
 
-RESOURCE_TOOL_NAMES = {'资源生成', '行政辅助'}
+RESOURCE_TOOL_NAMES = {'resource_generation', 'admin_document'}
 
 
 # ==================== 系统Prompt ====================
@@ -148,21 +148,31 @@ class TeachingService:
         self.summary_threshold = 10
         self._agent = None
 
-    def _create_agent(self):
-        """创建LangChain Agent（延迟初始化）"""
-        if self._agent is not None:
-            return self._agent
+    def _create_agent(self, tools_override=None, llm_override=None):
+        """创建LangChain Agent。
 
-        client, model_name = get_llm_client()
+        Args:
+            tools_override: 传入时使用此工具列表而非 self.tools，且不缓存 Agent
+            llm_override: 传入 (client, model_name) 时使用此 LLM，否则走 get_llm_client()
+        """
+        # tools_override 传入时不缓存（不同 intent 需要不同 agent）
+        if tools_override is None and self._agent is not None:
+            return self._agent
 
         from langchain_openai import ChatOpenAI
 
-        if model_name == "qwen-plus":
-            api_key = os.environ.get("DASHSCOPE_API_KEY")
-            base_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+        if llm_override is not None:
+            client, model_name = llm_override
+            api_key = client.api_key
+            base_url = str(client.base_url)
         else:
-            api_key = os.environ.get("DEEPSEEK_API_KEY")
-            base_url = "https://api.deepseek.com/v1"
+            client, model_name = get_llm_client()
+            if model_name == "qwen-plus":
+                api_key = os.environ.get("DASHSCOPE_API_KEY")
+                base_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+            else:
+                api_key = os.environ.get("DEEPSEEK_API_KEY")
+                base_url = "https://api.deepseek.com/v1"
 
         llm = ChatOpenAI(
             model=model_name,
@@ -172,17 +182,23 @@ class TeachingService:
             max_tokens=1600
         )
 
+        tools = tools_override if tools_override is not None else self.tools
+
         from langchain.agents import create_agent
         from middleware.agent_middleware import get_agent_middleware
-        self._agent = create_agent(
-            tools=self.tools,
+        agent = create_agent(
+            tools=tools,
             model=llm,
             system_prompt=SYSTEM_PROMPT,
             middleware=get_agent_middleware()
         )
 
-        logger.info(f"[Teaching Agent] Agent创建成功，使用模型: {model_name}")
-        return self._agent
+        # 仅全量工具时缓存
+        if tools_override is None:
+            self._agent = agent
+
+        logger.info(f"[Teaching Agent] Agent创建成功，使用模型: {model_name}，工具数: {len(tools)}")
+        return agent
 
     def _get_context(self, repo: TeachingRepository, session_id: str, user_id: str) -> List[dict]:
         """获取对话上下文"""
@@ -428,7 +444,7 @@ class TeachingService:
 
             if not text2sql_service.validate_sql(sql):
                 logger.warning(f"[Teaching Agent] 直接数据查询 - SQL验证失败")
-                return "抱歉，您的查询无法执行。请换一种方式描述需求，我会尽力帮您查询。", ["AI问数"], [], []
+                return "抱歉，您的查询无法执行。请换一种方式描述需求，我会尽力帮您查询。", ["ai_data_query"], [], []
 
             db_direct = SessionLocal()
             try:
@@ -440,12 +456,12 @@ class TeachingService:
             total = result.get('total', 0)
 
             if not data_list:
-                return f"我查询了数据库，但没有找到匹配的记录（共 0 条）。请确认查询条件是否正确，或者换一种方式描述您的需求。", ["AI问数"], [], []
+                return f"我查询了数据库，但没有找到匹配的记录（共 0 条）。请确认查询条件是否正确，或者换一种方式描述您的需求。", ["ai_data_query"], [], []
 
             logger.info(f"[Teaching Agent] 直接数据查询 - 返回 {total} 条记录")
         except Exception as e:
             logger.error(f"[Teaching Agent] 直接数据查询失败: {str(e)}")
-            return f"抱歉，查询数据库时遇到了问题：{str(e)}。请稍后重试或联系管理员。", ["AI问数"], [], []
+            return f"抱歉，查询数据库时遇到了问题：{str(e)}。请稍后重试或联系管理员。", ["ai_data_query"], [], []
 
         # Step 2: 用LLM将数据格式化为友好的自然语言回复
         data_json = json_module.dumps(data_list[:50], ensure_ascii=False, default=str)
@@ -470,11 +486,11 @@ class TeachingService:
                 max_tokens=2000
             )
             reply = response.choices[0].message.content.strip()
-            return reply, ["AI问数"], [], []
+            return reply, ["ai_data_query"], [], []
         except Exception as e:
             logger.error(f"[Teaching Agent] 直接数据查询LLM格式化失败: {str(e)}")
             # 降级：直接返回原始数据
-            return f"查询到 {total} 条记录：\n```json\n{data_json}\n```", ["AI问数"], [], []
+            return f"查询到 {total} 条记录：\n```json\n{data_json}\n```", ["ai_data_query"], [], []
 
     def _is_analysis_request(self, user_input: str) -> bool:
         """检测用户输入是否需要生成图表（调用智能分析工具）"""
@@ -566,7 +582,7 @@ class TeachingService:
             result = json_module.loads(result_json) if isinstance(result_json, str) else result_json
 
             if 'error' in result:
-                return f"分析未能完成：{result['error']}。请确认数据库中有相关数据。", ["智能分析"], [], []
+                return f"分析未能完成：{result['error']}。请确认数据库中有相关数据。", ["smart_analysis"], [], []
 
             analysis_data = result.get('analysis', {})
             image_url = result.get('image_url', '')
@@ -597,11 +613,11 @@ class TeachingService:
             if image_url:
                 images.append({"url": image_url, "prompt": chart_title})
 
-            return reply, ["智能分析"], [], images
+            return reply, ["smart_analysis"], [], images
 
         except Exception as e:
             logger.error(f"[Teaching Agent] 直接智能分析执行失败: {str(e)}")
-            return f"抱歉，执行分析时遇到了问题：{str(e)}。请稍后重试。", ["智能分析"], [], []
+            return f"抱歉，执行分析时遇到了问题：{str(e)}。请稍后重试。", ["smart_analysis"], [], []
 
     def _is_resource_request(self, user_input: str) -> bool:
         """检测用户输入是否需要生成可下载文件（仅当用户明确要求特定文件格式时）
@@ -662,7 +678,7 @@ class TeachingService:
 
         # 确定工具名
         admin_keywords = ['家长信', '通知', '评语']
-        tool_name = '行政辅助' if any(kw in user_input for kw in admin_keywords) else '资源生成'
+        tool_name = 'admin_document' if any(kw in user_input for kw in admin_keywords) else 'resource_generation'
 
         # 只有当用户明确要求特定文件格式时才生成文件
         if output_format != 'markdown':
@@ -747,7 +763,7 @@ class TeachingService:
             name = getattr(msg, 'name', None)
             content = getattr(msg, 'content', '')
             # 智能分析 ToolMessage
-            if msg_type == 'tool' and name == '智能分析' and content:
+            if msg_type == 'tool' and name == 'smart_analysis' and content:
                 extracted = self._parse_chart_url(content)
                 if extracted:
                     images.append(extracted)
@@ -911,6 +927,140 @@ class TeachingService:
 
             except Exception as e:
                 logger.error(f"[Teaching Agent] 执行错误: {str(e)}")
+                error_reply = "抱歉，处理您的请求时遇到了问题。请稍后重试，或换一种方式描述您的需求。"
+                return error_reply, [], [], []
+
+        finally:
+            db.close()
+
+    def chat_with_intent(self, user_input: str, user_id: str,
+                         session_id: Optional[str] = None,
+                         intent_result = None,
+                         tools: list = None,
+                         model_client = None) -> Tuple[str, List[str], List[dict], List[dict]]:
+        """
+        教学助手聊天接口 — 意图路由路径。
+
+        与 chat() 的区别：
+        - 不执行 _is_* / _direct_* 管道（意图已由上游分类器确定）
+        - 不注入"强制工具调用"SystemMessage（工具已由上游筛选）
+        - 使用传入的 tools 和 model_client 创建 Agent
+
+        Returns:
+            (回复内容, 使用的工具列表, 可下载文件列表, 图表图片列表)
+        """
+        session_id = session_id or f"teaching_{user_id}"
+        intent = intent_result.intent if intent_result else "chat"
+
+        # 敏感词检查
+        is_sensitive, reason = _check_sensitive_content(user_input)
+        if is_sensitive:
+            return "作为教学助手，我专注于教育领域的讨论。您提到的话题不在我的服务范围内，请问有什么教学方面的问题我可以帮您？", [], [], []
+
+        db = next(get_db())
+        try:
+            repo = TeachingRepository(db)
+
+            # 构建上下文
+            messages = self._get_context(repo, session_id, user_id)
+
+            from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
+            chat_messages = []
+
+            for msg in messages:
+                if msg["role"] == "system":
+                    chat_messages.append(SystemMessage(content=msg["content"]))
+                elif msg["role"] == "user":
+                    chat_messages.append(HumanMessage(content=msg["content"]))
+                elif msg["role"] == "assistant":
+                    chat_messages.append(AIMessage(content=msg["content"]))
+
+            chat_messages.append(HumanMessage(content=user_input))
+
+            # 用传入的 tools 和 model 创建 Agent
+            agent = self._create_agent(tools_override=tools, llm_override=model_client)
+            tool_names = [getattr(t, "name", "?") for t in (tools or [])]
+            logger.info(
+                f"[Teaching Agent] chat_with_intent intent={intent} "
+                f"tools={tool_names} messages={len(chat_messages)}"
+            )
+
+            try:
+                response = agent.invoke({"messages": chat_messages})
+
+                messages_list = None
+                if hasattr(response, 'messages'):
+                    messages_list = response.messages
+                elif isinstance(response, dict) and 'messages' in response:
+                    messages_list = response['messages']
+
+                full_reply = ""
+                tool_calls_used = self._extract_tool_calls(messages_list) if messages_list else []
+
+                if messages_list:
+                    for msg in messages_list:
+                        msg_type = getattr(msg, 'type', 'unknown')
+                        content = getattr(msg, 'content', None)
+
+                        if msg_type == 'ai' and content:
+                            if isinstance(content, str) and content.strip():
+                                full_reply = content
+                            elif isinstance(content, list):
+                                for item in content:
+                                    if isinstance(item, dict) and item.get("type") == "text":
+                                        full_reply = item.get("text", "")
+                else:
+                    if isinstance(response, dict):
+                        content = response.get('content')
+                        if isinstance(content, str) and content:
+                            full_reply = content
+
+                logger.info(
+                    f"[Teaching Agent] chat_with_intent 完成 "
+                    f"intent={intent} reply_len={len(full_reply)} "
+                    f"tool_calls={tool_calls_used}"
+                )
+
+                # 提取图表
+                chart_images = self._extract_chart_images(messages_list)
+
+                # 清理 ReAct 残留
+                full_reply = self._clean_response(full_reply)
+                if not full_reply.strip():
+                    full_reply = "抱歉，处理您的请求时出现了问题。请重新描述一下您的需求，我会尽力帮您。"
+
+                # 保存生成的文件
+                download_files = self._save_generated_files(
+                    full_reply, tool_calls_used, messages_list, user_id,
+                    user_input=user_input
+                )
+
+                # 保存消息
+                MAX_CONTENT_LENGTH = 8000
+                if len(full_reply) > MAX_CONTENT_LENGTH:
+                    full_reply = full_reply[:MAX_CONTENT_LENGTH] + "\n\n...（内容已截断）"
+
+                repo.add_message(session_id, user_id, "user", user_input)
+                repo.add_message(
+                    session_id, user_id, "assistant", full_reply,
+                    tool_calls=json_module.dumps(tool_calls_used, ensure_ascii=False) if tool_calls_used else None
+                )
+
+                # 检查摘要
+                msg_count = repo.get_message_count(session_id, user_id)
+                if msg_count > self.summary_threshold:
+                    self._generate_summary(repo, session_id, user_id)
+
+                # 标记模型成功
+                from middleware.model_router import intent_model_router
+                intent_model_router.mark_success(intent)
+
+                return full_reply, tool_calls_used, download_files, chart_images
+
+            except Exception as e:
+                logger.error(f"[Teaching Agent] chat_with_intent 执行错误: {str(e)}")
+                from middleware.model_router import intent_model_router
+                intent_model_router.mark_failure(intent)
                 error_reply = "抱歉，处理您的请求时遇到了问题。请稍后重试，或换一种方式描述您的需求。"
                 return error_reply, [], [], []
 

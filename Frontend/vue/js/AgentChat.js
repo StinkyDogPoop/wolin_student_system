@@ -19,7 +19,7 @@ const AgentChat = {
   name: 'AgentChat',
 
   template: `
-    <div class="agent-chat-root" :style="rootStyle" @mousedown="startRootDrag">
+    <div class="agent-chat-root" :style="rootStyle" :data-persona="currentAgent === 'lin' ? currentPersona : null" @mousedown="startRootDrag">
       <!-- ========== 悬浮球 FAB ========== -->
       <button
         class="agent-fab"
@@ -75,17 +75,22 @@ const AgentChat = {
           <!-- 求职快捷入口（仅学生助手） -->
           <div v-if="currentAgent === 'lin'" class="agent-quick-actions">
             <button class="agent-quick-btn" :class="{ active: careerMode === 'resume' }" @click="startResumeMode" title="简历诊断、逐字润色、对标JD优化">📄 简历优化</button>
-            <button class="agent-quick-btn" :class="{ active: careerMode === 'interview' }" @click="startInterviewMode" title="全真模拟面试、实时答题点评">🎯 模拟面试</button>
+            <div class="agent-mode-dropdown">
+              <button class="agent-quick-btn" :class="{ active: careerMode === 'interview' }" @click.stop="toggleInterviewMenu" title="全真模拟面试、实时答题点评">🎯 模拟面试</button>
+              <div class="agent-mode-menu" v-if="showInterviewMenu">
+                <div class="agent-mode-item" v-for="m in interviewModes" :key="m.key" @click.stop="startInterviewMode(m)">{{ m.label }}</div>
+              </div>
+            </div>
             <div class="agent-mode-dropdown" v-if="careerMode === 'interview'">
-              <button class="agent-quick-btn" @click="toggleModeMenu">🔄 {{ interviewModeLabel }}</button>
-              <div class="agent-mode-menu" v-if="showModeMenu">
-                <div class="agent-mode-item" v-for="m in interviewModes" :key="m.key" @click="switchInterviewMode(m)">{{ m.label }}</div>
+              <button class="agent-quick-btn" @click.stop="toggleChangeMenu">🔄 {{ interviewModeLabel }}</button>
+              <div class="agent-mode-menu" v-if="showChangeMenu">
+                <div class="agent-mode-item" v-for="m in interviewModes" :key="m.key" @click.stop="switchInterviewMode(m)">{{ m.label }}</div>
               </div>
             </div>
           </div>
 
           <!-- 消息列表 -->
-          <div class="agent-message-list" ref="msgList">
+          <div class="agent-message-list" ref="msgList" @click="closeMenus">
             <!-- 欢迎消息 -->
             <div class="agent-msg agent-msg-ai" v-if="currentMessages.length === 0">
               <div class="agent-msg-avatar">
@@ -177,7 +182,7 @@ const AgentChat = {
           </div>
 
           <!-- 输入区域 -->
-          <div class="agent-input-area">
+          <div class="agent-input-area" @click="closeMenus">
             <!-- 文件上传按钮 (学生助手 & 教学助手) -->
             <button v-if="currentAgentSupportsFiles" class="agent-upload-btn" @click="$refs.fileInput.click()" title="上传文件">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
@@ -263,7 +268,8 @@ const AgentChat = {
       // 求职模式状态
       careerMode: '',
       interviewMode: 'general',
-      showModeMenu: false,
+      showInterviewMenu: false,
+      showChangeMenu: false,
       interviewModes: [
         { key: 'general', label: '通用面' },
         { key: 'professional', label: '专业面' },
@@ -361,6 +367,7 @@ const AgentChat = {
     fabAvatar() {
       if (this.theme === 'pink') return '/static/avatars/粉色ai.png'
       if (this.theme === 'light') return '/static/avatars/蓝色ai.png'
+      if (this.theme === 'honglou') return '/static/avatars/红楼ai.jpg'
       return '/static/avatars/ai.png'
     },
 
@@ -590,9 +597,9 @@ const AgentChat = {
       const sess = this.sessions.lin
       let result
       if (this.uploadedFiles.length > 0) {
-        result = await LinDaiyuAPI.chatWithMedia(text || '请分析这个文件', this.uploadedFiles, sess.sessionId, this.currentPersona)
+        result = await UnifiedChatAPI.chatWithMedia(text || '请分析这个文件', this.uploadedFiles, 'lin', sess.sessionId, this.currentPersona)
       } else {
-        result = await LinDaiyuAPI.chat(text, sess.sessionId, this.currentPersona)
+        result = await UnifiedChatAPI.chat(text, 'lin', sess.sessionId, this.currentPersona)
       }
       return {
         content: result.content || '',
@@ -604,16 +611,16 @@ const AgentChat = {
     async callRAG(text) {
       const sess = this.sessions.rag
       const result = await RAGAPI.ask(text, {
-        sessionId: sess.sessionId,
         kbId: this.selectedKbId || null,
+        sessionId: sess.sessionId || null,
       })
       if (result.data && result.data.session_id) {
         sess.sessionId = result.data.session_id
         localStorage.setItem('rag_session_id', sess.sessionId)
       }
       return {
-        content: result.answer || result.data?.answer || '未检索到相关内容',
-        references: result.references || result.data?.references || [],
+        content: result.answer || '未检索到相关内容',
+        references: result.references || [],
       }
     },
 
@@ -621,9 +628,9 @@ const AgentChat = {
       const sess = this.sessions.teaching
       let result
       if (this.uploadedFiles.length > 0) {
-        result = await TeachingAPI.chatWithMedia(text || '请处理这个文件', this.uploadedFiles, sess.sessionId)
+        result = await UnifiedChatAPI.chatWithMedia(text || '请处理这个文件', this.uploadedFiles, 'teaching', sess.sessionId)
       } else {
-        result = await TeachingAPI.chat(text, sess.sessionId)
+        result = await UnifiedChatAPI.chat(text, 'teaching', sess.sessionId)
       }
       return {
         content: result.content || '',
@@ -738,24 +745,45 @@ const AgentChat = {
     // ---- 求职快捷入口 ----
 
     startResumeMode() {
+      this.showInterviewMenu = false
+      this.showChangeMenu = false
       this.careerMode = 'resume'
       this.draft = '简历优化'
       this.send()
     },
 
-    startInterviewMode() {
+    closeMenus() {
+      this.showInterviewMenu = false
+      this.showChangeMenu = false
+    },
+
+    toggleInterviewMenu() {
+      if (this.careerMode === 'interview') {
+        // Already in interview mode, show change menu instead
+        this.showInterviewMenu = false
+        this.showChangeMenu = !this.showChangeMenu
+        return
+      }
+      this.showChangeMenu = false
+      this.showInterviewMenu = !this.showInterviewMenu
+    },
+
+    startInterviewMode(m) {
+      this.interviewMode = m.key
       this.careerMode = 'interview'
-      this.draft = '模拟面试'
+      this.showInterviewMenu = false
+      this.draft = `开始模拟面试 - ${m.label}`
       this.send()
     },
 
-    toggleModeMenu() {
-      this.showModeMenu = !this.showModeMenu
+    toggleChangeMenu() {
+      this.showInterviewMenu = false
+      this.showChangeMenu = !this.showChangeMenu
     },
 
     switchInterviewMode(m) {
       this.interviewMode = m.key
-      this.showModeMenu = false
+      this.showChangeMenu = false
       this.draft = `切换到${m.label}模式`
       this.send()
     },

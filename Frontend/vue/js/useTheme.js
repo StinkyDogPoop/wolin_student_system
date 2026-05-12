@@ -1,30 +1,33 @@
 /**
  * useTheme.js — 多主题切换逻辑
  *
- * 支持的三种主题模式：
- *   - light  清爽白/灰配色（默认）
- *   - dark   深灰/黑配色，护眼科技风
- *   - pink   柔和粉/淡紫配色，温馨活泼
+ * 支持的主题模式：
+ *   - light    清爽白/灰配色（默认）
+ *   - dark     深灰/黑配色，护眼科技风
+ *   - pink     柔和粉/淡紫配色，温馨活泼
+ *   - honglou  红楼梦境，大观园古风主题（低饱和朱砂/米白/水墨灰）
  *
  * 原理：通过 document.documentElement.className 切换主题类名，
- *       所有主题色值通过 CSS 自定义属性（--color-*）定义在对应类名下，
+ *       所有主题色值通过 CSS 自定义属性（--c-*）定义在对应类名下，
  *       因此切换主题=切换根元素 class，无需刷新组件。
  */
 
 const THEME_KEY = 'wolin_theme'
 
-const themes = ['light', 'dark', 'pink']
+const themes = ['light', 'dark', 'pink', 'honglou']
 
 const themeLabels = {
   light: '亮色模式',
   dark: '黑色模式',
   pink: '粉色模式',
+  honglou: '红楼梦境',
 }
 
 const themeIcons = {
   light: 'sun',
   dark: 'moon',
   pink: 'heart',
+  honglou: 'flower',
 }
 
 function getSavedTheme() {

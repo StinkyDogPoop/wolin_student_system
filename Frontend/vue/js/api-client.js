@@ -567,7 +567,70 @@ const FileAPI = {
     }
 };
 
-// 暴露到全局（与 Vue 版本 CDN 模式兼容）
+// ── 统一 AI 聊天入口 ─────────────────────────────────────────
+// 内部自动按 agent_type + 意图分类路由到最合适的模型和工具集
+const UnifiedChatAPI = {
+    /**
+     * 统一聊天（替代分别调用 LinDaiyuAPI / TeachingAPI / RAGAPI）
+     * @param {string} message - 用户输入
+     * @param {string} agentType - "lin" | "teaching" | "rag"
+     * @param {string} [sessionId] - 会话 ID
+     * @param {string} [persona] - 角色标识（仅 agent_type=lin）
+     * @returns {Promise<object>} 响应格式按 agent_type 自适应
+     */
+    async chat(message, agentType = 'lin', sessionId = null, persona = null, kbId = null) {
+        const body = { message, agent_type: agentType };
+        if (sessionId) body.session_id = sessionId;
+        if (persona) body.persona = persona;
+        if (kbId) body.kb_id = kbId;
+
+        const response = await fetch('/ai/chat', {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${TokenManager.get()}`,
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(body),
+        });
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.message || data.detail || '请求失败');
+        }
+        return data;
+    },
+
+    /**
+     * 统一聊天 — 支持文件上传
+     * @param {string} message - 用户输入
+     * @param {File[]} files - 上传的文件列表
+     * @param {string} agentType - "lin" | "teaching" | "rag"
+     * @param {string} [sessionId] - 会话 ID
+     * @param {string} [persona] - 角色标识（仅 agent_type=lin）
+     * @returns {Promise<object>}
+     */
+    async chatWithMedia(message, files, agentType = 'lin', sessionId = null, persona = null, kbId = null) {
+        const formData = new FormData();
+        formData.append('message', message || '请分析这个文件');
+        formData.append('agent_type', agentType);
+        if (sessionId) formData.append('session_id', sessionId);
+        if (persona) formData.append('persona', persona);
+        if (kbId) formData.append('kb_id', kbId);
+        files.forEach(f => formData.append('files', f));
+
+        const response = await fetch('/ai/chat/media', {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${TokenManager.get()}` },
+            body: formData,
+        });
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.message || data.detail || '请求失败');
+        }
+        return data;
+    },
+};
+
+// ── 暴露到全局（与 Vue 版本 CDN 模式兼容）───────────────────
 window.TokenManager = TokenManager;
 window.API = API;
 window.AuthAPI = AuthAPI;
@@ -580,3 +643,4 @@ window.LinDaiyuAPI = LinDaiyuAPI;
 window.TeachingAPI = TeachingAPI;
 window.RAGAPI = RAGAPI;
 window.FileAPI = FileAPI;
+window.UnifiedChatAPI = UnifiedChatAPI;

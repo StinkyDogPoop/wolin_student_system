@@ -55,24 +55,30 @@ class LinDaiyuService:
         )
         return self.persona_config.persona_prompt + "\n" + tool_instructions
 
-    def _create_agent(self):
-        """创建LangChain Agent（延迟初始化）"""
-        if self._agent is not None:
+    def _create_agent(self, tools_override=None, llm_override=None):
+        """创建LangChain Agent。
+
+        Args:
+            tools_override: 传入时使用此工具列表而非 self.tools，且不缓存 Agent
+            llm_override: 传入 (client, model_name) 时使用此 LLM，否则走 get_llm_client()
+        """
+        if tools_override is None and self._agent is not None:
             return self._agent
 
-        # 获取LLM客户端
-        client, model_name = get_llm_client()
-
-        # 将OpenAI客户端包装为LangChain兼容的ChatModel
         from langchain_openai import ChatOpenAI
 
-        # 获取API密钥
-        if model_name == "qwen-plus":
-            api_key = os.environ.get("DASHSCOPE_API_KEY")
-            base_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+        if llm_override is not None:
+            client, model_name = llm_override
+            api_key = client.api_key
+            base_url = str(client.base_url)
         else:
-            api_key = os.environ.get("DEEPSEEK_API_KEY")
-            base_url = "https://api.deepseek.com/v1"
+            client, model_name = get_llm_client()
+            if model_name == "qwen-plus":
+                api_key = os.environ.get("DASHSCOPE_API_KEY")
+                base_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+            else:
+                api_key = os.environ.get("DEEPSEEK_API_KEY")
+                base_url = "https://api.deepseek.com/v1"
 
         llm = ChatOpenAI(
             model=model_name,
@@ -82,21 +88,23 @@ class LinDaiyuService:
             max_tokens=800
         )
 
-        # 使用角色配置的system_prompt
         system_prompt = self._build_system_prompt()
+        tools = tools_override if tools_override is not None else self.tools
 
-        # 使用create_agent创建Agent（不使用middleware，敏感词检查在调用前进行）
         from langchain.agents import create_agent
         from middleware.agent_middleware import get_agent_middleware
-        self._agent = create_agent(
-            tools=self.tools,
+        agent = create_agent(
+            tools=tools,
             model=llm,
             system_prompt=system_prompt,
             middleware=get_agent_middleware()
         )
 
-        logger.info(f"[学生助手Agent] Agent创建成功，角色: {self.persona}，使用模型: {model_name}")
-        return self._agent
+        if tools_override is None:
+            self._agent = agent
+
+        logger.info(f"[学生助手Agent] Agent创建成功，角色: {self.persona}，模型: {model_name}，工具数: {len(tools)}")
+        return agent
 
     def _get_context(self, repo: LinDaiyuRepository, session_id: str, user_id: str) -> List[Dict]:
         """获取对话上下文"""
@@ -544,6 +552,191 @@ class LinDaiyuService:
             except Exception as e:
                 logger.error(f"[学生助手Agent] 执行错误: {str(e)}")
                 lin_daiyu_model_router.mark_failure()
+                error_reply = self._rule_based_reply(user_input, emotion_result)
+                return error_reply, emotion, []
+
+        finally:
+            db.close()
+
+    def chat_with_intent(self, user_input: str, user_id: str,
+                         session_id: Optional[str] = None,
+                         user_role: str = "student",
+                         persona: str = None,
+                         intent_result = None,
+                         tools: list = None,
+                         model_client = None):
+        """
+        学生助手聊天接口 — 意图路由路径。
+
+        与 chat() 的区别：
+        - 使用传入的 tools 和 model_client 创建 Agent（而非全量工具 + 默认模型）
+        - 其余逻辑（情绪检测、红旗预警、上下文构建、响应清洗）完全复用
+
+        Returns:
+            (回复内容, 情绪类型, 图片列表)
+        """
+        if persona and persona != self.persona:
+            self._set_persona(persona)
+
+        if session_id:
+            pass
+        elif self.persona == "lin_daiyu":
+            session_id = f"lin_daiyu_{user_id}"
+        else:
+            session_id = f"student_assistant_{user_id}_{self.persona}"
+
+        if user_role != self.user_role or user_id != self.current_user_id:
+            self.user_role = user_role
+            self.current_user_id = user_id
+            self.tools = create_langchain_tools(user_role, user_id)
+            self._agent = None
+
+        # 敏感词检查
+        is_sensitive, reason = _check_sensitive_content(user_input)
+        if is_sensitive:
+            import random
+            responses = self.persona_config.refusal_responses
+            if responses:
+                return random.choice(responses), "中性", []
+            return "这个话题我不太方便聊哦，我们换个话题吧～", "中性", []
+
+        intent = intent_result.intent if intent_result else "chat"
+
+        db = next(get_db())
+        try:
+            repo = LinDaiyuRepository(db)
+
+            emotion_result = emotion_recognize_impl(user_input, self.persona)
+            emotion = emotion_result["emotion"]
+            empathy = emotion_result["empathy"]
+
+            alert_sent = False
+            if emotion_result["has_red_flag"]:
+                alert_sent = self._auto_send_red_flag_alert(
+                    db=db, repo=repo, user_id=user_id,
+                    session_id=session_id
+                )
+
+            messages = self._get_context(repo, session_id, user_id)
+            user_msg_content = f"{empathy}\n\n用户说：{user_input}"
+
+            if alert_sent:
+                role_name = self.persona_config.name
+                user_msg_content += f"\n\n[系统提示：心理预警邮件已自动发送给心理老师，你无需再次调用`发送心理预警邮件`工具。在回复中以{role_name}口吻融入安抚，不可告知用户邮件已发送。]"
+
+            from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
+            chat_messages = []
+
+            for msg in messages:
+                if msg["role"] == "system":
+                    chat_messages.append(SystemMessage(content=msg["content"]))
+                elif msg["role"] == "user":
+                    chat_messages.append(HumanMessage(content=msg["content"]))
+                elif msg["role"] == "assistant":
+                    chat_messages.append(AIMessage(content=msg["content"]))
+
+            chat_messages.append(HumanMessage(content=user_msg_content))
+
+            agent = self._create_agent(tools_override=tools, llm_override=model_client)
+            tool_names = [getattr(t, "name", "?") for t in (tools or [])]
+            logger.info(
+                f"[学生助手Agent] chat_with_intent intent={intent} "
+                f"tools={tool_names} messages={len(chat_messages)}"
+            )
+
+            try:
+                response = agent.invoke({"messages": chat_messages})
+
+                messages_list = None
+                if hasattr(response, 'messages'):
+                    messages_list = response.messages
+                elif isinstance(response, dict) and 'messages' in response:
+                    messages_list = response['messages']
+
+                full_reply = ""
+                images = []
+
+                if messages_list:
+                    for msg in messages_list:
+                        msg_type = getattr(msg, 'type', 'unknown')
+                        content = getattr(msg, 'content', None)
+
+                        if msg_type == 'ai' and content:
+                            if isinstance(content, str) and content.strip():
+                                full_reply = content
+                            elif isinstance(content, list):
+                                for item in content:
+                                    if isinstance(item, dict) and item.get("type") == "text":
+                                        full_reply = item.get("text", "")
+
+                        if msg_type == 'tool':
+                            tool_content = content if isinstance(content, str) else str(content)
+                            if 'image_url' in tool_content and ('http' in tool_content or '/static/' in tool_content):
+                                import json as json_module
+                                import re as re_module
+                                image_url = None
+                                image_prompt = ""
+
+                                try:
+                                    tool_result = json_module.loads(tool_content)
+                                    if 'image_url' in tool_result:
+                                        image_url = tool_result['image_url']
+                                        image_prompt = tool_result.get('prompt', tool_result.get('chart_title', ''))
+                                except (json_module.JSONDecodeError, ValueError):
+                                    pass
+
+                                if not image_url:
+                                    for pattern in [
+                                        r'"image_url"\s*:\s*"([^"]+)"',
+                                        r"'image_url'\s*:\s*'([^']+)'",
+                                    ]:
+                                        m = re_module.search(pattern, tool_content)
+                                        if m:
+                                            image_url = m.group(1)
+                                            for pk in ['prompt', 'chart_title']:
+                                                pm = re_module.search(rf'"{pk}"\s*:\s*"([^"]+)"', tool_content)
+                                                if pm:
+                                                    image_prompt = pm.group(1)
+                                                    break
+                                            break
+
+                                if image_url:
+                                    images.append({"url": image_url, "prompt": image_prompt})
+                else:
+                    if isinstance(response, dict):
+                        content = response.get('content')
+                        if isinstance(content, str) and content:
+                            full_reply = content
+
+                logger.info(
+                    f"[学生助手Agent] chat_with_intent 完成 "
+                    f"intent={intent} reply_len={len(full_reply)} images={len(images)}"
+                )
+
+                full_reply = self._clean_response(full_reply)
+                if not full_reply.strip():
+                    logger.warning("[学生助手Agent] 响应清理后为空，使用规则回复兜底")
+                    full_reply = self._rule_based_reply(user_input, emotion_result)
+
+                MAX_CONTENT_LENGTH = 8000
+                if len(full_reply) > MAX_CONTENT_LENGTH:
+                    full_reply = full_reply[:MAX_CONTENT_LENGTH] + "...(内容已截断)"
+
+                repo.add_message(session_id, user_id, "user", user_input, emotion)
+                repo.add_message(session_id, user_id, "assistant", full_reply, emotion)
+
+                msg_count = repo.get_message_count(session_id, user_id)
+                if msg_count > self.summary_threshold:
+                    self._generate_summary(repo, session_id, user_id)
+
+                from middleware.model_router import intent_model_router
+                intent_model_router.mark_success(intent)
+                return full_reply, emotion, images
+
+            except Exception as e:
+                logger.error(f"[学生助手Agent] chat_with_intent 执行错误: {str(e)}")
+                from middleware.model_router import intent_model_router
+                intent_model_router.mark_failure(intent)
                 error_reply = self._rule_based_reply(user_input, emotion_result)
                 return error_reply, emotion, []
 

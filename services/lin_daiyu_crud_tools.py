@@ -82,7 +82,7 @@ def create_crud_tools(user_role: str = "student", user_id: str = None):
             raise
 
     # ==================== AI智能问数（统一查询入口） ====================
-    @tool("AI问数", args_schema=AIQueryInput)
+    @tool("ai_data_query", args_schema=AIQueryInput)
     def ai_data_query_tool(question: str) -> str:
         """AI智能数据查询工具。支持用自然语言查询学生、成绩、班级、就业等信息。
 
@@ -121,7 +121,7 @@ def create_crud_tools(user_role: str = "student", user_id: str = None):
             db.close()
 
     # ==================== 成绩波动预警 ====================
-    @tool("成绩波动预警", args_schema=ScoreAlertInput)
+    @tool("score_alert", args_schema=ScoreAlertInput)
     def score_fluctuation_alert_tool(stu_id: int = None) -> str:
         """检测学生成绩是否存在异常波动（不及格或持续下滑），用于辅助判断学生的心理压力来源。
 
@@ -166,7 +166,7 @@ def create_crud_tools(user_role: str = "student", user_id: str = None):
             db.close()
 
     # ==================== 行为异常检测 ====================
-    @tool("行为异常检测", args_schema=BehaviorAnomalyInput)
+    @tool("behavior_anomaly_detection", args_schema=BehaviorAnomalyInput)
     def behavior_anomaly_tool() -> str:
         """检测用户是否存在行为异常（多日未访问、深夜频繁使用等），用于辅助判断学生心理状态。
 
@@ -200,7 +200,7 @@ def create_crud_tools(user_role: str = "student", user_id: str = None):
             db.close()
 
     # ==================== 心理预警邮件 ====================
-    @tool("发送心理预警邮件", args_schema=RedFlagAlertInput)
+    @tool("send_red_flag_alert", args_schema=RedFlagAlertInput)
     def send_red_flag_alert_tool() -> str:
         """发送心理危机预警邮件给心理老师。当检测到学生出现HIGH级红标词（直接自杀/自伤/告别言论）时必须主动调用。
 
@@ -338,7 +338,7 @@ def create_crud_tools(user_role: str = "student", user_id: str = None):
             db.close()
 
     # ==================== 校长信箱 ====================
-    @tool("校长信箱", args_schema=SuggestionInput)
+    @tool("principal_mailbox", args_schema=SuggestionInput)
     def submit_suggestion_tool(content: str, is_anonymous: bool = False) -> str:
         """提交意见建议到校长信箱。学生和老师均可使用，不限角色。
 

@@ -154,7 +154,7 @@ def create_langchain_tools(user_role: str = "student", user_id: str = None):
     """创建LangChain工具列表。user_role: teacher可写，student仅可读。user_id: 当前用户账号。"""
     from langchain_core.tools import tool
     
-    @tool("图像生成", args_schema=ImageGenerationInput)
+    @tool("image_generation", args_schema=ImageGenerationInput)
     def image_generation_tool(prompt: str) -> str:
         """
         当用户想要生成图片、画图或创作视觉作品时调用。
@@ -169,7 +169,7 @@ def create_langchain_tools(user_role: str = "student", user_id: str = None):
         result = image_generation_impl(prompt)
         return json.dumps(result, ensure_ascii=False)
     
-    @tool("飞花令", args_schema=FlyingFlowerInput)
+    @tool("flying_flower_game", args_schema=FlyingFlowerInput)
     def flying_flower_tool(char: str) -> str:
         """
         用于进行飞花令游戏。当用户想玩飞花令或需要以某个字为令说出诗句时调用。
@@ -178,7 +178,7 @@ def create_langchain_tools(user_role: str = "student", user_id: str = None):
         poem, source = _poetry_service.flying_flower(char)
         return json.dumps({"poem_line": poem, "source": source, "char": char}, ensure_ascii=False)
 
-    @tool("对联", args_schema=CoupletInput)
+    @tool("couplet_game", args_schema=CoupletInput)
     def couplet_tool(upper: str) -> str:
         """
         当用户想对对联或需要给出下联时调用。
@@ -187,7 +187,7 @@ def create_langchain_tools(user_role: str = "student", user_id: str = None):
         lower, comment = _poetry_service.generate_couplet(upper)
         return json.dumps({"lower": lower, "comment": comment}, ensure_ascii=False)
 
-    @tool("作文点评", args_schema=EssayCritiqueInput)
+    @tool("essay_critique", args_schema=EssayCritiqueInput)
     def essay_critique_tool(essay: str) -> str:
         """
         当用户想要点评作文、分析文采或寻求写作建议时调用。
@@ -196,7 +196,7 @@ def create_langchain_tools(user_role: str = "student", user_id: str = None):
         critique = _poetry_service.critique_essay(essay)
         return json.dumps({"critique": critique}, ensure_ascii=False)
 
-    @tool("文学分析", args_schema=LiteratureInput)
+    @tool("literature_analysis", args_schema=LiteratureInput)
     def literature_analysis_tool(title: str, focus: str = None) -> str:
         """
         当用户想分析文学作品、讨论书中人物或情节时调用。
@@ -205,7 +205,7 @@ def create_langchain_tools(user_role: str = "student", user_id: str = None):
         analysis = _poetry_service.analyze_literature(title, focus or "")
         return json.dumps({"analysis": analysis}, ensure_ascii=False)
 
-    @tool("情绪识别", args_schema=EmotionInput)
+    @tool("emotion_recognition", args_schema=EmotionInput)
     def emotion_recognize_tool(user_input: str) -> str:
         """
         当需要了解用户的情绪状态，以便更好地共情和回应时调用。
@@ -227,5 +227,5 @@ def create_langchain_tools(user_role: str = "student", user_id: str = None):
     all_tools.extend(career_tools)
     all_tools.extend(analysis_tools)
     # 集成 CRUD 工具：成绩波动预警 / 行为异常检测 / 发送心理预警邮件 / 校长信箱（排除 AI问数）
-    all_tools.extend([t for t in crud_tools if t.name != "AI问数"])
+    all_tools.extend([t for t in crud_tools if t.name != "ai_data_query"])
     return all_tools

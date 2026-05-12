@@ -334,7 +334,7 @@ def create_teaching_tools():
     from langchain_core.tools import tool
 
     # ==================== 1. AI问数 ====================
-    @tool("AI问数", args_schema=AIQueryInput)
+    @tool("ai_data_query", args_schema=AIQueryInput)
     def ai_data_query_tool(question: str) -> str:
         """AI智能数据查询工具。用自然语言查询学生、成绩、班级、就业等信息。
 
@@ -387,7 +387,7 @@ def create_teaching_tools():
             db.close()
 
     # ==================== 2. 班级统计 ====================
-    @tool("班级统计", args_schema=ClassStatsInput)
+    @tool("class_stats", args_schema=ClassStatsInput)
     def class_stats_tool(analysis_type: str, class_id: Optional[int] = None,
                          exam_order: Optional[int] = None, top_n: int = 10) -> str:
         """班级统计分析工具。支持性别分布、班级平均分、成绩分布、薪资排名、年龄分布、班级人数统计。
@@ -451,7 +451,7 @@ def create_teaching_tools():
             db.close()
 
     # ==================== 3. 资源生成 ====================
-    @tool("资源生成", args_schema=ResourceGenInput)
+    @tool("resource_generation", args_schema=ResourceGenInput)
     def resource_gen_tool(resource_type: str, topic: str,
                           grade_level: Optional[str] = None,
                           focus: Optional[str] = None,
@@ -506,7 +506,7 @@ def create_teaching_tools():
         }, ensure_ascii=False)
 
     # ==================== 4. 行政辅助 ====================
-    @tool("行政辅助", args_schema=AdminDocInput)
+    @tool("admin_document", args_schema=AdminDocInput)
     def admin_doc_tool(doc_type: str, context_info: str,
                        additional_notes: Optional[str] = None,
                        output_format: str = "markdown") -> str:
@@ -553,7 +553,7 @@ def create_teaching_tools():
         }, ensure_ascii=False)
 
     # ==================== 5. 智能分析 ====================
-    @tool("智能分析", args_schema=AnalysisInput)
+    @tool("smart_analysis", args_schema=AnalysisInput)
     def intelligent_analysis_tool(analysis_type: str, class_id: int = None,
                                   exam_order: int = None, top_n: int = 10) -> str:
         """数据分析与图表生成工具。当用户想要统计分析、数据可视化、生成图表时必须调用此工具。
@@ -816,7 +816,7 @@ def create_teaching_tools():
         }, ensure_ascii=False)
 
     # ==================== 6. 批量导入学生 ====================
-    @tool("批量导入学生", args_schema=BatchStudentInput)
+    @tool("batch_import_students", args_schema=BatchStudentInput)
     def batch_import_students_tool(students: str) -> str:
         """批量导入学生信息到数据库。
 
@@ -899,7 +899,7 @@ def create_teaching_tools():
             db.close()
 
     # ==================== 7. 批量导入成绩 ====================
-    @tool("批量导入成绩", args_schema=BatchScoreInput)
+    @tool("batch_import_scores", args_schema=BatchScoreInput)
     def batch_import_scores_tool(scores: str) -> str:
         """批量导入考试成绩到数据库。
 
@@ -974,7 +974,7 @@ def create_teaching_tools():
             db.close()
 
     # ==================== 8. 批量导入就业 ====================
-    @tool("批量导入就业", args_schema=BatchEmploymentInput)
+    @tool("batch_import_employment", args_schema=BatchEmploymentInput)
     def batch_import_employment_tool(employment: str) -> str:
         """批量导入就业信息到数据库。
 
@@ -1057,7 +1057,7 @@ def create_teaching_tools():
             db.close()
 
     # ==================== 9. 批量导入教师 ====================
-    @tool("批量导入教师", args_schema=BatchTeacherInput)
+    @tool("batch_import_teachers", args_schema=BatchTeacherInput)
     def batch_import_teachers_tool(teachers: str) -> str:
         """批量导入教师信息到数据库。
 
@@ -1134,7 +1134,7 @@ def create_teaching_tools():
             db.close()
 
     # ==================== 10. 批量分配班级 ====================
-    @tool("批量分配班级", args_schema=BatchAssignClassInput)
+    @tool("batch_assign_class", args_schema=BatchAssignClassInput)
     def batch_assign_class_tool(stu_ids: str, class_id: int) -> str:
         """将多名学生批量分配到指定班级。
 
@@ -1180,7 +1180,7 @@ def create_teaching_tools():
             db.close()
 
     # ==================== 11. 批量删除学生 ====================
-    @tool("批量删除学生", args_schema=BatchDeleteStudentsInput)
+    @tool("batch_delete_students", args_schema=BatchDeleteStudentsInput)
     def batch_delete_students_tool(stu_ids: str) -> str:
         """批量软删除学生（不会真正删除数据，仅标记为已删除）。
 
@@ -1226,7 +1226,7 @@ def create_teaching_tools():
             db.close()
 
     # ==================== 12. 批量删除成绩 ====================
-    @tool("批量删除成绩", args_schema=BatchDeleteScoresInput)
+    @tool("batch_delete_scores", args_schema=BatchDeleteScoresInput)
     def batch_delete_scores_tool(score_ids: str = "[]", exam_order: int = None) -> str:
         """批量删除成绩记录。
 
@@ -1281,7 +1281,7 @@ def create_teaching_tools():
             db.close()
 
     # ==================== 13. 模板下载 ====================
-    @tool("模板下载", args_schema=TemplateDownloadInput)
+    @tool("template_download", args_schema=TemplateDownloadInput)
     def template_download_tool(template_type: str) -> str:
         """生成并返回批量导入模板的下载链接。老师下载填写后通过上传Excel即可批量导入数据。
 
