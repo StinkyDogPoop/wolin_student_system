@@ -32,7 +32,7 @@ TOOL_MAP_LIN: dict[str, list[str]] = {
 # ── Teaching 意图 → 工具名映射 ──────────────────────────────────
 TOOL_MAP_TEACHING: dict[str, list[str]] = {
     "data_query": [
-        "ai_data_query", "class_stats",
+        "ai_data_query",
     ],
     "analysis": [
         "smart_analysis",
@@ -45,8 +45,7 @@ TOOL_MAP_TEACHING: dict[str, list[str]] = {
         "batch_assign_class", "batch_delete_students", "batch_delete_scores", "template_download",
     ],
     "chat": [
-        # 教学助手的闲聊：给一组轻量工具做兜底
-        "ai_data_query", "class_stats", "resource_generation",
+        "ai_data_query", "resource_generation",
     ],
 }
 

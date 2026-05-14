@@ -186,18 +186,24 @@ async def download_file(
 ):
     """
     下载文件
-    
+
     Args:
         file_id: 文件ID
     """
+    # 优先查找用户目录，再查找 system 公共目录
     file_path = file_storage_service.get_file_path(
         file_id=file_id,
         user_id=current_user.username
     )
-    
+    if not file_path:
+        file_path = file_storage_service.get_file_path(
+            file_id=file_id,
+            user_id="system"
+        )
+
     if not file_path or not os.path.exists(file_path):
         raise HTTPException(status_code=404, detail="文件不存在")
-    
+
     return FileResponse(
         path=file_path,
         filename=os.path.basename(file_path)

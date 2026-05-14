@@ -99,7 +99,7 @@ async def unified_chat_media(
     """
     统一 AI 对话入口 — 支持文件上传。
 
-    文件解析后拼入消息文本，然后走与纯文本相同的意图路由管道。
+    文件解析后拼入消息文本，然后走与纯文本相同的意图分类 → 工具筛选 → 模型路由 → Agent 执行流程。
     """
     user_id = current_user.username
     user_role = getattr(current_user, "role", "student")

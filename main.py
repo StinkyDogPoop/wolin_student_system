@@ -282,12 +282,12 @@ def ensure_career_knowledge_base():
 
     db = SessionLocal()
     try:
+        # 1. 确保 MySQL 记录存在
         existing = db.query(KnowledgeBase).filter(
             KnowledgeBase.kb_id == CAREER_KB_ID
         ).first()
 
         if not existing:
-            # 1. 创建 MySQL 记录（使用固定 kb_id）
             kb = KnowledgeBase(
                 kb_id=CAREER_KB_ID,
                 name="求职指导",
@@ -302,22 +302,23 @@ def ensure_career_knowledge_base():
             db.add(kb)
             db.commit()
             db.refresh(kb)
-
-            # 2. 创建 Milvus 集合并加载到内存
-            vdb = VectorDatabase()
-            vdb.create_file_chunk_collection(CHUNKS_COLL, with_sparse=True)
-            vdb.create_qa_collection(QA_COLL, with_sparse=True)
-            vdb.load_collection(CHUNKS_COLL)
-            vdb.load_collection(QA_COLL)
-
-            logger.info(f"[求职KB] 求职指导知识库创建成功: kb_id={CAREER_KB_ID}")
-        else:
-            logger.info("[求职KB] 求职指导知识库已存在，跳过创建")
+            logger.info(f"[求职KB] MySQL记录创建成功: kb_id={CAREER_KB_ID}")
     except Exception as e:
         db.rollback()
-        logger.error(f"[求职KB] 知识库初始化失败: {e}")
+        logger.error(f"[求职KB] MySQL初始化失败: {e}")
     finally:
         db.close()
+
+    # 2. 确保 Milvus 集合与索引存在（独立于MySQL，兼容新建/重建Milvus的场景）
+    try:
+        vdb = VectorDatabase()
+        vdb.ensure_file_chunk_collection(CHUNKS_COLL, with_sparse=True)
+        vdb.ensure_qa_collection(QA_COLL, with_sparse=True)
+        vdb.ensure_hybrid_indexes(CHUNKS_COLL)
+        vdb.ensure_hybrid_indexes(QA_COLL)
+        logger.info(f"[求职KB] Milvus集合与索引就绪: {CHUNKS_COLL}, {QA_COLL}")
+    except Exception as e:
+        logger.error(f"[求职KB] Milvus初始化失败: {e}")
 
 
 # ==================== 路由注册 ====================

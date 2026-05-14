@@ -16,7 +16,7 @@ logger = get_logger(__name__)
 
 
 class UnifiedChatService:
-    """统一聊天服务 — 编排意图路由管道。"""
+    """统一聊天服务 — 编排意图分类 → 工具筛选 → 模型路由 → Agent 执行流程。"""
 
     def chat(
         self,
@@ -121,6 +121,17 @@ class UnifiedChatService:
         tools = filter_tools(all_tools, intent, agent_type="teaching")
 
         service = TeachingService()
+
+        # 检测用户是否要求重新生成图表
+        extra_msg = None
+        regen_keywords = ['重新生成', '重新画', '再画', '重新做', '再来', '换一张', '再生成', '重新分析']
+        if any(kw in message for kw in regen_keywords):
+            extra_msg = (
+                "🔴 系统提醒：用户要求重新生成图表。你必须再次调用工具生成全新的图表，"
+                "绝对不能使用对话历史中已有的图表 URL 或数据来糊弄用户！"
+                "每次调用工具都会创建全新的图表文件。"
+            )
+
         reply, tool_calls, download_files, images = service.chat_with_intent(
             user_input=message,
             user_id=user_id,
@@ -128,6 +139,7 @@ class UnifiedChatService:
             intent_result=intent_result,
             tools=tools,
             model_client=model_client,
+            extra_system_message=extra_msg,
         )
 
         return {
@@ -190,7 +202,7 @@ class UnifiedChatService:
         """
         统一聊天入口 — 支持文件上传。
 
-        流程：解析文件 → 提取文本拼入 message → 意图路由管道 → Agent 执行。
+        流程：解析文件 → 提取文本拼入 message → 意图分类 → 工具筛选 → 模型路由 → Agent 执行。
         意图分类/模型路由/工具筛选与纯文本完全复用。
         """
         if not uploaded_files:
@@ -261,7 +273,7 @@ class UnifiedChatService:
         enhanced_message = "\n".join(enhanced_parts)
         logger.info(f"[UnifiedChat] media 解析完成，{len(uploaded_files)} 个文件 → 增强输入 {len(enhanced_message)} 字")
 
-        # 复用纯文本管道
+        # 复用纯文本的意图分类 → 工具筛选 → 模型路由 → Agent 执行流程
         result = self.chat(
             message=enhanced_message, user_id=user_id, agent_type=agent_type,
             session_id=session_id, persona=persona, user_role=user_role,

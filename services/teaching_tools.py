@@ -19,15 +19,8 @@ logger = get_logger(__name__)
 
 class AIQueryInput(BaseModel):
     """AI智能问数。用自然语言查询学生/成绩/班级/就业等信息。"""
-    question: str = Field(description="自然语言查询问题，如：查询3班所有学生、成绩大于85的学生名单、在腾讯工作的学生等")
+    question: str = Field(description="自然语言查询问题，如：查询3班所有学生、成绩大于85的学生名单、在腾讯工作的学生、查询3班所有学生的成绩、查询5班所有学生的薪资等")
 
-
-class ClassStatsInput(BaseModel):
-    """班级统计分析。支持多种分析类型，返回数据+图表。"""
-    analysis_type: str = Field(description="分析类型：gender_distribution(性别分布) / class_score_avg(班级平均分) / score_distribution(成绩分布) / salary_ranking(薪资排名) / age_distribution(年龄分布) / class_student_count(班级人数)")
-    class_id: Optional[int] = Field(default=None, description="班级ID，不填则分析所有班级")
-    exam_order: Optional[int] = Field(default=None, description="考试次序，仅成绩相关分析需要")
-    top_n: int = Field(default=10, description="返回前N条（排名类分析使用）")
 
 
 class ResourceGenInput(BaseModel):
@@ -342,7 +335,7 @@ def create_teaching_tools():
         - 查学生：查询3班所有学生、找姓张的同学、计算机专业的男生、学生人数
         - 查成绩：张三考了多少分、第一次考试成绩、分数段
         - 查班级：有哪些班级、3班怎么样、班级人数
-        - 查就业：在腾讯工作的、薪资高于10000的、就业率
+        - 查就业：在腾讯工作的、薪资高于10000的、就业率、查询3班的学生薪资
         - 查教师：有哪些老师、班主任是谁
         """
         db = _get_db()
@@ -386,71 +379,7 @@ def create_teaching_tools():
         finally:
             db.close()
 
-    # ==================== 2. 班级统计 ====================
-    @tool("class_stats", args_schema=ClassStatsInput)
-    def class_stats_tool(analysis_type: str, class_id: Optional[int] = None,
-                         exam_order: Optional[int] = None, top_n: int = 10) -> str:
-        """班级统计分析工具。支持性别分布、班级平均分、成绩分布、薪资排名、年龄分布、班级人数统计。
-
-        触发场景（以下任一情况必须先调用此工具，不可直接回答）：
-        - 各班级的平均分对比
-        - 查看班级性别比例
-        - 成绩分数段分布
-        - 哪个班级人数最多、各班人数统计
-        """
-        db = _get_db()
-        try:
-            from services.text2sql_service import text2sql_service
-
-            analysis_prompts = {
-                "gender_distribution": "查询每个班级的男生和女生人数",
-                "class_score_avg": f"查询{'所有班级' if class_id is None else f'班级{class_id}'}的第{exam_order or 1}次考试平均分",
-                "score_distribution": f"查询{'所有班级' if class_id is None else f'班级{class_id}'}的第{exam_order or 1}次考试成绩分数分布",
-                "salary_ranking": f"查询就业薪资排名前{top_n}的学生，按薪资降序",
-                "age_distribution": "查询各年龄段学生人数分布",
-                "class_student_count": "查询每个班级的学生人数，按人数降序排列"
-            }
-
-            question = analysis_prompts.get(analysis_type, analysis_type)
-            sql = text2sql_service.generate_sql(question)
-
-            if not text2sql_service.validate_sql(sql):
-                return json.dumps({
-                    "code": 400,
-                    "instruction": "SQL安全验证未通过。请如实告知用户：统计无法执行。绝对不可编造统计数据替代。",
-                    "data": None
-                }, ensure_ascii=False)
-
-            result = text2sql_service.execute_query(db, sql)
-            data_list = result.get('data', [])
-            total = result.get('total', 0)
-
-            if not data_list:
-                return json.dumps({
-                    "code": 200,
-                    "instruction": "查询成功，但数据库中没有匹配的数据。请如实告知用户：未查询到相关统计数据。绝对不可编造数据！",
-                    "data": result,
-                    "count": 0
-                }, ensure_ascii=False)
-
-            return json.dumps(_orm_to_json({
-                "code": 200,
-                "instruction": f"查询成功，共返回 {total} 条记录。请基于以下真实数据进行分析和呈现，用友好清晰的格式展示。不可编造、修改或添加任何不存在于数据中的信息。",
-                "analysis_type": analysis_type,
-                "data": result,
-                "count": total
-            }), ensure_ascii=False)
-        except Exception as e:
-            logger.error(f"[Teaching] 班级统计失败: {str(e)}")
-            return json.dumps({
-                "code": 400,
-                "instruction": f"统计执行失败: {str(e)}。请如实告知用户查询出错。绝对不可编造任何统计数据来替代！",
-                "data": None
-            }, ensure_ascii=False)
-        finally:
-            db.close()
-
-    # ==================== 3. 资源生成 ====================
+    # ==================== 2. 资源生成 ====================
     @tool("resource_generation", args_schema=ResourceGenInput)
     def resource_gen_tool(resource_type: str, topic: str,
                           grade_level: Optional[str] = None,
@@ -559,6 +488,8 @@ def create_teaching_tools():
         """数据分析与图表生成工具。当用户想要统计分析、数据可视化、生成图表时必须调用此工具。
 
         触发词：分析、统计、图表、比例、分布、排名、对比、平均、饼图、柱状图、直方图
+
+        **重要**：每次调用都会查询最新数据并生成全新的图表文件。即使用户说"重新生成""再画一张"，你也必须再次调用本工具，绝不可复用历史图表！
 
         常见自然语言 → 参数映射：
         - [3班男生多还是女生多][男女比例] → analysis_type=gender_distribution, class_id=3
@@ -706,24 +637,27 @@ def create_teaching_tools():
     def _analyze_salary_ranking(db, top_n, class_id) -> str:
         from services.chart_service import generate_bar_chart
 
-        question = "查询就业信息，包括学生姓名、薪资、公司名称、班级名称（通过stu_id关联student表，class_id关联class_info表），按薪资从高到低排序，排除薪资为空的记录"
+        scope = f"班级{class_id}" if class_id else "全校"
+        question = (
+            f"查询{class_id}班所有学生的就业信息，包括学生姓名、薪资、公司名称、班级名称"
+            if class_id else
+            "查询所有就业信息，包括学生姓名、薪资、公司名称、班级名称（通过stu_id关联student表，class_id关联class_info表），按薪资从高到低排序，排除薪资为空的记录"
+        )
         data = _query_via_text2sql(db, question)
 
         if not data:
-            return json.dumps({"error": "未找到就业数据"}, ensure_ascii=False)
+            return json.dumps({"error": f"未找到{scope}的就业数据"}, ensure_ascii=False)
 
         valid = [d for d in data if d.get('salary') is not None]
-        if class_id:
-            valid = [d for d in valid if d.get('class_id') == class_id]
         valid.sort(key=lambda d: d.get('salary', 0), reverse=True)
         valid = valid[:top_n]
 
         if not valid:
-            return json.dumps({"error": "未找到符合条件的就业数据"}, ensure_ascii=False)
+            return json.dumps({"error": f"未找到{scope}符合条件的就业数据"}, ensure_ascii=False)
 
         categories = [f"{d.get('name', '?')}({d.get('class_name', '?')})" for d in valid]
         values = [d['salary'] for d in valid]
-        title = f"就业薪资排名 TOP{len(valid)}"
+        title = f"{scope}就业薪资排名 TOP{len(valid)}"
 
         chart = generate_bar_chart(categories, values, title,
                                    xlabel="学生", ylabel="薪资(元/月)",
@@ -732,6 +666,7 @@ def create_teaching_tools():
         return json.dumps({
             "analysis": {
                 "type": "薪资排名",
+                "scope": scope,
                 "top_n": len(valid),
                 "details": [{"name": d.get('name', ''), "salary": d['salary'],
                             "company": d.get('company', '')} for d in valid]
@@ -1291,29 +1226,53 @@ def create_teaching_tools():
         - 老师不知道如何准备批量导入的Excel文件
         """
         try:
-            from services.file_generator_service import generate_file
+            import io
+            from openpyxl import Workbook
+            from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+            from openpyxl.worksheet.datavalidation import DataValidation
+            from services.file_storage_service import file_storage_service
 
             templates = {
                 "student": {
                     "name": "学生批量导入模板",
-                    "headers": ["姓名(name)*", "班级ID(class_id)*", "性别(gender)", "年龄(age)", "籍贯(origin)",
-                                "学历(education)", "专业(major)", "毕业学校(graduate_school)", "导师ID(advisor_id)"],
-                    "example": ["张三", "1", "男", "20", "北京", "本科", "计算机科学", "清华大学", "1"],
+                    "columns": [
+                        ("姓名", 14, "必填"),
+                        ("班级ID", 10, "必填"),
+                        ("性别", 8, "男/女"),
+                        ("年龄", 8, ""),
+                        ("籍贯", 14, ""),
+                        ("学历", 12, "本科/大专/硕士/博士/高中"),
+                        ("专业", 18, ""),
+                        ("毕业学校", 20, ""),
+                        ("导师ID", 10, "必填"),
+                    ],
                 },
                 "teacher": {
                     "name": "教师批量导入模板",
-                    "headers": ["姓名(name)*", "职位(position)*", "性别(gender)", "电话(phone)"],
-                    "example": ["李四", "班主任", "女", "13800138000"],
+                    "columns": [
+                        ("姓名", 14, "必填"),
+                        ("职位", 12, "班主任/授课老师/咨询顾问"),
+                        ("性别", 8, "男/女"),
+                        ("电话", 16, ""),
+                    ],
                 },
                 "score": {
                     "name": "成绩批量导入模板",
-                    "headers": ["学生ID(stu_id)*", "考试次序(exam_order)*", "成绩(score)*"],
-                    "example": ["1", "1", "85.5"],
+                    "columns": [
+                        ("学生ID", 10, "必填"),
+                        ("考试次序", 10, "必填"),
+                        ("成绩", 10, "必填，如85.5"),
+                    ],
                 },
                 "employment": {
                     "name": "就业批量导入模板",
-                    "headers": ["学生ID(stu_id)*", "公司(company)", "薪资(salary)", "求职开始时间(employ_open_time)", "入职时间(offer_time)"],
-                    "example": ["1", "腾讯科技", "15000", "2025-09-01", "2025-10-15"],
+                    "columns": [
+                        ("学生ID", 10, "必填"),
+                        ("公司", 24, ""),
+                        ("薪资(元/月)", 14, ""),
+                        ("求职开始时间", 16, "YYYY-MM-DD"),
+                        ("入职时间", 16, "YYYY-MM-DD"),
+                    ],
                 },
             }
 
@@ -1325,43 +1284,79 @@ def create_teaching_tools():
 
             tmpl = templates[template_type]
 
-            # 生成 Markdown 内容（含表格）
-            md_lines = [f"# {tmpl['name']}", "",
-                        "> 说明：请按以下格式填写数据，\* 号为必填字段。日期格式建议：YYYY-MM-DD。",
-                        "> 填写完成后在教务助手对话框上传文件，系统会自动解析并确认导入。",
-                        ""]
-            md_lines.append("| " + " | ".join(tmpl["headers"]) + " |")
-            md_lines.append("| " + " | ".join(["---"] * len(tmpl["headers"])) + " |")
-            md_lines.append("| " + " | ".join(tmpl["example"]) + " |")
-            md_lines.append("| " + " | ".join(["(请填写更多数据...)"] * len(tmpl["headers"])) + " |")
-            md_content = "\n".join(md_lines)
+            wb = Workbook()
+            ws = wb.active
+            ws.title = "导入数据"
 
-            # 生成 Excel 文件
-            file_result = generate_file(md_content, "xlsx", tmpl["name"], "system")
-            if file_result:
-                return json.dumps({
-                    "code": 200,
-                    "message": f"{tmpl['name']}已生成",
-                    "template_type": template_type,
-                    "template_name": tmpl["name"],
-                    "headers": tmpl["headers"],
-                    "example_row": tmpl["example"],
-                    "download_file": {
-                        "file_id": file_result["file_id"],
-                        "filename": file_result.get("filename", f"{tmpl['name']}.xlsx"),
-                        "label": f"下载{tmpl['name']}"
-                    }
-                }, ensure_ascii=False)
-            else:
-                return json.dumps({
-                    "code": 200,
-                    "message": f"模板信息如下，请按格式创建Excel文件",
-                    "template_type": template_type,
-                    "template_name": tmpl["name"],
-                    "headers": tmpl["headers"],
-                    "example_row": tmpl["example"],
-                    "format_md": md_content
-                }, ensure_ascii=False)
+            # ── 样式定义 ──
+            header_font = Font(bold=True, size=11, color="FFFFFF")
+            header_fill = PatternFill(start_color="4472C4", end_color="4472C4", fill_type="solid")
+            header_align = Alignment(horizontal='center', vertical='center', wrap_text=True)
+            note_font = Font(size=9, color="808080", italic=True)
+            thin_border = Border(
+                left=Side(style='thin'), right=Side(style='thin'),
+                top=Side(style='thin'), bottom=Side(style='thin')
+            )
+
+            # ── 说明行（第1行，灰色小字）──
+            notes = [c[2] for c in tmpl["columns"]]
+            for ci, note in enumerate(notes, 1):
+                cell = ws.cell(row=1, column=ci, value=note if note else "")
+                cell.font = note_font
+                cell.alignment = Alignment(horizontal='center', vertical='center')
+
+            # ── 表头行（第2行，蓝底白字）──
+            for ci, (col_name, width, _) in enumerate(tmpl["columns"], 1):
+                cell = ws.cell(row=2, column=ci, value=col_name)
+                cell.font = header_font
+                cell.fill = header_fill
+                cell.alignment = header_align
+                cell.border = thin_border
+
+            # ── 预置20行空白数据区（第3-22行）──
+            data_font = Font(size=11)
+            data_align = Alignment(vertical='center')
+            for ri in range(3, 23):
+                for ci in range(1, len(tmpl["columns"]) + 1):
+                    cell = ws.cell(row=ri, column=ci, value="")
+                    cell.font = data_font
+                    cell.alignment = data_align
+                    cell.border = thin_border
+
+            # ── 列宽 ──
+            for ci, (_, width, _) in enumerate(tmpl["columns"], 1):
+                col_letter = ws.cell(row=2, column=ci).column_letter
+                ws.column_dimensions[col_letter].width = width
+
+            # ── 冻结表头 ──
+            ws.freeze_panes = "A3"
+
+            # ── 自动筛选 ──
+            last_col_letter = ws.cell(row=2, column=len(tmpl["columns"])).column_letter
+            ws.auto_filter.ref = f"A2:{last_col_letter}22"
+
+            # ── 保存 ──
+            buf = io.BytesIO()
+            wb.save(buf)
+            buf.seek(0)
+
+            filename = f"{tmpl['name']}.xlsx"
+            file_info = file_storage_service.save_file(buf.read(), filename, "system")
+            logger.info(f"[Teaching] 模板生成成功: {file_info.file_id} ({filename})")
+
+            col_headers = [c[0] for c in tmpl["columns"]]
+            return json.dumps({
+                "code": 200,
+                "message": f"{tmpl['name']}已生成，可直接填写数据后上传导入。",
+                "template_type": template_type,
+                "template_name": tmpl["name"],
+                "headers": col_headers,
+                "download_file": {
+                    "file_id": file_info.file_id,
+                    "filename": filename,
+                    "label": f"下载{tmpl['name']}"
+                }
+            }, ensure_ascii=False)
 
         except Exception as e:
             logger.error(f"[Teaching] 模板生成失败: {str(e)}")
@@ -1369,7 +1364,6 @@ def create_teaching_tools():
 
     return [
         ai_data_query_tool,
-        class_stats_tool,
         resource_gen_tool,
         admin_doc_tool,
         intelligent_analysis_tool,

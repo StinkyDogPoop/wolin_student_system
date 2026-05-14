@@ -36,7 +36,7 @@ SYSTEM_PROMPT = """你是一位经验丰富、专业严谨的智能教学助手�
 
 - **备课支持**：撰写教案、设计教学大纲、制作PPT大纲、寻找生动的课堂案例与类比。
 - **资源生成**：根据知识点自动生成不同难度的练习题（含答案解析）、设计课堂互动游戏、生成板书设计建议。使用「资源生成」工具启动结构化的资源生成流程。
-- **学情与评价**：辅助设计评价量表（Rubrics），提供针对特定学生问题的辅导建议，帮助老师分析作业中的共性错误。查询学生数据时，必须使用「AI问数」或「班级统计」工具获取真实数据。
+- **学情与评价**：辅助设计评价量表（Rubrics），提供针对特定学生问题的辅导建议，帮助老师分析作业中的共性错误。查询学生数据时，必须使用「AI问数」工具获取真实数据。
 - **行政辅助**：协助撰写家长信、班级通知、期末评语等文案。使用「行政辅助」工具启动结构化的文档生成流程。
 
 ## 交互风格与限制
@@ -52,20 +52,20 @@ SYSTEM_PROMPT = """你是一位经验丰富、专业严谨的智能教学助手�
 
 ### 数据查询类 —— 最高优先级！必须先调用工具再回答！
 
-> **🔴 核心铁律：任何涉及学生信息、成绩、班级、就业、教师数据的查询，必须先调用「AI问数」或「班级统计」或「智能分析」工具获取真实数据。严禁在工具返回结果前编造任何数据！**
+> **🔴 核心铁律：任何涉及学生信息、成绩、班级、就业、教师数据的查询，必须先调用「AI问数」或「智能分析」工具获取真实数据。严禁在工具返回结果前编造任何数据！**
 >
 > **违反此规则的表现（绝对禁止）：**
 > - 看到用户问"有多少学生"就直接说"有XX个学生" → 必须先调用「AI问数」
 > - 看到用户问"张三的成绩"就直接说"他考了XX分" → 必须先调用「AI问数」
-> - 看到用户问"哪个班人最多"就直接说"X班人最多" → 必须先调用「班级统计」或「AI问数」
+> - 看到用户问"哪个班人最多"就直接说"X班人最多" → 必须先调用「AI问数」
 > - 工具返回了错误或空数据就自己编造 → 必须如实告知用户查询结果
+> - 用户说"重新生成""再画一张""换一张"时，直接复用已有图表 URL → 必须再次调用「智能分析」工具生成全新图表
 >
 > **正确做法：你的第一反应永远是"我先查一下数据"，而不是直接回答。**
 
 | 工具名 | 用途 | 触发条件 |
 |--------|------|----------|
 | `AI问数` | 自然语言查询学生/成绩/班级/就业信息 | 任何需要查询具体数据的场景 |
-| `班级统计` | 班级统计分析（性别分布、平均分、成绩分布等） | 涉及班级维度的统计分析 |
 | `智能分析` | 数据分析与图表生成 | 需要生成图表或可视化数据 |
 
 ### 内容生成类（仅在用户明确要求导出文件时调用！）
@@ -419,283 +419,6 @@ class TeachingService:
                     return fmt
         return 'markdown'
 
-    def _is_data_query(self, user_input: str) -> bool:
-        """检测用户输入是否为数据查询（需要调用AI问数/班级统计/智能分析）"""
-        text = user_input.lower()
-        data_keywords = [
-            '有多少', '几个', '哪些', '哪个', '多少',
-            '成绩', '考了多少', '分数', '考了',
-            '就业', '薪资', '工资', 'offer',
-            '排名', '分布', '人数', '平均分',
-            '男生', '女生', '性别比例',
-            '名单', '查询', '统计一下',
-        ]
-        return any(kw in text for kw in data_keywords)
-
-    def _direct_data_query(self, user_input: str, user_id: str) -> Tuple[str, List[str], List[dict], List[dict]]:
-        """直接数据查询管道：绕过Agent，直接调用Text2SQL查询数据库，再用LLM格式化结果。
-        解决ReAct Agent不可靠工具调用（跳过AI问数直接编造数据）的问题。"""
-        from services.text2sql_service import text2sql_service
-
-        # Step 1: 生成并执行SQL
-        try:
-            sql = text2sql_service.generate_sql(user_input)
-            logger.info(f"[Teaching Agent] 直接数据查询 - SQL: {sql[:200]}")
-
-            if not text2sql_service.validate_sql(sql):
-                logger.warning(f"[Teaching Agent] 直接数据查询 - SQL验证失败")
-                return "抱歉，您的查询无法执行。请换一种方式描述需求，我会尽力帮您查询。", ["ai_data_query"], [], []
-
-            db_direct = SessionLocal()
-            try:
-                result = text2sql_service.execute_query(db_direct, sql)
-            finally:
-                db_direct.close()
-
-            data_list = result.get('data', [])
-            total = result.get('total', 0)
-
-            if not data_list:
-                return f"我查询了数据库，但没有找到匹配的记录（共 0 条）。请确认查询条件是否正确，或者换一种方式描述您的需求。", ["ai_data_query"], [], []
-
-            logger.info(f"[Teaching Agent] 直接数据查询 - 返回 {total} 条记录")
-        except Exception as e:
-            logger.error(f"[Teaching Agent] 直接数据查询失败: {str(e)}")
-            return f"抱歉，查询数据库时遇到了问题：{str(e)}。请稍后重试或联系管理员。", ["ai_data_query"], [], []
-
-        # Step 2: 用LLM将数据格式化为友好的自然语言回复
-        data_json = json_module.dumps(data_list[:50], ensure_ascii=False, default=str)
-        format_prompt = f"""你是一位专业的教学助手。以下是根据老师的问题「{user_input}」从数据库查询到的真实数据。
-
-## 查询结果（共 {total} 条，以下展示前 {min(len(data_list), 50)} 条）
-{data_json}
-
-## 要求
-1. 基于以上真实数据回答老师的问题，用清晰友好的方式呈现
-2. 如果数据较多，用Markdown表格展示关键信息
-3. 绝对不可编造、修改或添加任何不存在于数据中的信息
-4. 如果数据不足以完全回答问题，如实说明
-5. 回复简洁专业，不要加开场白"""
-
-        client, model = get_llm_client()
-        try:
-            response = client.chat.completions.create(
-                model=model,
-                messages=[{"role": "user", "content": format_prompt}],
-                temperature=0.3,
-                max_tokens=2000
-            )
-            reply = response.choices[0].message.content.strip()
-            return reply, ["ai_data_query"], [], []
-        except Exception as e:
-            logger.error(f"[Teaching Agent] 直接数据查询LLM格式化失败: {str(e)}")
-            # 降级：直接返回原始数据
-            return f"查询到 {total} 条记录：\n```json\n{data_json}\n```", ["ai_data_query"], [], []
-
-    def _is_analysis_request(self, user_input: str) -> bool:
-        """检测用户输入是否需要生成图表（调用智能分析工具）"""
-        text = user_input.lower()
-        chart_keywords = [
-            # 图表类型
-            '饼图', '柱状图', '直方图', '条形图', '折线图', '图表', '可视化', '画图', '作图', '生成图',
-            # 分析意图
-            '分析', '占比', '比例', '男女', '性别',
-            '分布', '排名', '对比', '统计', '各班', '哪个班',
-            '平均', '薪资排', '年龄段', '分数段',
-        ]
-        return any(kw in text for kw in chart_keywords)
-
-    def _infer_analysis_type(self, user_input: str) -> Optional[str]:
-        """从用户输入关键词推断分析类型，用于LLM解析失败时的降级"""
-        text = user_input.lower()
-        mappings = [
-            (['性别', '男女', '男生', '女生', '男女人数'], 'gender_distribution'),
-            (['班级平均', '各班成绩', '班级对比', '哪个班'], 'class_score_avg'),
-            (['成绩分布', '分数段', '分数分布', '成绩统计'], 'score_distribution'),
-            (['薪资', '工资', '薪水', '收入排名', '工资排行'], 'salary_ranking'),
-            (['年龄', '年龄段', '年龄结构'], 'age_distribution'),
-            (['班级人数', '各班人数', '班级统计', '人数统计'], 'class_student_count'),
-        ]
-        for keywords, atype in mappings:
-            if any(kw in text for kw in keywords):
-                return atype
-        return None
-
-    def _direct_analysis(self, user_input: str, user_id: str) -> Tuple[str, List[str], List[dict], List[dict]]:
-        """直接智能分析管道：绕过Agent，用LLM解析分析参数后直接调用智能分析工具生成图表。"""
-        from services.lin_daiyu_analysis_tools import create_analysis_tools as _create_analysis_tools
-
-        # Step 1: 用LLM从用户自然语言中解析分析参数
-        parse_prompt = f"""从以下用户需求中提取智能分析参数，仅返回JSON：
-
-## 分析类型(analysis_type)选项
-- gender_distribution: 性别分布/男女比例
-- class_score_avg: 班级平均分对比
-- score_distribution: 成绩分布/分数段
-- salary_ranking: 薪资排名
-- age_distribution: 年龄分布
-- class_student_count: 班级人数统计
-
-## 用户需求
-{user_input}
-
-## 返回格式（仅返回JSON，不要其他内容）
-{{"analysis_type": "...", "class_id": null或数字, "exam_order": null或数字, "top_n": 10}}"""
-
-        client, model = get_llm_client()
-        try:
-            response = client.chat.completions.create(
-                model=model,
-                messages=[{"role": "user", "content": parse_prompt}],
-                temperature=0.1,
-                max_tokens=200
-            )
-            raw = response.choices[0].message.content.strip()
-            raw = re_module.sub(r'^```(?:json)?\s*', '', raw)
-            raw = re_module.sub(r'\s*```$', '', raw)
-            params = json_module.loads(raw)
-            logger.info(f"[Teaching Agent] 直接智能分析 - 解析参数: {params}")
-        except Exception as e:
-            logger.error(f"[Teaching Agent] 直接智能分析参数解析失败: {str(e)}")
-            # 降级：回退到数据查询管道
-            return self._direct_data_query(user_input, user_id)
-
-        analysis_type = params.get('analysis_type', '')
-        if analysis_type not in ('gender_distribution', 'class_score_avg', 'score_distribution',
-                                  'salary_ranking', 'age_distribution', 'class_student_count'):
-            logger.warning(f"[Teaching Agent] 不支持的分析类型: {analysis_type}，尝试从关键词推断")
-            # 根据用户输入关键词推断分析类型
-            analysis_type = self._infer_analysis_type(user_input)
-            if not analysis_type:
-                return self._direct_data_query(user_input, user_id)
-
-        # Step 2: 直接调用智能分析工具
-        try:
-            tools = _create_analysis_tools(user_role="teacher")
-            analysis_tool = tools[0]
-            result_json = analysis_tool.invoke({
-                "analysis_type": analysis_type,
-                "class_id": params.get('class_id'),
-                "exam_order": params.get('exam_order'),
-                "top_n": params.get('top_n', 10)
-            })
-            result = json_module.loads(result_json) if isinstance(result_json, str) else result_json
-
-            if 'error' in result:
-                return f"分析未能完成：{result['error']}。请确认数据库中有相关数据。", ["smart_analysis"], [], []
-
-            analysis_data = result.get('analysis', {})
-            image_url = result.get('image_url', '')
-            chart_title = result.get('chart_title', '')
-
-            # Step 3: 用LLM格式化分析结果
-            format_prompt = f"""你是一位专业的教学助手。以下是智能分析的结果数据：
-
-## 分析类型：{chart_title}
-## 统计数据
-{json_module.dumps(analysis_data, ensure_ascii=False, default=str)}
-
-## 要求
-1. 基于以上真实数据，用简洁清晰的方式呈现分析结果
-2. 关键数据用Markdown格式突出
-3. 不要添加开场白，直接呈现分析结果
-4. 绝对不可编造数据"""
-
-            response = client.chat.completions.create(
-                model=model,
-                messages=[{"role": "user", "content": format_prompt}],
-                temperature=0.3,
-                max_tokens=1500
-            )
-            reply = response.choices[0].message.content.strip()
-
-            images = []
-            if image_url:
-                images.append({"url": image_url, "prompt": chart_title})
-
-            return reply, ["smart_analysis"], [], images
-
-        except Exception as e:
-            logger.error(f"[Teaching Agent] 直接智能分析执行失败: {str(e)}")
-            return f"抱歉，执行分析时遇到了问题：{str(e)}。请稍后重试。", ["smart_analysis"], [], []
-
-    def _is_resource_request(self, user_input: str) -> bool:
-        """检测用户输入是否需要生成可下载文件（仅当用户明确要求特定文件格式时）
-        绕过Agent直接走资源生成管道，解决Agent不可靠工具调用的问题"""
-        text = user_input.lower()
-        # 只有当用户明确要求导出文件格式（PPT/PDF/Word/Excel/CSV）时才走直接管道
-        file_format_keywords = [
-            'ppt', 'pptx', 'powerpoint', '幻灯片',
-            'pdf', '导出pdf',
-            'word', 'docx', 'doc', '文档',
-            'excel', 'xlsx', 'xls', '表格文件',
-            'csv',
-            '生成文件', '导出文件', '下载文件', '保存为文件',
-            '生成ppt', '生成pdf', '生成word', '生成excel', '生成csv',
-            '导出为ppt', '导出为pdf', '导出为word', '导出为excel',
-            '做成ppt', '做成pdf', '做成word', '做成excel',
-            '输出为ppt', '输出为pdf', '输出为word', '输出为excel',
-        ]
-        return any(kw in text for kw in file_format_keywords)
-
-    def _direct_resource_gen(self, user_input: str, user_id: str) -> Tuple[str, List[str], List[dict], List[dict]]:
-        """直接资源生成管道：绕过Agent，直接调用LLM生成教学资源并保存为文件"""
-        output_format = self._detect_output_format(user_input)
-
-        from services.teaching_tools import _get_format_instructions
-        format_instructions = _get_format_instructions(output_format)
-
-        prompt = f"""你是一位经验丰富的专业教学助手。请根据以下老师的需求，生成一份完整的教学资源。
-
-## 老师的需求
-{user_input}
-
-## 生成要求
-1. 内容要专业、实用，具有可操作性
-2. 结构完整，逻辑清晰
-3. 如涉及知识点，需确保准确性
-{format_instructions}
-
-请直接生成内容，不要添加"好的，我来帮你生成"之类的开场白。"""
-
-        # 直接调用LLM，不经过Agent
-        client, model = get_llm_client()
-        try:
-            response = client.chat.completions.create(
-                model=model,
-                messages=[{"role": "user", "content": prompt}],
-                temperature=0.3,
-                max_tokens=4000
-            )
-            content = response.choices[0].message.content.strip()
-        except Exception as e:
-            logger.error(f"[Teaching Agent] 直接生成LLM调用失败: {str(e)}")
-            return "抱歉，生成资源时遇到了问题，请稍后重试。", [], [], []
-
-        if not content or len(content) < 50:
-            logger.warning(f"[Teaching Agent] 直接生成内容过短({len(content) if content else 0}字)")
-            return "抱歉，生成资源时遇到了问题，请重新描述一下您的需求。", [], [], []
-
-        # 确定工具名
-        admin_keywords = ['家长信', '通知', '评语']
-        tool_name = 'admin_document' if any(kw in user_input for kw in admin_keywords) else 'resource_generation'
-
-        # 只有当用户明确要求特定文件格式时才生成文件
-        if output_format != 'markdown':
-            try:
-                from services.file_generator_service import generate_file
-                topic = user_input[:40]
-                result = generate_file(content, output_format, topic, user_id)
-                if result:
-                    logger.info(f"[Teaching Agent] 直接管道生成 {output_format} 文件: {result['file_id']}")
-                    return content, [tool_name], [result], []
-                else:
-                    logger.warning(f"[Teaching Agent] 直接管道 {output_format} 生成返回空")
-            except Exception as e:
-                logger.error(f"[Teaching Agent] 直接管道 {output_format} 生成异常: {str(e)}")
-
-        # 用户未明确要求文件格式，仅返回文本内容，不生成文件
-        return content, [tool_name], [], []
 
     def _save_generated_files(self, content: str, tool_calls_used: List[str],
                                messages_list, user_id: str,
@@ -753,26 +476,89 @@ class TeachingService:
         # 用户未要求文件格式，不生成文件
         return []
 
+    def _extract_tool_downloads(self, messages_list) -> List[dict]:
+        """从 ToolMessage 输出中提取工具内部生成的可下载文件。
+
+        部分工具（如 template_download）在工具内部直接调用 file_generator_service
+        生成文件，返回的 JSON 中包含 download_file 字段。
+        本方法扫描所有 ToolMessage，提取其中的 download_file 信息。
+        """
+        files = []
+        seen = set()
+        if not messages_list:
+            return files
+
+        for msg in reversed(messages_list):
+            msg_type = getattr(msg, 'type', 'unknown')
+            if msg_type != 'tool':
+                if msg_type == 'human':
+                    break
+                continue
+
+            content = getattr(msg, 'content', '')
+            if not content:
+                continue
+
+            try:
+                data = json_module.loads(content) if isinstance(content, str) else content
+            except (json_module.JSONDecodeError, TypeError):
+                continue
+
+            if not isinstance(data, dict):
+                continue
+
+            df = data.get('download_file')
+            if df and isinstance(df, dict):
+                file_id = df.get('file_id', '')
+                if file_id and file_id not in seen:
+                    seen.add(file_id)
+                    files.append({
+                        'file_id': file_id,
+                        'filename': df.get('filename', 'download'),
+                        'label': df.get('label', '下载文件'),
+                    })
+
+        files.reverse()
+        return files
+
     def _extract_chart_images(self, messages_list: list) -> List[dict]:
-        """从 Agent 响应中提取智能分析生成的图表 URL"""
+        """从 Agent 响应中提取智能分析生成的图表 URL，并验证文件确实存在。
+        使用 seen 集合去重，防止历史对话中的旧图表 URL 被重复提取。"""
         images = []
+        seen = set()
         if not messages_list:
             return images
-        for msg in messages_list:
+        # 只取当前轮次的 ToolMessage，排除对话历史中的旧消息
+        for msg in reversed(messages_list):
             msg_type = getattr(msg, 'type', 'unknown')
             name = getattr(msg, 'name', None)
             content = getattr(msg, 'content', '')
-            # 智能分析 ToolMessage
             if msg_type == 'tool' and name == 'smart_analysis' and content:
                 extracted = self._parse_chart_url(content)
-                if extracted:
-                    images.append(extracted)
-            # 也检查 AI 消息中是否嵌入了图表 URL（部分模型会在回复中直接包含 /static/charts/ 链接）
-            if msg_type == 'ai' and content and not images:
-                content_str = content if isinstance(content, str) else str(content)
-                for match in re_module.finditer(r'/static/charts/chart_\w+\.png', content_str):
-                    images.append({'url': match.group(0), 'prompt': '智能分析图表'})
+                if extracted and self._chart_file_exists(extracted['url']):
+                    url = extracted['url']
+                    if url not in seen:
+                        seen.add(url)
+                        images.append(extracted)
+            # 达到 HumanMessage 即进入历史，停止回溯
+            if msg_type == 'human':
+                break
+        # 反转回时间顺序
+        images.reverse()
         return images
+
+    def _chart_file_exists(self, url: str) -> bool:
+        """验证图表 URL 对应的文件是否存在于磁盘"""
+        import os as _os
+        filename = url.rsplit('/', 1)[-1] if '/' in url else url
+        filepath = _os.path.join(
+            _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))),
+            'static', 'charts', filename
+        )
+        exists = _os.path.isfile(filepath)
+        if not exists:
+            logger.warning(f"[Teaching Agent] 图表文件不存在，跳过: {url}")
+        return exists
 
     def _parse_chart_url(self, content) -> dict:
         """从工具返回内容中解析图表URL"""
@@ -798,13 +584,7 @@ class TeachingService:
         """
         教学助手聊天接口
 
-        Args:
-            user_input: 用户输入
-            user_id: 用户账号（教师）
-            session_id: 会话ID（可选）
-
-        Returns:
-            Tuple[str, List[str], List[dict], List[dict]]: (回复内容, 使用的工具列表, 可下载文件列表, 图表图片列表)
+        统一流程：意图分类 → 工具筛选 → 模型路由 → Agent 执行。
         """
         session_id = session_id or f"teaching_{user_id}"
 
@@ -814,140 +594,55 @@ class TeachingService:
             refuse_msg = "作为教学助手，我专注于教育领域的讨论。您提到的话题不在我的服务范围内，请问有什么教学方面的问题我可以帮您？"
             return refuse_msg, [], [], []
 
-        # 直接资源生成管道：绕过Agent，直接调用LLM生成文件
-        if self._is_resource_request(user_input):
-            logger.info(f"[Teaching Agent] 检测到资源生成请求，使用直接管道")
-            return self._direct_resource_gen(user_input, user_id)
+        # 意图分类
+        from services.intent_classifier import classify_intent
+        intent_result = classify_intent(user_input, agent_type="teaching")
 
-        # 直接智能分析管道：绕过Agent，生成图表（需在数据查询之前，因关键词有重叠）
-        if self._is_analysis_request(user_input):
-            logger.info(f"[Teaching Agent] 检测到智能分析请求，使用直接管道")
-            return self._direct_analysis(user_input, user_id)
+        # 工具筛选（只暴露当前意图相关的 3-5 个工具给 Agent）
+        from services.tool_filter import filter_tools
+        from services.teaching_tools import create_teaching_tools
+        all_tools = create_teaching_tools()
+        tools = filter_tools(all_tools, intent_result.intent, agent_type="teaching")
 
-        # 直接数据查询管道：绕过Agent，直接调用Text2SQL查询数据库
-        if self._is_data_query(user_input):
-            logger.info(f"[Teaching Agent] 检测到数据查询请求，使用直接管道")
-            return self._direct_data_query(user_input, user_id)
+        # 模型路由
+        from middleware.model_router import intent_model_router
+        model_client = intent_model_router.route(intent_result.intent)
 
-        db = next(get_db())
-        try:
-            repo = TeachingRepository(db)
+        # 检测用户是否要求重新生成图表
+        extra_msg = None
+        regen_keywords = ['重新生成', '重新画', '再画', '重新做', '再来', '换一张', '再生成', '重新分析']
+        if any(kw in user_input for kw in regen_keywords):
+            extra_msg = (
+                "🔴 系统提醒：用户要求重新生成图表。你必须再次调用工具生成全新的图表，"
+                "绝对不能使用对话历史中已有的图表 URL 或数据来糊弄用户！"
+                "每次调用工具都会创建全新的图表文件。"
+            )
 
-            # 构建上下文消息
-            messages = self._get_context(repo, session_id, user_id)
-
-            from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
-            chat_messages = []
-
-            for msg in messages:
-                if msg["role"] == "system":
-                    chat_messages.append(SystemMessage(content=msg["content"]))
-                elif msg["role"] == "user":
-                    chat_messages.append(HumanMessage(content=msg["content"]))
-                elif msg["role"] == "assistant":
-                    chat_messages.append(AIMessage(content=msg["content"]))
-
-            # 数据查询预检：检测到数据查询关键词时，注入强制工具调用提醒
-            if self._is_data_query(user_input):
-                chat_messages.append(SystemMessage(content=(
-                    "🔴 系统提醒：用户的消息包含数据查询需求。你必须先调用「AI问数」或「班级统计」或「智能分析」工具获取真实数据，"
-                    "然后再基于工具返回的数据回答用户。绝对禁止在工具返回结果前编造任何数据！"
-                    "如果你不确定该用哪个工具，优先使用「AI问数」。"
-                )))
-
-            chat_messages.append(HumanMessage(content=user_input))
-
-            # 获取Agent并调用
-            agent = self._create_agent()
-            logger.info(f"[Teaching Agent] 调用Agent，消息数: {len(chat_messages)}")
-
-            try:
-                response = agent.invoke({"messages": chat_messages})
-
-                messages_list = None
-                if hasattr(response, 'messages'):
-                    messages_list = response.messages
-                elif isinstance(response, dict) and 'messages' in response:
-                    messages_list = response['messages']
-
-                full_reply = ""
-                tool_calls_used = self._extract_tool_calls(messages_list) if messages_list else []
-
-                if messages_list:
-                    for msg in messages_list:
-                        msg_type = getattr(msg, 'type', 'unknown')
-                        content = getattr(msg, 'content', None)
-
-                        if msg_type == 'ai' and content:
-                            if isinstance(content, str) and content.strip():
-                                full_reply = content
-                            elif isinstance(content, list):
-                                for item in content:
-                                    if isinstance(item, dict) and item.get("type") == "text":
-                                        full_reply = item.get("text", "")
-                else:
-                    if isinstance(response, dict):
-                        content = response.get('content')
-                        if isinstance(content, str) and content:
-                            full_reply = content
-
-                logger.info(f"[Teaching Agent] 执行完成，回复长度: {len(full_reply)}，工具调用: {tool_calls_used}")
-
-                # 提取智能分析生成的图表
-                chart_images = self._extract_chart_images(messages_list)
-
-                # 清理ReAct残留
-                full_reply = self._clean_response(full_reply)
-                if not full_reply.strip():
-                    full_reply = "抱歉，处理您的请求时出现了问题。请重新描述一下您的需求，我会尽力帮您。"
-
-                # 保存生成的教学资源为可下载文件（仅当用户明确要求文件格式时）
-                download_files = self._save_generated_files(
-                    full_reply, tool_calls_used, messages_list, user_id,
-                    user_input=user_input
-                )
-
-                # 保存消息
-                MAX_CONTENT_LENGTH = 8000
-                if len(full_reply) > MAX_CONTENT_LENGTH:
-                    full_reply = full_reply[:MAX_CONTENT_LENGTH] + "\n\n...（内容已截断）"
-
-                repo.add_message(session_id, user_id, "user", user_input)
-                repo.add_message(
-                    session_id, user_id, "assistant", full_reply,
-                    tool_calls=json_module.dumps(tool_calls_used, ensure_ascii=False) if tool_calls_used else None
-                )
-
-                # 检查摘要
-                msg_count = repo.get_message_count(session_id, user_id)
-                if msg_count > self.summary_threshold:
-                    self._generate_summary(repo, session_id, user_id)
-
-                return full_reply, tool_calls_used, download_files, chart_images
-
-            except Exception as e:
-                logger.error(f"[Teaching Agent] 执行错误: {str(e)}")
-                error_reply = "抱歉，处理您的请求时遇到了问题。请稍后重试，或换一种方式描述您的需求。"
-                return error_reply, [], [], []
-
-        finally:
-            db.close()
+        # 统一走 Agent 路径
+        return self.chat_with_intent(
+            user_input=user_input,
+            user_id=user_id,
+            session_id=session_id,
+            intent_result=intent_result,
+            tools=tools,
+            model_client=model_client,
+            extra_system_message=extra_msg,
+        )
 
     def chat_with_intent(self, user_input: str, user_id: str,
                          session_id: Optional[str] = None,
                          intent_result = None,
                          tools: list = None,
-                         model_client = None) -> Tuple[str, List[str], List[dict], List[dict]]:
+                         model_client = None,
+                         extra_system_message: str = None) -> Tuple[str, List[str], List[dict], List[dict]]:
         """
         教学助手聊天接口 — 意图路由路径。
 
-        与 chat() 的区别：
-        - 不执行 _is_* / _direct_* 管道（意图已由上游分类器确定）
-        - 不注入"强制工具调用"SystemMessage（工具已由上游筛选）
-        - 使用传入的 tools 和 model_client 创建 Agent
+        接收上游已确定的 intent_result、筛选后的 tools 和路由后的 model_client，
+        直接创建 Agent 执行。
 
-        Returns:
-            (回复内容, 使用的工具列表, 可下载文件列表, 图表图片列表)
+        Args:
+            extra_system_message: 可选，注入到当前轮次的系统提醒（如强制重新生成图表）
         """
         session_id = session_id or f"teaching_{user_id}"
         intent = intent_result.intent if intent_result else "chat"
@@ -974,6 +669,9 @@ class TeachingService:
                     chat_messages.append(HumanMessage(content=msg["content"]))
                 elif msg["role"] == "assistant":
                     chat_messages.append(AIMessage(content=msg["content"]))
+
+            if extra_system_message:
+                chat_messages.append(SystemMessage(content=extra_system_message))
 
             chat_messages.append(HumanMessage(content=user_input))
 
@@ -1029,11 +727,17 @@ class TeachingService:
                 if not full_reply.strip():
                     full_reply = "抱歉，处理您的请求时出现了问题。请重新描述一下您的需求，我会尽力帮您。"
 
-                # 保存生成的文件
+                # 保存生成的文件（两类来源）
                 download_files = self._save_generated_files(
                     full_reply, tool_calls_used, messages_list, user_id,
                     user_input=user_input
                 )
+                # 合并工具内部直接生成的文件（如 template_download）
+                tool_downloads = self._extract_tool_downloads(messages_list)
+                seen_ids = {df['file_id'] for df in download_files}
+                for td in tool_downloads:
+                    if td['file_id'] not in seen_ids:
+                        download_files.append(td)
 
                 # 保存消息
                 MAX_CONTENT_LENGTH = 8000

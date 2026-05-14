@@ -5285,3 +5285,1976 @@ WHERE lin_daiyu_sessions.session_id = %(session_id_1)s AND lin_daiyu_sessions.us
 [Teaching Agent] chat_with_intent 执行错误: Error code: 400 - {'error': {'message': "Invalid 'tools[0].function.name': string does not match pattern. Expected a string that matches the pattern '^[a-zA-Z0-9_-]+$'.", 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request_error'}}
 ========================================
 
+
+========================================
+时间: 2026-05-13 11:11:52
+模块: student_management.services.rag.rerank_service
+级别: ERROR
+文件: rerank_service.py:46
+函数: rerank
+-----------------------------------
+错误信息:
+[Rerank] 重排序失败: Expecting value: line 1 column 1 (char 0)
+========================================
+
+
+========================================
+时间: 2026-05-13 11:28:50
+模块: student_management.main
+级别: ERROR
+文件: main.py:318
+函数: ensure_career_knowledge_base
+-----------------------------------
+错误信息:
+[求职KB] 知识库初始化失败: <MilvusException: (code=700, message=index not found[collection=kb_career_guidance_file_chunks])>
+========================================
+
+
+========================================
+时间: 2026-05-13 11:30:24
+模块: student_management.services.lin_daiyu_career_tools
+级别: ERROR
+文件: lin_daiyu_career_tools.py:109
+函数: career_knowledge_search
+-----------------------------------
+错误信息:
+求职知识检索失败: <MilvusException: (code=101, message=failed to search: collection not loaded[collection=466259961632361905])>
+========================================
+
+
+========================================
+时间: 2026-05-13 12:15:14
+模块: student_management.services.rag.document_ingestion_service
+级别: ERROR
+文件: document_ingestion_service.py:90
+函数: run_pipeline_background
+-----------------------------------
+错误信息:
+[Ingest] 后台管线异常: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+========================================
+Traceback (most recent call last):
+  File "d:\AI80\student_management\services\rag\document_ingestion_service.py", line 87, in run_pipeline_background
+    self._run_pipeline(db, doc, file_path, kb_id, chunk_method,
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       chunk_size, chunk_overlap, enable_hybrid)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\services\rag\document_ingestion_service.py", line 184, in _run_pipeline
+    self.vdb.insert_file_chunks(collection_name, chunk_data)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\repositories\vector_db.py", line 195, in insert_file_chunks
+    self.client.flush(collection_name=collection_name)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\pymilvus\milvus_client\milvus_client.py", line 1761, in flush
+    conn.flush(
+    ~~~~~~~~~~^
+        [collection_name],
+        ^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\pymilvus\decorators.py", line 407, in handler
+    raise e from e
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\pymilvus\decorators.py", line 404, in handler
+    return func(*args, **kwargs)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\pymilvus\decorators.py", line 451, in handler
+    return func(self, *args, **kwargs)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\pymilvus\decorators.py", line 342, in handler
+    raise e from e
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\pymilvus\decorators.py", line 305, in handler
+    return func(*args, **kwargs)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\pymilvus\client\grpc_handler.py", line 2088, in flush
+    _check()
+    ~~~~~~^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\pymilvus\client\grpc_handler.py", line 2074, in _check
+    self._wait_for_flushed(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        segment_ids, collection_name, flush_ts, timeout=timeout, context=context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\pymilvus\client\grpc_handler.py", line 2038, in _wait_for_flushed
+    flush_ret = self.get_flush_state(
+        segment_ids, collection_name, flush_ts, timeout, context=context, **kwargs
+    )
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\pymilvus\decorators.py", line 407, in handler
+    raise e from e
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\pymilvus\decorators.py", line 404, in handler
+    return func(*args, **kwargs)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\pymilvus\decorators.py", line 451, in handler
+    return func(self, *args, **kwargs)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\pymilvus\decorators.py", line 311, in handler
+    args[0]._on_rpc_error(e)
+    ~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\pymilvus\client\connection_manager.py", line 510, in <lambda>
+    handler._on_rpc_error = lambda error: self.handle_error(handler, error)
+                                          ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\pymilvus\client\connection_manager.py", line 722, in handle_error
+    self._recover(managed)
+    ~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\pymilvus\client\connection_manager.py", line 668, in _recover
+    managed.handler.reconnect(address=new_address)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\pymilvus\client\grpc_handler.py", line 261, in reconnect
+    self._wait_for_channel_ready(timeout=timeout)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\pymilvus\client\grpc_handler.py", line 229, in _wait_for_channel_ready
+    raise MilvusException(
+    ...<2 lines>...
+    ) from e
+pymilvus.exceptions.MilvusException: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+
+========================================
+时间: 2026-05-13 12:15:24
+模块: student_management.main
+级别: ERROR
+文件: main.py:142
+函数: global_exception_handler
+-----------------------------------
+错误信息:
+
+============================================================
+全局异常捕获
+============================================================
+请求方法: GET
+请求路径: /ai/rag/knowledge-bases
+客户端IP: 127.0.0.1
+用户: 匿名
+错误类型: ConnectionError
+错误信息: 连接Milvus失败: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+============================================================
+完整堆栈跟踪:
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |                ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\anyio\_backends\_asyncio.py", line 783, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ~~~~~~~~~~~~~~~~~~^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    |     self.gen.throw(value)
+    |     ~~~~~~~~~~~~~~^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "d:\AI80\student_management\main.py", line 222, in auth_middleware
+    |     return await call_next(request)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ~~~~~~~~~~~~~~~~~~^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    |     self.gen.throw(value)
+    |     ~~~~~~~~~~~~~~^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "d:\AI80\student_management\main.py", line 184, in log_middleware
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 134, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 120, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 674, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     ...<3 lines>...
+    |     )
+    |     ^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 328, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "d:\AI80\student_management\controllers\rag_kb_controller.py", line 80, in list_kbs
+    |     kb_service = KnowledgeBaseService()
+    |   File "d:\AI80\student_management\services\rag\knowledge_base_service.py", line 19, in __init__
+    |     self.vdb = vector_db or VectorDatabase()
+    |                             ~~~~~~~~~~~~~~^^
+    |   File "d:\AI80\student_management\repositories\vector_db.py", line 15, in __init__
+    |     self.connect()
+    |     ~~~~~~~~~~~~^^
+    |   File "d:\AI80\student_management\repositories\vector_db.py", line 21, in connect
+    |     raise ConnectionError(f"连接Milvus失败: {e}")
+    | ConnectionError: 连接Milvus失败: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\main.py", line 222, in auth_middleware
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\main.py", line 184, in log_middleware
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 134, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 120, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 674, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 328, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\controllers\rag_kb_controller.py", line 80, in list_kbs
+    kb_service = KnowledgeBaseService()
+  File "d:\AI80\student_management\services\rag\knowledge_base_service.py", line 19, in __init__
+    self.vdb = vector_db or VectorDatabase()
+                            ~~~~~~~~~~~~~~^^
+  File "d:\AI80\student_management\repositories\vector_db.py", line 15, in __init__
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "d:\AI80\student_management\repositories\vector_db.py", line 21, in connect
+    raise ConnectionError(f"连接Milvus失败: {e}")
+ConnectionError: 连接Milvus失败: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+
+============================================================
+
+========================================
+
+
+========================================
+时间: 2026-05-13 12:15:36
+模块: student_management.main
+级别: ERROR
+文件: main.py:142
+函数: global_exception_handler
+-----------------------------------
+错误信息:
+
+============================================================
+全局异常捕获
+============================================================
+请求方法: GET
+请求路径: /ai/rag/knowledge-bases
+客户端IP: 127.0.0.1
+用户: 匿名
+错误类型: ConnectionError
+错误信息: 连接Milvus失败: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+============================================================
+完整堆栈跟踪:
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |                ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\anyio\_backends\_asyncio.py", line 783, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ~~~~~~~~~~~~~~~~~~^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    |     self.gen.throw(value)
+    |     ~~~~~~~~~~~~~~^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "d:\AI80\student_management\main.py", line 222, in auth_middleware
+    |     return await call_next(request)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ~~~~~~~~~~~~~~~~~~^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    |     self.gen.throw(value)
+    |     ~~~~~~~~~~~~~~^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "d:\AI80\student_management\main.py", line 184, in log_middleware
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 134, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 120, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 674, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     ...<3 lines>...
+    |     )
+    |     ^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 328, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "d:\AI80\student_management\controllers\rag_kb_controller.py", line 80, in list_kbs
+    |     kb_service = KnowledgeBaseService()
+    |   File "d:\AI80\student_management\services\rag\knowledge_base_service.py", line 19, in __init__
+    |     self.vdb = vector_db or VectorDatabase()
+    |                             ~~~~~~~~~~~~~~^^
+    |   File "d:\AI80\student_management\repositories\vector_db.py", line 15, in __init__
+    |     self.connect()
+    |     ~~~~~~~~~~~~^^
+    |   File "d:\AI80\student_management\repositories\vector_db.py", line 21, in connect
+    |     raise ConnectionError(f"连接Milvus失败: {e}")
+    | ConnectionError: 连接Milvus失败: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\main.py", line 222, in auth_middleware
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\main.py", line 184, in log_middleware
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 134, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 120, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 674, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 328, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\controllers\rag_kb_controller.py", line 80, in list_kbs
+    kb_service = KnowledgeBaseService()
+  File "d:\AI80\student_management\services\rag\knowledge_base_service.py", line 19, in __init__
+    self.vdb = vector_db or VectorDatabase()
+                            ~~~~~~~~~~~~~~^^
+  File "d:\AI80\student_management\repositories\vector_db.py", line 15, in __init__
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "d:\AI80\student_management\repositories\vector_db.py", line 21, in connect
+    raise ConnectionError(f"连接Milvus失败: {e}")
+ConnectionError: 连接Milvus失败: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+
+============================================================
+
+========================================
+
+
+========================================
+时间: 2026-05-13 12:15:47
+模块: student_management.main
+级别: ERROR
+文件: main.py:142
+函数: global_exception_handler
+-----------------------------------
+错误信息:
+
+============================================================
+全局异常捕获
+============================================================
+请求方法: GET
+请求路径: /ai/rag/knowledge-bases
+客户端IP: 127.0.0.1
+用户: 匿名
+错误类型: ConnectionError
+错误信息: 连接Milvus失败: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+============================================================
+完整堆栈跟踪:
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |                ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\anyio\_backends\_asyncio.py", line 783, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ~~~~~~~~~~~~~~~~~~^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    |     self.gen.throw(value)
+    |     ~~~~~~~~~~~~~~^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "d:\AI80\student_management\main.py", line 222, in auth_middleware
+    |     return await call_next(request)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ~~~~~~~~~~~~~~~~~~^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    |     self.gen.throw(value)
+    |     ~~~~~~~~~~~~~~^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "d:\AI80\student_management\main.py", line 184, in log_middleware
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 134, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 120, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 674, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     ...<3 lines>...
+    |     )
+    |     ^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 328, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "d:\AI80\student_management\controllers\rag_kb_controller.py", line 80, in list_kbs
+    |     kb_service = KnowledgeBaseService()
+    |   File "d:\AI80\student_management\services\rag\knowledge_base_service.py", line 19, in __init__
+    |     self.vdb = vector_db or VectorDatabase()
+    |                             ~~~~~~~~~~~~~~^^
+    |   File "d:\AI80\student_management\repositories\vector_db.py", line 15, in __init__
+    |     self.connect()
+    |     ~~~~~~~~~~~~^^
+    |   File "d:\AI80\student_management\repositories\vector_db.py", line 21, in connect
+    |     raise ConnectionError(f"连接Milvus失败: {e}")
+    | ConnectionError: 连接Milvus失败: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\main.py", line 222, in auth_middleware
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\main.py", line 184, in log_middleware
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 134, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 120, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 674, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 328, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\controllers\rag_kb_controller.py", line 80, in list_kbs
+    kb_service = KnowledgeBaseService()
+  File "d:\AI80\student_management\services\rag\knowledge_base_service.py", line 19, in __init__
+    self.vdb = vector_db or VectorDatabase()
+                            ~~~~~~~~~~~~~~^^
+  File "d:\AI80\student_management\repositories\vector_db.py", line 15, in __init__
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "d:\AI80\student_management\repositories\vector_db.py", line 21, in connect
+    raise ConnectionError(f"连接Milvus失败: {e}")
+ConnectionError: 连接Milvus失败: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+
+============================================================
+
+========================================
+
+
+========================================
+时间: 2026-05-13 12:15:58
+模块: student_management.main
+级别: ERROR
+文件: main.py:142
+函数: global_exception_handler
+-----------------------------------
+错误信息:
+
+============================================================
+全局异常捕获
+============================================================
+请求方法: GET
+请求路径: /ai/rag/knowledge-bases
+客户端IP: 127.0.0.1
+用户: 匿名
+错误类型: ConnectionError
+错误信息: 连接Milvus失败: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+============================================================
+完整堆栈跟踪:
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |                ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\anyio\_backends\_asyncio.py", line 783, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ~~~~~~~~~~~~~~~~~~^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    |     self.gen.throw(value)
+    |     ~~~~~~~~~~~~~~^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "d:\AI80\student_management\main.py", line 222, in auth_middleware
+    |     return await call_next(request)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ~~~~~~~~~~~~~~~~~~^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    |     self.gen.throw(value)
+    |     ~~~~~~~~~~~~~~^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "d:\AI80\student_management\main.py", line 184, in log_middleware
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 134, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 120, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 674, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     ...<3 lines>...
+    |     )
+    |     ^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 328, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "d:\AI80\student_management\controllers\rag_kb_controller.py", line 80, in list_kbs
+    |     kb_service = KnowledgeBaseService()
+    |   File "d:\AI80\student_management\services\rag\knowledge_base_service.py", line 19, in __init__
+    |     self.vdb = vector_db or VectorDatabase()
+    |                             ~~~~~~~~~~~~~~^^
+    |   File "d:\AI80\student_management\repositories\vector_db.py", line 15, in __init__
+    |     self.connect()
+    |     ~~~~~~~~~~~~^^
+    |   File "d:\AI80\student_management\repositories\vector_db.py", line 21, in connect
+    |     raise ConnectionError(f"连接Milvus失败: {e}")
+    | ConnectionError: 连接Milvus失败: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\main.py", line 222, in auth_middleware
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\main.py", line 184, in log_middleware
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 134, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 120, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 674, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 328, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\controllers\rag_kb_controller.py", line 80, in list_kbs
+    kb_service = KnowledgeBaseService()
+  File "d:\AI80\student_management\services\rag\knowledge_base_service.py", line 19, in __init__
+    self.vdb = vector_db or VectorDatabase()
+                            ~~~~~~~~~~~~~~^^
+  File "d:\AI80\student_management\repositories\vector_db.py", line 15, in __init__
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "d:\AI80\student_management\repositories\vector_db.py", line 21, in connect
+    raise ConnectionError(f"连接Milvus失败: {e}")
+ConnectionError: 连接Milvus失败: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+
+============================================================
+
+========================================
+
+
+========================================
+时间: 2026-05-13 12:16:09
+模块: student_management.main
+级别: ERROR
+文件: main.py:142
+函数: global_exception_handler
+-----------------------------------
+错误信息:
+
+============================================================
+全局异常捕获
+============================================================
+请求方法: GET
+请求路径: /ai/rag/knowledge-bases
+客户端IP: 127.0.0.1
+用户: 匿名
+错误类型: ConnectionError
+错误信息: 连接Milvus失败: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+============================================================
+完整堆栈跟踪:
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |                ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\anyio\_backends\_asyncio.py", line 783, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ~~~~~~~~~~~~~~~~~~^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    |     self.gen.throw(value)
+    |     ~~~~~~~~~~~~~~^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "d:\AI80\student_management\main.py", line 222, in auth_middleware
+    |     return await call_next(request)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ~~~~~~~~~~~~~~~~~~^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    |     self.gen.throw(value)
+    |     ~~~~~~~~~~~~~~^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "d:\AI80\student_management\main.py", line 184, in log_middleware
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 134, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 120, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 674, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     ...<3 lines>...
+    |     )
+    |     ^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 328, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "d:\AI80\student_management\controllers\rag_kb_controller.py", line 80, in list_kbs
+    |     kb_service = KnowledgeBaseService()
+    |   File "d:\AI80\student_management\services\rag\knowledge_base_service.py", line 19, in __init__
+    |     self.vdb = vector_db or VectorDatabase()
+    |                             ~~~~~~~~~~~~~~^^
+    |   File "d:\AI80\student_management\repositories\vector_db.py", line 15, in __init__
+    |     self.connect()
+    |     ~~~~~~~~~~~~^^
+    |   File "d:\AI80\student_management\repositories\vector_db.py", line 21, in connect
+    |     raise ConnectionError(f"连接Milvus失败: {e}")
+    | ConnectionError: 连接Milvus失败: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\main.py", line 222, in auth_middleware
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\main.py", line 184, in log_middleware
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 134, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 120, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 674, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 328, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\controllers\rag_kb_controller.py", line 80, in list_kbs
+    kb_service = KnowledgeBaseService()
+  File "d:\AI80\student_management\services\rag\knowledge_base_service.py", line 19, in __init__
+    self.vdb = vector_db or VectorDatabase()
+                            ~~~~~~~~~~~~~~^^
+  File "d:\AI80\student_management\repositories\vector_db.py", line 15, in __init__
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "d:\AI80\student_management\repositories\vector_db.py", line 21, in connect
+    raise ConnectionError(f"连接Milvus失败: {e}")
+ConnectionError: 连接Milvus失败: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+
+============================================================
+
+========================================
+
+
+========================================
+时间: 2026-05-13 12:16:41
+模块: student_management.main
+级别: ERROR
+文件: main.py:142
+函数: global_exception_handler
+-----------------------------------
+错误信息:
+
+============================================================
+全局异常捕获
+============================================================
+请求方法: GET
+请求路径: /ai/rag/knowledge-bases
+客户端IP: 127.0.0.1
+用户: 匿名
+错误类型: ConnectionError
+错误信息: 连接Milvus失败: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+============================================================
+完整堆栈跟踪:
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |                ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\anyio\_backends\_asyncio.py", line 783, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ~~~~~~~~~~~~~~~~~~^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    |     self.gen.throw(value)
+    |     ~~~~~~~~~~~~~~^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "d:\AI80\student_management\main.py", line 222, in auth_middleware
+    |     return await call_next(request)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ~~~~~~~~~~~~~~~~~~^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    |     self.gen.throw(value)
+    |     ~~~~~~~~~~~~~~^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "d:\AI80\student_management\main.py", line 184, in log_middleware
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 134, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 120, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 674, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     ...<3 lines>...
+    |     )
+    |     ^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 328, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "d:\AI80\student_management\controllers\rag_kb_controller.py", line 80, in list_kbs
+    |     kb_service = KnowledgeBaseService()
+    |   File "d:\AI80\student_management\services\rag\knowledge_base_service.py", line 19, in __init__
+    |     self.vdb = vector_db or VectorDatabase()
+    |                             ~~~~~~~~~~~~~~^^
+    |   File "d:\AI80\student_management\repositories\vector_db.py", line 15, in __init__
+    |     self.connect()
+    |     ~~~~~~~~~~~~^^
+    |   File "d:\AI80\student_management\repositories\vector_db.py", line 21, in connect
+    |     raise ConnectionError(f"连接Milvus失败: {e}")
+    | ConnectionError: 连接Milvus失败: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\main.py", line 222, in auth_middleware
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\main.py", line 184, in log_middleware
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 134, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 120, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 674, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 328, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\controllers\rag_kb_controller.py", line 80, in list_kbs
+    kb_service = KnowledgeBaseService()
+  File "d:\AI80\student_management\services\rag\knowledge_base_service.py", line 19, in __init__
+    self.vdb = vector_db or VectorDatabase()
+                            ~~~~~~~~~~~~~~^^
+  File "d:\AI80\student_management\repositories\vector_db.py", line 15, in __init__
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "d:\AI80\student_management\repositories\vector_db.py", line 21, in connect
+    raise ConnectionError(f"连接Milvus失败: {e}")
+ConnectionError: 连接Milvus失败: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+
+============================================================
+
+========================================
+
+
+========================================
+时间: 2026-05-13 12:16:42
+模块: student_management.main
+级别: ERROR
+文件: main.py:142
+函数: global_exception_handler
+-----------------------------------
+错误信息:
+
+============================================================
+全局异常捕获
+============================================================
+请求方法: GET
+请求路径: /ai/rag/knowledge-bases
+客户端IP: 127.0.0.1
+用户: 匿名
+错误类型: ConnectionError
+错误信息: 连接Milvus失败: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+============================================================
+完整堆栈跟踪:
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |                ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\anyio\_backends\_asyncio.py", line 783, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ~~~~~~~~~~~~~~~~~~^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    |     self.gen.throw(value)
+    |     ~~~~~~~~~~~~~~^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "d:\AI80\student_management\main.py", line 222, in auth_middleware
+    |     return await call_next(request)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ~~~~~~~~~~~~~~~~~~^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    |     self.gen.throw(value)
+    |     ~~~~~~~~~~~~~~^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "d:\AI80\student_management\main.py", line 184, in log_middleware
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 134, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 120, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 674, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     ...<3 lines>...
+    |     )
+    |     ^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 328, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "d:\AI80\student_management\controllers\rag_kb_controller.py", line 80, in list_kbs
+    |     kb_service = KnowledgeBaseService()
+    |   File "d:\AI80\student_management\services\rag\knowledge_base_service.py", line 19, in __init__
+    |     self.vdb = vector_db or VectorDatabase()
+    |                             ~~~~~~~~~~~~~~^^
+    |   File "d:\AI80\student_management\repositories\vector_db.py", line 15, in __init__
+    |     self.connect()
+    |     ~~~~~~~~~~~~^^
+    |   File "d:\AI80\student_management\repositories\vector_db.py", line 21, in connect
+    |     raise ConnectionError(f"连接Milvus失败: {e}")
+    | ConnectionError: 连接Milvus失败: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\main.py", line 222, in auth_middleware
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\main.py", line 184, in log_middleware
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 134, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 120, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 674, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 328, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\controllers\rag_kb_controller.py", line 80, in list_kbs
+    kb_service = KnowledgeBaseService()
+  File "d:\AI80\student_management\services\rag\knowledge_base_service.py", line 19, in __init__
+    self.vdb = vector_db or VectorDatabase()
+                            ~~~~~~~~~~~~~~^^
+  File "d:\AI80\student_management\repositories\vector_db.py", line 15, in __init__
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "d:\AI80\student_management\repositories\vector_db.py", line 21, in connect
+    raise ConnectionError(f"连接Milvus失败: {e}")
+ConnectionError: 连接Milvus失败: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+
+============================================================
+
+========================================
+
+
+========================================
+时间: 2026-05-13 12:16:43
+模块: student_management.main
+级别: ERROR
+文件: main.py:142
+函数: global_exception_handler
+-----------------------------------
+错误信息:
+
+============================================================
+全局异常捕获
+============================================================
+请求方法: GET
+请求路径: /ai/rag/knowledge-bases
+客户端IP: 127.0.0.1
+用户: 匿名
+错误类型: ConnectionError
+错误信息: 连接Milvus失败: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+============================================================
+完整堆栈跟踪:
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |                ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\anyio\_backends\_asyncio.py", line 783, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ~~~~~~~~~~~~~~~~~~^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    |     self.gen.throw(value)
+    |     ~~~~~~~~~~~~~~^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "d:\AI80\student_management\main.py", line 222, in auth_middleware
+    |     return await call_next(request)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ~~~~~~~~~~~~~~~~~~^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    |     self.gen.throw(value)
+    |     ~~~~~~~~~~~~~~^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "d:\AI80\student_management\main.py", line 184, in log_middleware
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 134, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 120, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 674, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     ...<3 lines>...
+    |     )
+    |     ^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 328, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "d:\AI80\student_management\controllers\rag_kb_controller.py", line 80, in list_kbs
+    |     kb_service = KnowledgeBaseService()
+    |   File "d:\AI80\student_management\services\rag\knowledge_base_service.py", line 19, in __init__
+    |     self.vdb = vector_db or VectorDatabase()
+    |                             ~~~~~~~~~~~~~~^^
+    |   File "d:\AI80\student_management\repositories\vector_db.py", line 15, in __init__
+    |     self.connect()
+    |     ~~~~~~~~~~~~^^
+    |   File "d:\AI80\student_management\repositories\vector_db.py", line 21, in connect
+    |     raise ConnectionError(f"连接Milvus失败: {e}")
+    | ConnectionError: 连接Milvus失败: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\main.py", line 222, in auth_middleware
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\main.py", line 184, in log_middleware
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 134, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 120, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 674, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 328, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\controllers\rag_kb_controller.py", line 80, in list_kbs
+    kb_service = KnowledgeBaseService()
+  File "d:\AI80\student_management\services\rag\knowledge_base_service.py", line 19, in __init__
+    self.vdb = vector_db or VectorDatabase()
+                            ~~~~~~~~~~~~~~^^
+  File "d:\AI80\student_management\repositories\vector_db.py", line 15, in __init__
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "d:\AI80\student_management\repositories\vector_db.py", line 21, in connect
+    raise ConnectionError(f"连接Milvus失败: {e}")
+ConnectionError: 连接Milvus失败: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+
+============================================================
+
+========================================
+
+
+========================================
+时间: 2026-05-13 14:06:07
+模块: student_management.main
+级别: ERROR
+文件: main.py:142
+函数: global_exception_handler
+-----------------------------------
+错误信息:
+
+============================================================
+全局异常捕获
+============================================================
+请求方法: GET
+请求路径: /ai/rag/knowledge-bases
+客户端IP: 127.0.0.1
+用户: 匿名
+错误类型: ConnectionError
+错误信息: 连接Milvus失败: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+============================================================
+完整堆栈跟踪:
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |                ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\anyio\_backends\_asyncio.py", line 783, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ~~~~~~~~~~~~~~~~~~^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    |     self.gen.throw(value)
+    |     ~~~~~~~~~~~~~~^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "d:\AI80\student_management\main.py", line 222, in auth_middleware
+    |     return await call_next(request)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ~~~~~~~~~~~~~~~~~~^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    |     self.gen.throw(value)
+    |     ~~~~~~~~~~~~~~^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "d:\AI80\student_management\main.py", line 184, in log_middleware
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 134, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 120, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 674, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     ...<3 lines>...
+    |     )
+    |     ^
+    |   File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 328, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "d:\AI80\student_management\controllers\rag_kb_controller.py", line 80, in list_kbs
+    |     kb_service = KnowledgeBaseService()
+    |   File "d:\AI80\student_management\services\rag\knowledge_base_service.py", line 19, in __init__
+    |     self.vdb = vector_db or VectorDatabase()
+    |                             ~~~~~~~~~~~~~~^^
+    |   File "d:\AI80\student_management\repositories\vector_db.py", line 15, in __init__
+    |     self.connect()
+    |     ~~~~~~~~~~~~^^
+    |   File "d:\AI80\student_management\repositories\vector_db.py", line 21, in connect
+    |     raise ConnectionError(f"连接Milvus失败: {e}")
+    | ConnectionError: 连接Milvus失败: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\main.py", line 222, in auth_middleware
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\main.py", line 184, in log_middleware
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 134, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 120, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 674, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Windows\.conda\envs\0309fastapi\Lib\site-packages\fastapi\routing.py", line 328, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\AI80\student_management\controllers\rag_kb_controller.py", line 80, in list_kbs
+    kb_service = KnowledgeBaseService()
+  File "d:\AI80\student_management\services\rag\knowledge_base_service.py", line 19, in __init__
+    self.vdb = vector_db or VectorDatabase()
+                            ~~~~~~~~~~~~~~^^
+  File "d:\AI80\student_management\repositories\vector_db.py", line 15, in __init__
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "d:\AI80\student_management\repositories\vector_db.py", line 21, in connect
+    raise ConnectionError(f"连接Milvus失败: {e}")
+ConnectionError: 连接Milvus失败: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+
+============================================================
+
+========================================
+

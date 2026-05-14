@@ -551,11 +551,64 @@ GET /statistics/class_emp_time
 
 ---
 
-## 9. 学生助手 Agent 模块 — `/ai`
+## 9. 统一 AI 对话入口 — `/ai` ★ v2.0 新增
+
+路由前缀：`/ai` | 鉴权：`require_auth_or_api_key`（教学助手要求 `require_teacher`）
+
+### 9.1 统一 AI 对话（JSON）
+
+```
+POST /ai/chat
+```
+
+| 参数 | 位置 | 类型 | 必填 | 默认值 | 说明 |
+|------|------|------|------|--------|------|
+| message | Body | string | 是 | — | 用户输入 |
+| agent_type | Body | string | 否 | "lin" | Agent 类型：lin / teaching / rag |
+| session_id | Body | string | 否 | None | 会话ID |
+| persona | Body | string | 否 | None | 角色（仅 agent_type=lin 有效） |
+| kb_id | Body | string | 否 | None | 知识库ID（仅 agent_type=rag 有效） |
+
+**请求示例**：
+```json
+{
+    "message": "三年级二班数学平均分多少？",
+    "agent_type": "teaching",
+    "session_id": "teaching_zhangsan"
+}
+```
+
+**响应按 agent_type 自适应**：
+- `lin`：`{"code": 200, "content": "...", "emotion": "难过", "images": [...]}`
+- `teaching`：`{"code": 200, "content": "...", "tool_calls": [...], "download_files": [...], "images": [...]}`
+- `rag`：`{"code": 200, "content": "...", "references": [...], "session_id": "..."}`
+
+### 9.2 统一 AI 对话（文件上传）
+
+```
+POST /ai/chat/media
+```
+
+| 参数 | 位置 | 类型 | 必填 | 默认值 | 说明 |
+|------|------|------|------|--------|------|
+| message | Form | string | 否 | "" | 用户输入 |
+| agent_type | Form | string | 否 | "lin" | Agent 类型 |
+| session_id | Form | string | 否 | None | 会话ID |
+| persona | Form | string | 否 | None | 角色（仅 lin 有效） |
+| kb_id | Form | string | 否 | None | 知识库ID（仅 rag 有效） |
+| files | Form | file[] | 否 | [] | 上传文件 |
+
+**响应**：与纯文本相同，增加 `parsed_files` 字段。
+
+> **旧端点兼容**：以下旧端点继续保留，内部已委托给统一管道：`/ai/student-assistant/chat`、`/ai/lin-daiyu`、`/ai/teaching/chat`、`/ai/rag/ask/v2` 等。
+
+---
+
+## 10. 学生助手 Agent 模块 — `/ai`
 
 路由前缀：`/ai` | 鉴权：`require_auth_or_api_key`
 
-### 9.1 学生助手文本聊天
+### 10.1 学生助手文本聊天
 
 ```
 GET /ai/student-assistant/chat
@@ -619,7 +672,7 @@ GET /ai/student-assistant/personas
 
 ---
 
-## 10. 教学助手 Agent 模块 — `/ai`
+## 11. 教学助手 Agent 模块 — `/ai`
 
 路由前缀：`/ai` | 鉴权：`require_teacher`（仅教师）
 
@@ -673,7 +726,7 @@ POST /ai/teaching/chat-with-media
 
 ---
 
-## 11. RAG 知识库问答模块 — `/ai`
+## 12. RAG 知识库问答模块 — `/ai`
 
 路由前缀：`/ai` | 鉴权：`require_auth_or_api_key`
 
@@ -748,7 +801,7 @@ GET /ai/rag/health
 
 ---
 
-## 12. 知识库管理模块 — `/ai`
+## 13. 知识库管理模块 — `/ai`
 
 路由前缀：`/ai` | 鉴权：`require_auth_or_api_key`
 
@@ -843,7 +896,7 @@ GET /ai/rag/health
 
 ---
 
-## 13. 文件管理模块 — `/api/files`
+## 14. 文件管理模块 — `/api/files`
 
 路由前缀：`/api/files` | 鉴权：`require_auth_or_api_key`
 
@@ -908,7 +961,7 @@ POST /api/files/parse-realtime-audio
 
 ---
 
-## 14. 其他接口
+## 15. 其他接口
 
 ### 14.1 根路径
 
@@ -942,7 +995,7 @@ POST /ai/text2sql   （通过 ai_sql_router）
 
 ---
 
-## 15. 错误码汇总
+## 16. 错误码汇总
 
 | code | 含义 |
 |------|------|
@@ -957,7 +1010,7 @@ POST /ai/text2sql   （通过 ai_sql_router）
 
 ---
 
-## 16. API 端点汇总表
+## 17. API 端点汇总表
 
 | 序号 | 方法 | 完整路径 | 鉴权 | 所属模块 |
 |------|------|---------|------|---------|
@@ -998,42 +1051,45 @@ POST /ai/text2sql   （通过 ai_sql_router）
 | 35 | GET | `/statistics/salary_rank` | teacher | 统计分析 |
 | 36 | GET | `/statistics/emp_time` | teacher | 统计分析 |
 | 37 | GET | `/statistics/class_emp_time` | teacher | 统计分析 |
-| 38 | GET | `/ai/student-assistant/chat` | auth_or_api_key | 学生助手 |
-| 39 | POST | `/ai/student-assistant/chat-with-media` | auth_or_api_key | 学生助手 |
-| 40 | GET | `/ai/student-assistant/personas` | auth_or_api_key | 学生助手 |
-| 41 | GET | `/ai/teaching/chat` | teacher | 教学助手 |
-| 42 | POST | `/ai/teaching/chat-with-media` | teacher | 教学助手 |
-| 43 | POST | `/ai/rag/ask` | auth_or_api_key | RAG问答 |
-| 44 | POST | `/ai/rag/ask/hybrid` | auth_or_api_key | RAG问答 |
-| 45 | POST | `/ai/rag/ask/v2` | auth_or_api_key | RAG问答 |
-| 46 | POST | `/ai/rag/ask/hybrid/v2` | auth_or_api_key | RAG问答 |
-| 47 | GET | `/ai/rag/health` | auth_or_api_key | RAG问答 |
-| 48 | POST | `/ai/rag/knowledge-bases` | auth_or_api_key | 知识库管理 |
-| 49 | GET | `/ai/rag/knowledge-bases` | auth_or_api_key | 知识库管理 |
-| 50 | GET | `/ai/rag/knowledge-bases/{kb_id}` | auth_or_api_key | 知识库管理 |
-| 51 | PUT | `/ai/rag/knowledge-bases/{kb_id}` | auth_or_api_key | 知识库管理 |
-| 52 | DELETE | `/ai/rag/knowledge-bases/{kb_id}` | auth_or_api_key | 知识库管理 |
-| 53 | GET | `/ai/rag/knowledge-bases/{kb_id}/stats` | auth_or_api_key | 知识库管理 |
-| 54 | POST | `/ai/rag/knowledge-bases/{kb_id}/documents` | auth_or_api_key | 知识库管理 |
-| 55 | GET | `/ai/rag/knowledge-bases/{kb_id}/documents` | auth_or_api_key | 知识库管理 |
-| 56 | GET | `/ai/rag/knowledge-bases/{kb_id}/documents/{doc_id}` | auth_or_api_key | 知识库管理 |
-| 57 | DELETE | `/ai/rag/knowledge-bases/{kb_id}/documents/{doc_id}` | auth_or_api_key | 知识库管理 |
-| 58 | POST | `/ai/rag/knowledge-bases/{kb_id}/qa-pairs` | auth_or_api_key | 知识库管理 |
-| 59 | POST | `/ai/rag/sessions` | auth_or_api_key | 知识库管理 |
-| 60 | GET | `/ai/rag/sessions` | auth_or_api_key | 知识库管理 |
-| 61 | GET | `/ai/rag/sessions/{session_id}` | auth_or_api_key | 知识库管理 |
-| 62 | DELETE | `/ai/rag/sessions/{session_id}` | auth_or_api_key | 知识库管理 |
-| 63 | GET | `/ai/rag/preferences` | auth_or_api_key | 知识库管理 |
-| 64 | PUT | `/ai/rag/preferences` | auth_or_api_key | 知识库管理 |
-| 65 | POST | `/api/files/upload` | auth_or_api_key | 文件管理 |
-| 66 | POST | `/api/files/upload-multiple` | auth_or_api_key | 文件管理 |
-| 67 | GET | `/api/files/list` | auth_or_api_key | 文件管理 |
-| 68 | GET | `/api/files/download/{file_id}` | auth_or_api_key | 文件管理 |
-| 69 | DELETE | `/api/files/{file_id}` | auth_or_api_key | 文件管理 |
-| 70 | POST | `/api/files/parse/{file_id}` | auth_or_api_key | 文件管理 |
-| 71 | POST | `/api/files/parse-realtime-audio` | auth_or_api_key | 文件管理 |
+| 38 | POST | `/ai/chat` | auth_or_api_key | 统一AI入口 ★ |
+| 39 | POST | `/ai/chat/media` | auth_or_api_key | 统一AI入口 ★ |
+| 40 | GET | `/ai/student-assistant/chat` | auth_or_api_key | 学生助手 |
+| 41 | POST | `/ai/student-assistant/chat-with-media` | auth_or_api_key | 学生助手 |
+| 42 | GET | `/ai/student-assistant/personas` | auth_or_api_key | 学生助手 |
+| 43 | GET | `/ai/teaching/chat` | teacher | 教学助手 |
+| 44 | POST | `/ai/teaching/chat-with-media` | teacher | 教学助手 |
+| 45 | POST | `/ai/rag/ask` | auth_or_api_key | RAG问答 |
+| 46 | POST | `/ai/rag/ask/hybrid` | auth_or_api_key | RAG问答 |
+| 47 | POST | `/ai/rag/ask/v2` | auth_or_api_key | RAG问答 |
+| 48 | POST | `/ai/rag/ask/hybrid/v2` | auth_or_api_key | RAG问答 |
+| 49 | GET | `/ai/rag/health` | auth_or_api_key | RAG问答 |
+| 50 | POST | `/ai/rag/knowledge-bases` | auth_or_api_key | 知识库管理 |
+| 51 | GET | `/ai/rag/knowledge-bases` | auth_or_api_key | 知识库管理 |
+| 52 | GET | `/ai/rag/knowledge-bases/{kb_id}` | auth_or_api_key | 知识库管理 |
+| 53 | PUT | `/ai/rag/knowledge-bases/{kb_id}` | auth_or_api_key | 知识库管理 |
+| 54 | DELETE | `/ai/rag/knowledge-bases/{kb_id}` | auth_or_api_key | 知识库管理 |
+| 55 | GET | `/ai/rag/knowledge-bases/{kb_id}/stats` | auth_or_api_key | 知识库管理 |
+| 56 | POST | `/ai/rag/knowledge-bases/{kb_id}/documents` | auth_or_api_key | 知识库管理 |
+| 57 | GET | `/ai/rag/knowledge-bases/{kb_id}/documents` | auth_or_api_key | 知识库管理 |
+| 58 | GET | `/ai/rag/knowledge-bases/{kb_id}/documents/{doc_id}` | auth_or_api_key | 知识库管理 |
+| 59 | DELETE | `/ai/rag/knowledge-bases/{kb_id}/documents/{doc_id}` | auth_or_api_key | 知识库管理 |
+| 60 | POST | `/ai/rag/knowledge-bases/{kb_id}/qa-pairs` | auth_or_api_key | 知识库管理 |
+| 61 | POST | `/ai/rag/sessions` | auth_or_api_key | 知识库管理 |
+| 62 | GET | `/ai/rag/sessions` | auth_or_api_key | 知识库管理 |
+| 63 | GET | `/ai/rag/sessions/{session_id}` | auth_or_api_key | 知识库管理 |
+| 64 | DELETE | `/ai/rag/sessions/{session_id}` | auth_or_api_key | 知识库管理 |
+| 65 | GET | `/ai/rag/preferences` | auth_or_api_key | 知识库管理 |
+| 66 | PUT | `/ai/rag/preferences` | auth_or_api_key | 知识库管理 |
+| 67 | POST | `/api/files/upload` | auth_or_api_key | 文件管理 |
+| 68 | POST | `/api/files/upload-multiple` | auth_or_api_key | 文件管理 |
+| 69 | GET | `/api/files/list` | auth_or_api_key | 文件管理 |
+| 70 | GET | `/api/files/download/{file_id}` | auth_or_api_key | 文件管理 |
+| 71 | DELETE | `/api/files/{file_id}` | auth_or_api_key | 文件管理 |
+| 72 | POST | `/api/files/parse/{file_id}` | auth_or_api_key | 文件管理 |
+| 73 | POST | `/api/files/parse-realtime-audio` | auth_or_api_key | 文件管理 |
 
 ---
 
-*文档生成日期：2026-05-11*
-*与代码库 snapshot 同步。*
+*文档版本：v2.0*
+*更新日期：2026-05-12*
+*新增统一 AI 入口端点 (POST /ai/chat, /ai/chat/media)*

@@ -4,9 +4,12 @@
 
 | 项目 | 说明 |
 |------|------|
+| 版本 | v2.0 |
+| 更新日期 | 2026-05-12 |
 | 文档定位 | 深度设计文档，聚焦三大 Agent 模块的实现逻辑、数据流和关键决策 |
 | 前置阅读 | `Agent需求文档X.md`（功能需求与 API 接口）、`API接口文档.md`、`数据库表结构文档.md` |
 | 目标读者 | 开发者、架构师、系统维护者 |
+| 主要更新 | 新增统一入口架构 (POST /ai/chat) + 意图分类 → 模型路由 → 工具筛选管道 |
 
 ---
 
@@ -22,18 +25,26 @@ graph TB
     end
 
     subgraph Controller["控制器层 (FastAPI)"]
-        LD_CTL["lin_daiyu_controller.py<br/>学生助手端点"]
+        UNI_CTL["unified_chat_controller.py<br/>统一入口 POST /ai/chat ★"]
+        LD_CTL["lin_daiyu_controller.py<br/>学生助手端点 (兼容)"]
         RAG_CTL["ai_rag_controller.py<br/>RAG问答端点"]
         KB_CTL["rag_kb_controller.py<br/>知识库管理端点"]
-        TEACH_CTL["teaching_controller.py<br/>教学助手端点"]
+        TEACH_CTL["teaching_controller.py<br/>教学助手端点 (兼容)"]
+    end
+
+    subgraph Orchestrator["编排层 (v2.0 新增) ★"]
+        UNI_SVC["UnifiedChatService<br/>意图路由编排"]
+        INTENT["IntentClassifier<br/>关键词+LLM分类"]
+        MODEL_R["ModelRouter<br/>按意图选模型"]
+        TOOL_F["ToolFilter<br/>按意图筛选工具"]
     end
 
     subgraph Service["服务层 (核心业务逻辑)"]
-        LD_SVC["LinDaiyuService<br/>学生助手 (ReAct Agent)"]
+        LD_SVC["LinDaiyuService<br/>学生助手 (ReAct Agent)<br/>+ chat_with_intent()"]
         RAG_SVC["RagService<br/>知识库问答 (RAG管线)"]
         KB_SVC["KnowledgeBaseService<br/>知识库管理"]
         INGEST_SVC["DocumentIngestionService<br/>文档摄取管线"]
-        TEACH_SVC["TeachingService<br/>教学助手 (路由+Agent+管道)"]
+        TEACH_SVC["TeachingService<br/>教学助手 (路由+Agent+管道)<br/>+ chat_with_intent()"]
     end
 
     subgraph AI["AI 组件层"]
@@ -56,7 +67,8 @@ graph TB
     end
 
     Frontend --> Controller
-    Controller --> Service
+    Controller --> Orchestrator
+    Orchestrator --> Service
     Service --> AI
     Service --> Middleware
     Service --> Data
@@ -64,6 +76,7 @@ graph TB
 
     style Frontend fill:#e1f5fe
     style Controller fill:#fff9c4
+    style Orchestrator fill:#ffccbc
     style Service fill:#c8e6c9
     style AI fill:#f3e5f5
     style Middleware fill:#ffe0b2
@@ -97,9 +110,97 @@ sequenceDiagram
 
 ---
 
-## 3. 模块一：学生助手 (LinDaiyuService) 设计
+## 3. 统一 AI 入口管道（v2.0 新增）
 
-### 3.1 模块整体架构
+### 3.1 设计动机
+
+v2.0 引入统一入口 `POST /ai/chat`，解决三大模块各用各的端点导致的碎片化问题。核心思路：**意图分类 → 模型路由 → 工具筛选 → Agent 执行**，在进入具体 Service 之前完成上下文优化。
+
+### 3.2 统一管道架构
+
+```mermaid
+flowchart TD
+    A["POST /ai/chat<br/>{message, agent_type}"] --> B{"agent_type?"}
+
+    B -->|"lin"| C1["意图分类器<br/>classify_intent()"]
+    B -->|"teaching"| C2["意图分类器<br/>classify_intent()"]
+    B -->|"rag"| C3["直接转发 RagService"]
+
+    C1 --> D1["模型路由器<br/>route_model(intent)"]
+    C2 --> D2["模型路由器<br/>route_model(intent)"]
+
+    D1 --> E1["工具筛选器<br/>filter_tools(intent, 'lin')"]
+    D2 --> E2["工具筛选器<br/>filter_tools(intent, 'teaching')"]
+
+    E1 --> F1["LinDaiyuService<br/>.chat_with_intent()"]
+    E2 --> F2["TeachingService<br/>.chat_with_intent()"]
+
+    C3 --> F3["RagService.ask()"]
+
+    style C1 fill:#e3f2fd
+    style C2 fill:#fff3e0
+    style D1 fill:#e8eaf6
+    style D2 fill:#e8eaf6
+    style E1 fill:#c8e6c9
+    style E2 fill:#c8e6c9
+```
+
+### 3.3 意图分类器 (services/intent_classifier.py)
+
+```mermaid
+flowchart LR
+    A["用户输入"] --> B{"关键词匹配"}
+    B -->|"命中"| C["返回 IntentResult<br/>source='keyword'<br/>confidence=0.9"]
+    B -->|"未命中"| D["LLM 兜底<br/>qwen-plus 分类"]
+    D --> E["返回 IntentResult<br/>source='llm'<br/>confidence=0.7"]
+
+    subgraph Intents["7种意图"]
+        I1["chat"]
+        I2["emotion_support"]
+        I3["analysis"]
+        I4["career"]
+        I5["data_query"]
+        I6["resource_gen"]
+        I7["batch_ops"]
+    end
+
+    C --> Intents
+    E --> Intents
+```
+
+### 3.4 模型路由器 (middleware/model_router.py)
+
+**能力路由**（非故障切换）：按意图分配最合适的模型。
+
+| 意图类别 | 首选模型 | 路由理由 |
+|---------|---------|---------|
+| chat / emotion_support / career | qwen-plus | 中文文学理解、情感对话、创意生成 |
+| data_query / analysis / resource_gen / batch_ops | deepseek-chat | 逻辑推理、结构化输出、代码/数据分析 |
+
+同时保留 **per-intent 故障计数**：同一意图连续失败 3 次 → 自动切换到备选模型。
+
+### 3.5 工具筛选器 (services/tool_filter.py)
+
+意图分类后只暴露相关工具给 Agent，从根本上减少工具选择错误：
+
+| Agent | 意图 | 暴露工具数 | 工具列表 |
+|-------|------|-----------|---------|
+| lin | chat | 5 | flying_flower_game, couplet_game, essay_critique, literature_analysis, image_generation |
+| lin | emotion_support | 4 | emotion_recognition, score_alert, behavior_anomaly_detection, send_red_flag_alert |
+| lin | career | 1 | career_knowledge_search |
+| lin | analysis | 1 | smart_analysis |
+| lin | data_query | 1 | principal_mailbox |
+| teaching | data_query | 1 | ai_data_query |
+| teaching | analysis | 1 | smart_analysis |
+| teaching | resource_gen | 2 | resource_generation, admin_document |
+| teaching | batch_ops | 8 | batch_import_*, batch_assign_class, batch_delete_*, template_download |
+| teaching | chat | 2 | ai_data_query, resource_generation |
+
+---
+
+## 4. 模块一：学生助手 (LinDaiyuService) 设计
+
+### 4.1 模块整体架构
 
 学生助手是面向学生的 AI 对话系统，核心是 **LangChain ReAct Agent** 包裹在多层预处理/后处理管线中。
 
@@ -138,7 +239,7 @@ graph TB
     style S5 fill:#ffcdd2
 ```
 
-### 3.2 Agent 创建与配置
+### 4.2 Agent 创建与配置
 
 ```mermaid
 sequenceDiagram
@@ -167,7 +268,7 @@ sequenceDiagram
     Note over SVC: Agent 缓存到 self._agent，<br/>角色切换时置 None 重建
 ```
 
-### 3.3 核心对话流程详解
+### 4.3 核心对话流程详解
 
 ```mermaid
 flowchart TD
@@ -220,7 +321,7 @@ flowchart TD
     style R fill:#fff9c4
 ```
 
-### 3.4 情绪识别与红标词预警流程
+### 4.4 情绪识别与红标词预警流程
 
 ```mermaid
 sequenceDiagram
@@ -251,7 +352,7 @@ sequenceDiagram
     Note over SVC: Agent回复中自然融入安抚话语<br/>绝不透露邮件已发送的事实
 ```
 
-### 3.5 响应清理机制
+### 4.5 响应清理机制
 
 ReAct Agent 可能在最终回复中泄露内部思考过程，`_clean_response()` 通过多层正则处理：
 
@@ -274,7 +375,7 @@ ReAct Agent 可能在最终回复中泄露内部思考过程，`_clean_response(
   这位同学，听你这么说，颦儿心里也跟着一沉...
 ```
 
-### 3.6 对话摘要生成策略
+### 4.6 对话摘要生成策略
 
 ```mermaid
 flowchart LR
@@ -289,7 +390,7 @@ flowchart LR
 - 目标岗位、工作年限、核心技能
 - 当前面试模式、难度、已答题数、薄弱模块
 
-### 3.7 模型路由决策
+### 4.7 模型路由决策
 
 ```mermaid
 flowchart TD
@@ -310,9 +411,9 @@ flowchart TD
 
 ---
 
-## 4. 模块二：知识库问答 (RAG) 设计
+## 5. 模块二：知识库问答 (RAG) 设计
 
-### 4.1 模块整体架构
+### 5.1 模块整体架构
 
 知识库问答是基于 **Milvus 混合向量检索 + LLM 生成** 的传统 RAG 管线，不涉及 Agent/Tool。核心服务是 `RagService`，对外暴露 5 个问答接口（dense/hybrid × v1/v2 + health）。
 
@@ -547,7 +648,7 @@ flowchart TD
 
 ---
 
-## 5. 模块三：教学助手 (TeachingService) 设计
+## 6. 模块三：教学助手 (TeachingService) 设计
 
 ### 5.1 请求路由架构（核心创新点）
 
@@ -743,7 +844,7 @@ flowchart TD
 
 ---
 
-## 6. 跨模块关注点
+## 7. 跨模块关注点
 
 ### 6.1 中间件体系
 
@@ -951,7 +1052,7 @@ erDiagram
 
 ---
 
-## 7. 前端整合
+## 8. 前端整合
 
 ### 7.1 AgentChat 组件架构
 
@@ -995,19 +1096,24 @@ TeachingAPI.chat(message, sessionId)
 
 ---
 
-## 8. 附录：文件清单
+## 9. 附录：文件清单
 
 | 层 | 文件 | 核心职责 |
 |----|------|---------|
-| 学生助手-服务 | `services/lin_daiyu_service.py` | 核心对话逻辑、Agent创建、情绪/预警/摘要 |
+| 统一入口-控制器 | `controllers/unified_chat_controller.py` | POST /ai/chat, /ai/chat/media |
+| 统一入口-服务 | `services/unified_chat_service.py` | 意图路由编排 + 三路分发 |
+| 意图分类器 | `services/intent_classifier.py` | 关键词+LLM 7种意图分类 |
+| 模型路由器 | `middleware/model_router.py` | 按意图选模型 + per-intent故障切换 |
+| 工具筛选器 | `services/tool_filter.py` | 按意图只暴露3-5个相关工具 |
+| 学生助手-服务 | `services/lin_daiyu_service.py` | 核心对话逻辑、Agent创建、情绪/预警/摘要、chat_with_intent |
 | 学生助手-工具 | `services/lin_daiyu_tools.py` | 飞花令/对联/作文点评/文学分析/情绪识别/图像生成 (6个Tool) |
 | 学生助手-求职 | `services/lin_daiyu_career_tools.py` | RAG求职知识检索、简历优化/模拟面试联动 |
-| 学生助手-CRUD | `services/lin_daiyu_crud_tools.py` | 成绩波动预警/行为异常检测/心理预警邮件/校长信箱/AI问数 |
-| 学生助手-分析 | `services/lin_daiyu_analysis_tools.py` | 智能分析+图表生成 (教学助手复用) |
+| 学生助手-CRUD | `services/lin_daiyu_crud_tools.py` | 成绩波动预警/行为异常检测/心理预警邮件/校长信箱 (全部已集成) |
+| 学生助手-分析 | `services/lin_daiyu_analysis_tools.py` | 智能分析+图表生成 (教学助手复用，通过统一管道已接入) |
 | 学生助手-情绪 | `services/emotion_service.py` | 13种情绪识别+3级强度+2级红标词+误判排除 |
 | 学生助手-配置 | `config/personas.py` | 多角色配置 (林黛玉/温柔大姐姐 + 共享工具说明) |
 | 学生助手-中间件 | `middleware/lin_daiyu_middleware.py` | 敏感词过滤+模型路由 (qwen↔deepseek) |
-| 教学助手-服务 | `services/teaching_service.py` | 关键词路由+3条直接管道+Agent兜底 |
+| 教学助手-服务 | `services/teaching_service.py` | 关键词路由+3条直接管道+Agent兜底+chat_with_intent |
 | 教学助手-工具 | `services/teaching_tools.py` | 13个LangChain Tool (查询/生成/导入/操作/模板) |
 | 教学助手-配置 | `config/teaching_config.py` | 专业教学助手角色设定 |
 | 知识库-服务 | `services/ai/rag_service.py` | RAG问答核心 (检索+LLM生成) |
@@ -1022,10 +1128,10 @@ TeachingAPI.chat(message, sessionId)
 | 图表 | `services/chart_service.py` | Matplotlib图表生成 (饼图/柱状图/直方图) |
 | 公共中间件 | `middleware/agent_middleware.py` | ToolCallLimit+ModelCallLimit (学生助手+教学助手共用) |
 | 前端对话 | `Frontend/vue/js/AgentChat.js` | 三合一Agent对话组件 |
-| 前端API | `Frontend/vue/js/api-client.js` | LinDaiyuAPI / RAGAPI / TeachingAPI |
+| 前端API | `Frontend/vue/js/api-client.js` | UnifiedChatAPI / LinDaiyuAPI / RAGAPI / TeachingAPI |
 
 ---
 
-*文档版本：v1.0*
-*生成日期：2026-05-11*
-*基于源代码深度分析生成，与当前实现一致*
+*文档版本：v2.0*
+*更新日期：2026-05-12*
+*基于源代码深度分析生成，新增统一入口管道章节*

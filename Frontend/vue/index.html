@@ -1139,7 +1139,6 @@
       box-shadow: var(--shadow-floating);
       display: flex;
       flex-direction: column;
-      overflow: hidden;
     }
 
     /* 面板拖拽把手 */
@@ -1228,8 +1227,14 @@
       gap: 6px;
       padding: 8px 12px;
       border-bottom: 1px solid var(--c-border);
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow-x: auto;
       align-items: center;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .agent-quick-actions::-webkit-scrollbar {
+      display: none;
     }
     .agent-quick-btn {
       padding: 4px 10px;

@@ -75,18 +75,14 @@ const AgentChat = {
           <!-- 求职快捷入口（仅学生助手） -->
           <div v-if="currentAgent === 'lin'" class="agent-quick-actions">
             <button class="agent-quick-btn" :class="{ active: careerMode === 'resume' }" @click="startResumeMode" title="简历诊断、逐字润色、对标JD优化">📄 简历优化</button>
-            <div class="agent-mode-dropdown">
-              <button class="agent-quick-btn" :class="{ active: careerMode === 'interview' }" @click.stop="toggleInterviewMenu" title="全真模拟面试、实时答题点评">🎯 模拟面试</button>
-              <div class="agent-mode-menu" v-if="showInterviewMenu">
-                <div class="agent-mode-item" v-for="m in interviewModes" :key="m.key" @click.stop="startInterviewMode(m)">{{ m.label }}</div>
-              </div>
-            </div>
-            <div class="agent-mode-dropdown" v-if="careerMode === 'interview'">
-              <button class="agent-quick-btn" @click.stop="toggleChangeMenu">🔄 {{ interviewModeLabel }}</button>
-              <div class="agent-mode-menu" v-if="showChangeMenu">
-                <div class="agent-mode-item" v-for="m in interviewModes" :key="m.key" @click.stop="switchInterviewMode(m)">{{ m.label }}</div>
-              </div>
-            </div>
+            <button
+              v-for="m in interviewModes"
+              :key="m.key"
+              class="agent-quick-btn"
+              :class="{ active: careerMode === 'interview' && interviewMode === m.key }"
+              @click="handleInterviewClick(m)"
+              :title="'全真模拟面试 - ' + m.label"
+            >🎯 {{ m.label }}</button>
           </div>
 
           <!-- 消息列表 -->
@@ -268,8 +264,6 @@ const AgentChat = {
       // 求职模式状态
       careerMode: '',
       interviewMode: 'general',
-      showInterviewMenu: false,
-      showChangeMenu: false,
       interviewModes: [
         { key: 'general', label: '通用面' },
         { key: 'professional', label: '专业面' },
@@ -357,11 +351,6 @@ const AgentChat = {
     currentAvatar() {
       if (this.currentAgent === 'lin') return this.personaAvatar
       return this.currentAgentInfo.avatar
-    },
-
-    interviewModeLabel() {
-      const m = this.interviewModes.find(x => x.key === this.interviewMode)
-      return m ? m.label : '切换模式'
     },
 
     fabAvatar() {
@@ -745,46 +734,24 @@ const AgentChat = {
     // ---- 求职快捷入口 ----
 
     startResumeMode() {
-      this.showInterviewMenu = false
-      this.showChangeMenu = false
       this.careerMode = 'resume'
       this.draft = '简历优化'
       this.send()
     },
 
     closeMenus() {
-      this.showInterviewMenu = false
-      this.showChangeMenu = false
+      // dropdown menus removed; kept for template compatibility
     },
 
-    toggleInterviewMenu() {
+    handleInterviewClick(m) {
       if (this.careerMode === 'interview') {
-        // Already in interview mode, show change menu instead
-        this.showInterviewMenu = false
-        this.showChangeMenu = !this.showChangeMenu
-        return
+        this.interviewMode = m.key
+        this.draft = `切换到${m.label}模式`
+      } else {
+        this.interviewMode = m.key
+        this.careerMode = 'interview'
+        this.draft = `开始模拟面试 - ${m.label}`
       }
-      this.showChangeMenu = false
-      this.showInterviewMenu = !this.showInterviewMenu
-    },
-
-    startInterviewMode(m) {
-      this.interviewMode = m.key
-      this.careerMode = 'interview'
-      this.showInterviewMenu = false
-      this.draft = `开始模拟面试 - ${m.label}`
-      this.send()
-    },
-
-    toggleChangeMenu() {
-      this.showInterviewMenu = false
-      this.showChangeMenu = !this.showChangeMenu
-    },
-
-    switchInterviewMode(m) {
-      this.interviewMode = m.key
-      this.showChangeMenu = false
-      this.draft = `切换到${m.label}模式`
       this.send()
     },
   },

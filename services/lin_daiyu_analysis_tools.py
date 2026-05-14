@@ -203,25 +203,27 @@ def create_analysis_tools(user_role: str = "student"):
     def _analyze_salary_ranking(db, top_n, class_id) -> str:
         from services.chart_service import generate_bar_chart
 
-        question = "查询就业信息，包括学生姓名、薪资、公司名称、班级名称（通过stu_id关联student表，class_id关联class_info表），按薪资从高到低排序，排除薪资为空的记录"
+        scope = f"班级{class_id}" if class_id else "全校"
+        question = (
+            f"查询{class_id}班所有学生的就业信息，包括学生姓名、薪资、公司名称、班级名称"
+            if class_id else
+            "查询所有就业信息，包括学生姓名、薪资、公司名称、班级名称（通过stu_id关联student表，class_id关联class_info表），按薪资从高到低排序，排除薪资为空的记录"
+        )
         data = _query_via_text2sql(db, question)
 
         if not data:
-            return json.dumps({"error": "未找到就业数据"}, ensure_ascii=False)
+            return json.dumps({"error": f"未找到{scope}的就业数据"}, ensure_ascii=False)
 
-        # 过滤掉薪资为空的记录，并在代码层面做class_id过滤
         valid = [d for d in data if d.get('salary') is not None]
-        if class_id:
-            valid = [d for d in valid if d.get('class_id') == class_id]
         valid.sort(key=lambda d: d.get('salary', 0), reverse=True)
         valid = valid[:top_n]
 
         if not valid:
-            return json.dumps({"error": "未找到符合条件的就业数据"}, ensure_ascii=False)
+            return json.dumps({"error": f"未找到{scope}符合条件的就业数据"}, ensure_ascii=False)
 
         categories = [f"{d.get('name', '?')}({d.get('class_name', '?')})" for d in valid]
         values = [d['salary'] for d in valid]
-        title = f"就业薪资排名 TOP{len(valid)}"
+        title = f"{scope}就业薪资排名 TOP{len(valid)}"
 
         chart = generate_bar_chart(categories, values, title,
                                    xlabel="学生", ylabel="薪资(元/月)",
@@ -230,6 +232,7 @@ def create_analysis_tools(user_role: str = "student"):
         return json.dumps({
             "analysis": {
                 "type": "薪资排名",
+                "scope": scope,
                 "top_n": len(valid),
                 "details": [{"name": d.get('name', ''), "salary": d['salary'],
                             "company": d.get('company', '')} for d in valid]

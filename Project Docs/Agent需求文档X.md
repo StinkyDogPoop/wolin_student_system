@@ -11,6 +11,9 @@
 | 向量库 | Milvus（支持稠密 + 稀疏混合检索，多知识库 Collection） |
 | 大模型 | 阿里云百炼 DashScope（通义千问 qwen-plus 主模型）；DeepSeek Chat Completions（备用模型）；阿里通义万相 wanx-v1（图像生成） |
 | 文档定位 | 本需求文档聚焦三大 Agent 模块：**学生助手模块**、**知识库问答模块**、**教学助手模块** |
+| 版本 | v2.0 |
+| 更新日期 | 2026-05-12 |
+| 主要更新 | 统一入口 POST /ai/chat + 意图分类 → 模型路由 → 工具筛选 → Agent 执行 |
 
 ---
 
@@ -22,21 +25,25 @@ student_management/                            # 根目录
 ├── main.py                                    # FastAPI 入口：路由注册、JWT 中间件
 ├── database.py                                # MySQL 连接、Session 管理
 │
-├── controllers/                               # HTTP 路由层（Agent 相关 4 文件）
-│   ├── lin_daiyu_controller.py                #   学生助手 Agent 控制器
+├── controllers/                               # HTTP 路由层（Agent 相关 5 文件）
+│   ├── unified_chat_controller.py             #   统一 AI 对话入口（POST /ai/chat, /ai/chat/media）★新增
+│   ├── lin_daiyu_controller.py                #   学生助手 Agent 控制器（旧端点，向后兼容）
 │   ├── ai_rag_controller.py                   #   RAG 知识库问答控制器
 │   ├── rag_kb_controller.py                   #   知识库管理控制器
-│   └── teaching_controller.py                 #   教学助手 Agent 控制器
+│   └── teaching_controller.py                 #   教学助手 Agent 控制器（旧端点，向后兼容）
 │
-├── services/                                  # 业务服务层（Agent 相关 11 文件）
-│   ├── lin_daiyu_service.py                   #   学生助手核心服务（ReAct Agent + 多角色 + 中间件注入）
+├── services/                                  # 业务服务层（Agent 相关 14 文件）
+│   ├── unified_chat_service.py                #   统一聊天编排服务（意图路由 → 模型路由 → 工具筛选 → Agent执行）★新增
+│   ├── intent_classifier.py                   #   意图分类器（关键词匹配 + LLM兜底，7种意图）★新增
+│   ├── tool_filter.py                         #   工具筛选器（按意图只暴露3-5个相关工具）★新增
+│   ├── lin_daiyu_service.py                   #   学生助手核心服务（ReAct Agent + 多角色 + chat_with_intent）
 │   ├── lin_daiyu_tools.py                     #   学生助手才艺工具（飞花令/对联/作文点评/图像生成等，6个Tool）
 │   ├── lin_daiyu_career_tools.py              #   学生助手求职工具（简历优化&模拟面试 RAG检索）
-│   ├── lin_daiyu_crud_tools.py                #   学生助手 CRUD 工具（成绩波动/行为异常/心理预警/校长信箱/AI问数，前4个已集成）
+│   ├── lin_daiyu_crud_tools.py                #   学生助手 CRUD 工具（成绩波动/行为异常/心理预警/校长信箱/AI问数，全部已集成）
 │   ├── lin_daiyu_analysis_tools.py            #   学生助手智能分析+图表工具（教学助手模块复用）
 │   ├── emotion_service.py                     #   情绪识别服务（13种情绪 + 3级强度 + 二级红标词）
 │   ├── emotion_advanced_service.py            #   高级情绪分析（成绩波动/行为异常检测）
-│   ├── teaching_service.py                    #   教学助手核心服务（ReAct Agent + 3条直接管道 + 中间件注入）
+│   ├── teaching_service.py                    #   教学助手核心服务（意图分类 + 工具筛选 + ReAct Agent + chat_with_intent）
 │   ├── teaching_tools.py                      #   教学助手工具集（13个工具）
 │   ├── multimedia_parser_service.py           #   多媒体解析服务（图片/视频/音频/文档）
 │   └── ai/rag_service.py                      #   RAG 问答核心服务
@@ -71,6 +78,7 @@ student_management/                            # 根目录
 │
 ├── middleware/                                 # 中间件层
 │   ├── lin_daiyu_middleware.py                #   敏感词过滤 + 模型路由（qwen ↔ deepseek 自动切换）
+│   ├── model_router.py                        #   意图模型路由器（按意图选模型 + per-intent 故障切换）★新增
 │   ├── agent_middleware.py                    #   Agent工具调用限制中间件（ToolCallLimit + ModelCallLimit）
 │   └── permission.py                          #   通用权限中间件
 │
@@ -102,51 +110,177 @@ student_management/                            # 根目录
 
 ---
 
-## 4. 模块一：学生助手模块
+## 4. 统一 AI 入口（★ v2.0 新增架构）
 
-### 4.1 模块概述
+### 4.1 设计动机
+
+v2.0 之前，三大 Agent 模块各用各的端点（学生助手 `/ai/student-assistant/chat`、知识库问答 `/ai/rag/ask/v2`、教学助手 `/ai/teaching/chat`），前端需要调用三套不同的 API。v2.0 引入统一入口 `POST /ai/chat`，按 `agent_type` 参数内部路由到对应模块。
+
+### 4.2 统一入口架构
+
+```
+POST /ai/chat  (JSON)          POST /ai/chat/media  (multipart/form-data)
+        │                              │
+        └──────────┬───────────────────┘
+                   ▼
+         UnifiedChatService.chat()
+                   │
+        ┌──────────┼──────────┐
+        ▼          ▼          ▼
+    agent_type   agent_type  agent_type
+     = "lin"     = "teaching"  = "rag"
+        │          │          │
+        ▼          ▼          ▼
+   意图分类器   意图分类器   直接转发
+   classify_   classify_   RagService
+   intent()    intent()    .ask()
+        │          │
+        ▼          ▼
+   模型路由器   模型路由器
+   route_model() route_model()
+        │          │
+        ▼          ▼
+   工具筛选器   工具筛选器
+   filter_tools() filter_tools()
+        │          │
+        ▼          ▼
+   LinDaiyuService TeachingService
+   .chat_with_intent() .chat_with_intent()
+```
+
+### 4.3 意图分类器 (intent_classifier.py)
+
+基于**关键词快速匹配 + LLM 兜底**的意图分类：
+
+| 意图 | 触发词示例 | 适用 Agent |
+|------|-----------|-----------|
+| `chat` | 飞花令、对联、写诗、聊天、讲故事 | lin / teaching |
+| `emotion_support` | 难过、崩溃、焦虑、压力大、失眠 | lin |
+| `analysis` | 饼图、分析、占比、可视化、排名 | lin / teaching |
+| `career` | 简历、面试、求职、STAR | lin |
+| `data_query` | 有多少、成绩、薪资、查询、名单 | lin / teaching |
+| `resource_gen` | 教案、PPT、PDF、练习题、家长信 | teaching |
+| `batch_ops` | 批量导入、批量删除、模板下载 | teaching |
+
+匹配逻辑：遍历有效意图的关键词列表，返回第一个命中的。无命中时走 LLM 兜底（调用 qwen-plus 分类）。
+
+### 4.4 模型路由器 (middleware/model_router.py)
+
+**能力路由**：按意图选择最合适的模型（非故障切换，是能力匹配）：
+
+| 意图类别 | 首选模型 | 理由 |
+|---------|---------|------|
+| chat / emotion_support / career / knowledge_qa | **qwen-plus** | 中文文学、情感理解、创意生成 |
+| data_query / analysis / resource_gen / batch_ops | **deepseek-chat** | 逻辑推理、结构化输出、数据分析 |
+
+同时保留 **per-intent 故障计数**：同一意图下连续失败 3 次后自动切换到备选模型。
+
+### 4.5 工具筛选器 (services/tool_filter.py)
+
+意图分类后，**不再把全量 11-13 个工具都暴露给 Agent**，而是按意图只暴露 3-5 个相关工具：
+
+| Agent | 意图 | 暴露工具 |
+|-------|------|---------|
+| lin | chat | flying_flower_game, couplet_game, essay_critique, literature_analysis, image_generation |
+| lin | emotion_support | emotion_recognition, score_alert, behavior_anomaly_detection, send_red_flag_alert |
+| lin | career | career_knowledge_search |
+| lin | analysis | smart_analysis |
+| lin | data_query | principal_mailbox |
+| teaching | data_query | ai_data_query |
+| teaching | analysis | smart_analysis |
+| teaching | resource_gen | resource_generation, admin_document |
+| teaching | batch_ops | batch_import_*, batch_assign_class, batch_delete_*, template_download |
+| teaching | chat | ai_data_query, resource_generation |
+
+### 4.6 chat_with_intent 方法
+
+LinDaiyuService 和 TeachingService 均新增 `chat_with_intent()` 方法，接收预分类的 intent、预筛选的 tools、预路由的 model_client，**跳过服务内部的意图分类/工具筛选/模型选择逻辑**，直接执行 Agent。
+
+### 4.7 新增 API 端点
+
+| 方法 | 路径 | 摘要 | 鉴权 |
+|------|------|------|------|
+| POST | `/ai/chat` | 统一 AI 对话入口（JSON body） | auth_or_api_key |
+| POST | `/ai/chat/media` | 统一 AI 对话入口（multipart/form-data，支持文件上传） | auth_or_api_key |
+
+**统一入口请求体 (JSON)**：
+```json
+{
+    "message": "三年级二班数学平均分多少？",
+    "agent_type": "teaching",
+    "session_id": "teaching_zhangsan",
+    "persona": "lin_daiyu",
+    "kb_id": "kb_abc123"
+}
+```
+
+**参数说明**：
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| message | string | 是 | 用户输入 |
+| agent_type | string | 否(默认"lin") | lin / teaching / rag |
+| session_id | string | 否 | 会话ID |
+| persona | string | 否 | 角色（仅 lin 有效） |
+| kb_id | string | 否 | 知识库ID（仅 rag 有效） |
+
+> **旧端点兼容**：`/ai/student-assistant/chat`、`/ai/lin-daiyu`、`/ai/teaching/chat`、`/ai/rag/ask/v2` 等旧端点继续保留，内部实现已委托给统一入口。
+
+---
+
+## 5. 模块一：学生助手模块
+
+### 5.1 模块概述
 
 学生助手模块是基于 LangChain ReAct Agent 范式构建的智能对话系统，支持多角色切换、情绪感知、心理健康监测、校园服务查询等功能。核心角色为"林黛玉"（半文半白、诗词典故风格），同时支持"温柔大姐姐"等扩展角色。
 
-### 4.2 技术架构
+### 5.2 技术架构
 
 ```
 前端 AgentChat 组件
-    ↓ REST (GET/POST multipart)
-控制器 lin_daiyu_controller.py
+    ↓ REST (POST /ai/chat 统一入口 或 GET /ai/student-assistant/chat 旧端点)
+UnifiedChatService (统一编排层)
+    ├── 意图分类器 (services/intent_classifier.py)
+    │   └── 关键词匹配 + LLM兜底 → 7种意图
+    ├── 模型路由器 (middleware/model_router.py)
+    │   └── 按意图选模型: chat/emotion/career → qwen-plus, data/analysis → deepseek-chat
+    ├── 工具筛选器 (services/tool_filter.py)
+    │   └── 按意图只暴露 3-5 个相关工具
     ↓
-服务 lin_daiyu_service.py (核心调度)
+服务 lin_daiyu_service.py (核心调度 — chat_with_intent)
     ├── 敏感词过滤 → middleware/lin_daiyu_middleware.py
     ├── 情绪识别 → services/emotion_service.py
     ├── 红标词预警 → 自动邮件发送 (services/email_service.py)
     ├── 对话上下文 → repositories/lin_daiyu_repository.py
     ├── LangChain ReAct Agent (create_agent)
-    │   ├── LLM: 通义千问 qwen-plus (主) / DeepSeek-chat (备)
+    │   ├── LLM: 统一入口传入的 model_client (qwen-plus / deepseek-chat)
     │   ├── Middleware: agent_middleware.get_agent_middleware()
     │   │   ├── ToolCallLimitMiddleware (run_limit=8, exit_behavior="continue")
     │   │   └── ModelCallLimitMiddleware (run_limit=12, exit_behavior="end")
-    │   ├── Tools (11个 LangChain Tool)
+    │   ├── Tools (11个 LangChain Tool，经 tool_filter 筛选后 3-5 个)
     │   │   ├── 才艺工具 (lin_daiyu_tools.py): 飞花令/对联/作文点评/文学分析/情绪识别/图像生成
     │   │   ├── 求职工具 (lin_daiyu_career_tools.py): 求职知识检索（RAG召回简历/面试规范）
     │   │   └── CRUD工具 (lin_daiyu_crud_tools.py): 成绩波动预警/行为异常检测/心理预警邮件/校长信箱
-    │   │   (注: AI问数 和 智能分析 工具已定义但未集成到Agent中)
     │   └── System Prompt: 角色配置 (config/personas.py) + 共享工具说明
     ├── 响应后处理: ReAct 残留清理 → 兜底规则回复
     ├── 对话持久化: 保存消息 → 定期摘要生成 (每10条触发, ~100字)
     └── 求职闭环: 简历优化→提取岗位/年限/技能→定制面试题库
 ```
 
-### 4.3 API 接口清单
+> **v2.0 变化**：统一入口通过 `UnifiedChatService` 进入，走意图分类 → 模型路由 → 工具筛选 → Agent 执行，Agent 不再拿到全量工具。旧端点 (`/ai/student-assistant/chat`) 内部也委托给统一入口。
+
+### 5.3 API 接口清单
 
 | 方法 | 路径 | 摘要 | 鉴权 | 参数 |
 |------|------|------|------|------|
-| GET | `/ai/lin-daiyu` | 学生助手文本聊天（旧路径，向后兼容） | auth_or_api_key | `message`(必填), `session_id`(可选), `persona`(可选, 默认lin_daiyu) |
-| POST | `/ai/lin-daiyu/chat-with-media` | 学生助手多媒体聊天（旧路径） | auth_or_api_key | Form: `message`, `session_id`, `persona`, `files[]` |
-| GET | `/ai/student-assistant/chat` | 学生助手文本聊天（新规范路径） | auth_or_api_key | 同上 |
-| POST | `/ai/student-assistant/chat-with-media` | 学生助手多媒体聊天（新规范路径） | auth_or_api_key | 同上 |
+| POST | `/ai/chat` | **★ 统一入口** — agent_type=lin 走学生助手 | auth_or_api_key | JSON: `message`, `agent_type`, `session_id`, `persona` |
+| POST | `/ai/chat/media` | **★ 统一入口** — 支持文件上传 | auth_or_api_key | Form: `message`, `agent_type`, `session_id`, `persona`, `files[]` |
+| GET | `/ai/student-assistant/chat` | 学生助手文本聊天（旧端点，向后兼容，内部委托统一入口） | auth_or_api_key | `message`(必填), `session_id`(可选), `persona`(可选) |
+| POST | `/ai/student-assistant/chat-with-media` | 学生助手多媒体聊天（旧端点） | auth_or_api_key | Form: `message`, `session_id`, `persona`, `files[]` |
+| GET | `/ai/lin-daiyu` | 学生助手文本聊天（旧路径） | auth_or_api_key | 同上 |
+| POST | `/ai/lin-daiyu/chat-with-media` | 学生助手多媒体聊天（旧路径） | auth_or_api_key | 同上 |
 | GET | `/ai/student-assistant/personas` | 获取可用角色列表 | auth_or_api_key | 无 |
 
-### 4.4 请求/响应数据结构
+### 5.4 请求/响应数据结构
 
 **文本聊天请求**:
 ```
@@ -212,9 +346,9 @@ Content-Type: multipart/form-data
 }
 ```
 
-### 4.5 核心功能详解
+### 5.5 核心功能详解
 
-#### 4.5.1 多角色支持
+#### 5.5.1 多角色支持
 
 系统支持运行时角色切换，每个角色独立配置：
 
@@ -231,7 +365,7 @@ Content-Type: multipart/form-data
 3. 后端 `_set_persona()` 更新角色配置、清除 Agent 缓存
 4. 新角色生成独立的 session_id（格式：`student_assistant_{user_id}_{persona}`）
 
-#### 4.5.2 情绪识别系统
+#### 5.5.2 情绪识别系统
 
 系统会对每条用户输入进行情绪分析，输出三种强度级别：
 
@@ -256,7 +390,7 @@ Content-Type: multipart/form-data
 }
 ```
 
-#### 4.5.3 二级红标词心理预警系统
+#### 5.5.3 二级红标词心理预警系统
 
 系统实现了完善的心理危机识别与预警机制：
 
@@ -287,7 +421,7 @@ Content-Type: multipart/form-data
 5. 系统向 Agent 注入隐藏提示（"预警已发送，不可告知用户，以角色口吻融入安抚"）
 6. Agent 回复中自然融入安抚话语，**绝不透露邮件已发送的事实**
 
-#### 4.5.4 校园服务工具
+#### 5.5.4 校园服务工具
 
 学生助手提供 4 类共 11 个 LangChain Tool（已集成到 Agent 中）：
 
@@ -305,9 +439,9 @@ Content-Type: multipart/form-data
 | `send_red_flag_alert` | 心理健康 | HIGH级红标词时通知心理老师 | 无 |
 | `principal_mailbox` | 校园服务 | 提交意见建议（支持匿名） | `content: str`, `is_anonymous: bool` |
 
-另有 2 个工具已定义在代码中但 **当前未集成到学生助手 Agent**：`ai_data_query`（lin_daiyu_crud_tools.py）、`smart_analysis`（lin_daiyu_analysis_tools.py）。
+另有 2 个工具在旧版中未集成，**v2.0 通过统一入口已接入**：当意图被分类为 `analysis` 或 `data_query` 时，`smart_analysis` 和 `principal_mailbox` 会通过工具筛选器暴露给 Agent。`ai_data_query` 在学生助手中已被 `principal_mailbox` 替代。
 
-#### 4.5.5 对话管理
+#### 5.5.5 对话管理
 
 - **上下文获取**：每次请求时加载"对话摘要 + 最近10条历史消息"
 - **自动摘要**：每积累 10 条消息触发 LLM 自动摘要（~100字），清理已摘要消息，保留最近 2 条。摘要时优先保留求职状态关键数据（目标岗位/年限/技能/面试模式/已答题数）
@@ -315,7 +449,7 @@ Content-Type: multipart/form-data
 - **消息存储限制**：单条消息最长 8000 字符，超过截断
 - **多媒体支持**：支持图片(jpg/png/gif/bmp/webp 最大10MB)、视频(mp4/avi/mov/mkv 最大100MB)、音频(mp3/wav/m4a/ogg 最大50MB)、文档(txt/pdf/doc/docx/md 最大20MB)
 
-#### 4.5.6 求职服务（简历优化 & 模拟面试）
+#### 5.5.6 求职服务（简历优化 & 模拟面试）
 
 系统集成求职闭环功能，通过专用 RAG 检索工具 + System Prompt 指令驱动：
 
@@ -349,14 +483,14 @@ Content-Type: multipart/form-data
 
 **前端快捷入口**：Agent 对话框顶部显示"📄 简历优化"和"🎯 模拟面试"按钮，面试模式下显示"🔄 切换模式"下拉菜单
 
-#### 4.5.7 模型容错机制
+#### 5.5.7 模型容错机制
 
 - **模型路由** (`LinDaiyuModelRouter`)：优先使用 `qwen-plus`（百炼），连续失败 3 次后自动切换至 `deepseek-chat`
 - **响应清理**：自动移除 ReAct Agent 思考过程残留（Thought/Action/Observation 行、工具调用 JSON 块）
 - **响应兜底**：清理后若为空，按情绪类型分发角色配置的规则回复；规则回复未命中则使用硬编码 fallback (13种情绪×1条)
 - **连接管理**：每个请求结束后自动关闭数据库连接（`finally: db.close()`）
 
-#### 4.5.8 Agent 工具调用限制中间件
+#### 5.5.8 Agent 工具调用限制中间件
 
 为防止 Agent 陷入无限工具调用循环（Tool Call Loop），系统通过 LangChain 内置的 `ToolCallLimitMiddleware` 和 `ModelCallLimitMiddleware` 进行限制：
 
@@ -373,7 +507,7 @@ Content-Type: multipart/form-data
 
 ---
 
-## 5. 模块二：知识库问答模块
+## 6. 模块二：知识库问答模块
 
 ### 5.1 模块概述
 
@@ -623,39 +757,44 @@ Content-Type: multipart/form-data
 
 ---
 
-## 6. 模块三：教学助手模块
+## 7. 模块三：教学助手模块
 
 ### 6.1 模块概述
 
 教学助手模块是为教师/教务专门设计的 AI 辅助教学系统，基于 LangChain ReAct Agent 范式，提供备课支持、资源生成、学情分析、行政辅助、批量数据操作等能力。仅允许教师角色访问。
 
-### 6.2 技术架构
+### 7.2 技术架构
 
 ```
 前端 AgentChat 组件（isTeacher=true 时显示"教学助手"标签页）
-    ↓ REST (GET multipart + POST multipart)
-控制器 teaching_controller.py  [require_teacher 鉴权]
+    ↓ REST (POST /ai/chat 统一入口 或 GET /ai/teaching/chat 旧端点)
+UnifiedChatService (统一编排层)
+    ├── 意图分类器 (services/intent_classifier.py)
+    │   └── 关键词匹配 + LLM兜底 → 教学相关意图
+    ├── 模型路由器 (middleware/model_router.py)
+    │   └── data_query/analysis/resource_gen/batch_ops → deepseek-chat, chat → qwen-plus
+    ├── 工具筛选器 (services/tool_filter.py)
+    │   └── 按意图只暴露 1-8 个相关工具
     ↓
-服务 teaching_service.py (核心调度 — 关键词路由 + Agent + 直接管道)
-    ├── 关键词路由层（最先匹配）:
-    │   ├── _is_resource_request() → _direct_resource_gen()（绕过Agent直接生成文件）
-    │   ├── _is_analysis_request() → _direct_analysis()（绕过Agent直接生成图表）
-    │   └── _is_data_query() → _direct_data_query()（绕过Agent直接Text2SQL查询）
+服务 teaching_service.py (核心调度 — 意图分类 + 工具筛选 + Agent 执行)
+    ├── 统一入口通过 UnifiedChatService → 意图分类器 → 模型路由器 → 工具筛选器 → Agent
     ├── System Prompt: 专业严谨的教学助手角色设定（含数据查询铁律——必须先调工具再回答）
-    ├── LangChain ReAct Agent（仅非以上三类请求时走Agent路径）
+    ├── LangChain ReAct Agent（所有请求统一走 Agent 路径）
     │   ├── Middleware: agent_middleware.get_agent_middleware()
     │   │   ├── ToolCallLimitMiddleware (run_limit=8, exit_behavior="continue")
     │   │   └── ModelCallLimitMiddleware (run_limit=12, exit_behavior="end")
-    │   ├── Tools (13个 LangChain Tool)
+    │   ├── Tools (13个 LangChain Tool，经 tool_filter 筛选后 1-8 个)
     │   │   ├── 数据查询: AI问数 / 班级统计 / 智能分析
     │   │   ├── 内容生成: 资源生成 / 行政辅助
     │   │   ├── 批量导入: 批量导入学生 / 成绩 / 就业 / 教师
     │   │   ├── 批量操作: 批量分配班级 / 批量删除学生 / 批量删除成绩
     │   │   └── 辅助工具: 模板下载
-    │   └── 数据查询预检: 检测到数据查询关键词时注入强制工具调用提醒
+    │   └── 数据查询预检: System Prompt 强制要求先调用工具获取数据再回答
     ├── 响应后处理: ReAct 残留清理 / 图表URL提取 / 文件生成保存
     └── 持久化: 保存消息 → 定期摘要生成
 ```
+
+> **v2.0 变化**：统一入口通过 `UnifiedChatService` 进入。`chat_with_intent()` 接收预分类的意图、预筛选的工具和预路由的模型客户端，跳过服务内部的分类/筛选/路由逻辑。
 
 ### 6.3 API 接口清单
 
@@ -776,49 +915,57 @@ Content-Type: multipart/form-data
 |--------|------|---------|
 | `template_download` | 生成批量导入 Excel 模板 | `template_type`: student / teacher / score / employment |
 
-#### 6.5.3 请求路由与直接管道
+#### 6.5.3 意图路由架构
 
-教学助手系统采用**三层关键词路由 + Agent 兜底**的架构，优先通过直接管道处理高频场景，避免 Agent 不可靠工具调用：
+教学助手采用**意图分类 + 工具筛选 + Agent 执行**的统一架构，所有请求（含数据查询、图表分析、资源生成）均走 ReAct Agent 路径：
 
 ```
-用户请求 → 关键词匹配（按优先级）
+用户请求 → UnifiedChatService
     │
-    ├── ① _is_resource_request()    → _direct_resource_gen()   (绕过Agent，直接调用LLM+生成文件)
-    │   检测词: ppt, pdf, word, excel, csv, 生成文件, 导出为...
+    ├── ① classify_intent() → 意图分类
+    │   识别: data_query / analysis / resource_gen / batch_ops / chat 等
     │
-    ├── ② _is_analysis_request()   → _direct_analysis()       (绕过Agent，LLM解析参数 → 调用智能分析工具 → 生成图表PNG)
-    │   检测词: 饼图, 分析, 占比, 分布, 排名, 统计, 图表, 可视化, 男女, 各班...
+    ├── ② route_model() → 模型路由
+    │   data_query/analysis/resource_gen/batch_ops → deepseek-chat
+    │   chat → qwen-plus
     │
-    ├── ③ _is_data_query()         → _direct_data_query()     (绕过Agent，直接Text2SQL → 查询MySQL → LLM格式化)
-    │   检测词: 有多少, 成绩, 薪资, 就业, 排名, 名单, 查询...
+    ├── ③ filter_tools() → 工具筛选
+    │   按意图只暴露 1-8 个相关工具，避免 Agent 误调用
     │
-    └── ④ 以上均不匹配             → LangChain ReAct Agent     (通用对话、备课、行政辅助、批量操作等)
+    └── ④ Agent 执行
+        chat_with_intent(tools, model_client) → ReAct Agent 自主调用工具
 ```
 
-**三条直接管道的设计理由**：ReAct Agent 存在"跳过工具直接编造数据"的倾向，对于数据查询、图表分析和文件生成这三类高频场景，直接管道更可靠、更快。
+**设计理由**：不再使用关键词路由绕过 Agent，而是通过以下三层保障 Agent 可靠性：
 
-**① _direct_data_query（直接数据查询管道）**：
-1. 调用 `text2sql_service.generate_sql()` 生成 SQL
-2. 验证 SQL 安全性（仅允许 SELECT）
-3. 直接在 MySQL 执行查询
-4. 将查询结果（JSON）送入 LLM 格式化为自然语言回复
-5. 返回格式化的回复 + `tool_calls=["AI问数"]`
+| 保障层 | 机制 | 效果 |
+|--------|------|------|
+| System Prompt 铁律 | "任何涉及数据的查询，必须先调用工具再回答，严禁编造数据" | 从 prompt 层面强制 Agent 走工具路径 |
+| 工具筛选 | 按意图只暴露 1-8 个相关工具（如 data_query 意图只给 AI问数 + 智能分析） | Agent 不会拿到无关工具，降低误调用概率 |
+| 模型路由 | 复杂意图（数据分析/资源生成）用更强的 deepseek-chat 模型 | 确保 Agent 正确理解意图并调用工具 |
 
-**② _direct_analysis（直接智能分析管道）**：
-1. 用 LLM 从用户自然语言中解析出 `analysis_type`, `class_id`, `top_n` 等参数（JSON）
-2. 验证 analysis_type 在支持的 6 种类型之内；无效则用 `_infer_analysis_type()` 关键词推断兜底
-3. 直接调用 `lin_daiyu_analysis_tools.create_analysis_tools()` 中的 `智能分析` 工具
+**① 数据查询流程**（意图 = data_query）：
+1. `classify_intent` 识别为 `data_query`
+2. `filter_tools` 暴露 `AI问数` + `智能分析` 等 2-3 个工具
+3. Agent 收到用户问题 + System Prompt 铁律 → 自主调用 `AI问数` 工具
+4. `AI问数` 内部调用 `text2sql_service.generate_sql()` 生成 SQL → 验证安全性 → 执行查询
+5. 查询结果返回 Agent → Agent 格式化回复
+6. 返回格式化的回复 + `tool_calls=["AI问数"]`
+
+**② 智能分析流程**（意图 = analysis）：
+1. `classify_intent` 识别为 `analysis`
+2. `filter_tools` 暴露 `智能分析` 等工具
+3. Agent 调用 `智能分析` 工具（传入分析类型、班级等参数）
 4. 工具内部执行 Text2SQL 查询 → 数据处理 → Matplotlib 生成图表 PNG 到 `static/charts/`
-5. 将分析结果数据送入 LLM 格式化为 Markdown 回复
+5. 将分析结果数据 + 图表 URL 返回 Agent → Agent 格式化 Markdown 回复
 6. 返回 `(reply, ["智能分析"], [], [{url, prompt}])`
 
-**③ _direct_resource_gen（直接资源生成管道）**：
-1. 从用户输入检测输出格式（`_detect_output_format()`）
-2. 直接调用 LLM（非Agent）生成内容，避免中间工具调用开销
-3. 若用户明确要求文件格式（pptx/pdf/docx/xlsx/csv），调用 `file_generator_service.generate_file()` 生成可下载文件
-4. 若用户未明确要求文件，仅返回 Markdown 文本
-
-**Agent 数据查询预检**：在 Agent 路径中，如果检测到用户输入包含数据查询关键词，会在消息中注入强制提醒 SystemMessage，强调"必须先调用工具再回答，禁止编造数据"。
+**③ 资源生成流程**（意图 = resource_gen）：
+1. `classify_intent` 识别为 `resource_gen`
+2. `filter_tools` 暴露 `资源生成` / `行政辅助` 工具
+3. 若用户明确要求文件格式（pptx/pdf/docx/xlsx/csv），Agent 调用工具时传入 `output_format`
+4. 工具调用 LLM 生成内容 → 调用 `file_generator_service.generate_file()` 生成可下载文件
+5. 若用户未明确要求文件，Agent 直接在对话中用 Markdown 回复
 
 **图表显示**：智能分析生成的 PNG 图表保存到 `static/charts/` 目录，前端通过 `<img>` 标签渲染，支持点击放大查看。
 
@@ -856,14 +1003,14 @@ Content-Type: multipart/form-data
 
 ---
 
-## 7. 三模块对比总结
+## 8. 三模块对比总结
 
 | 维度 | 学生助手模块 | 知识库问答模块 | 教学助手模块 |
 |------|------------|--------------|------------|
 | **目标用户** | 学生为主，教师亦可 | 所有用户 | 教师/教务专用 |
 | **核心能力** | 心理陪伴 + 校园服务 + 学习辅导 | 知识检索 + 文档问答 | 备课辅助 + 资源生成 + 数据管理 |
 | **角色系统** | 多角色可切换（林黛玉/温柔大姐姐） | 无 | 固定（专业教学助手） |
-| **Agent 范式** | LangChain ReAct | 传统 RAG 管线 | LangChain ReAct + 3条直接管道 |
+| **Agent 范式** | LangChain ReAct | 传统 RAG 管线 | LangChain ReAct + 意图分类 + 工具筛选 |
 | **工具数量** | 11 个（+2个已定义未集成） | 无（检索管线） | 13 个 |
 | **检索方式** | Text2SQL (NL→SQL) | Milvus 混合检索 (Dense+Sparse) | Text2SQL (NL→SQL) |
 | **文件支持** | 多媒体输入（图片/视频/音频/文档） | 文档入库（txt/md/docx/pdf/xlsx/csv） | 表格解析+文件上传 |
@@ -877,7 +1024,7 @@ Content-Type: multipart/form-data
 
 ---
 
-## 8. 外部依赖与配置
+## 9. 外部依赖与配置
 
 ### 8.1 环境变量配置
 
@@ -925,7 +1072,7 @@ WANX_API_KEY=sk-xxxxxxxx
 
 ---
 
-## 9. 前端整合
+## 10. 前端整合
 
 三个模块在前端通过 `AgentChat.js` 组件统一呈现：
 
@@ -945,9 +1092,9 @@ WANX_API_KEY=sk-xxxxxxxx
 
 ---
 
-## 10. 验收建议
+## 11. 验收建议
 
-### 10.1 学生助手模块验收
+### 11.1 学生助手模块验收
 
 - [ ] 角色切换：验证林黛玉和温柔大姐姐角色可正常切换，session 独立
 - [ ] 文本对话：发送不同情绪的消息，验证情绪识别正确、回复风格符合角色设定
@@ -961,7 +1108,7 @@ WANX_API_KEY=sk-xxxxxxxx
 - [ ] 模拟面试：6种模式切换，每次只出1题，四段式点评，≥5题输出复盘报告
 - [ ] 求职联动：先简历优化再模拟面试，验证面试题基于简历内容定制
 
-### 10.2 知识库问答模块验收
+### 11.2 知识库问答模块验收
 
 - [ ] 知识库 CRUD：创建/查看/更新/删除知识库
 - [ ] 文档上传：上传各种格式（txt/md/docx/pdf），验证后台异步入库
@@ -972,7 +1119,7 @@ WANX_API_KEY=sk-xxxxxxxx
 - [ ] 会话管理：创建/切换/删除会话，验证对话记忆
 - [ ] 用户偏好：修改偏好配置，验证下次请求生效
 
-### 10.3 教学助手模块验收
+### 11.3 教学助手模块验收
 
 - [ ] 权限验证：使用学生账号访问教学助手，验证返回 403
 - [ ] 备课支持：请求生成教案/PPT大纲/课堂活动，验证内容质量
@@ -983,7 +1130,7 @@ WANX_API_KEY=sk-xxxxxxxx
 - [ ] 批量操作安全：验证批量删除需要二次确认，不能直接执行
 - [ ] 模板下载：下载各类导入模板
 
-### 10.4 前端验收
+### 11.4 前端验收
 
 - [ ] 标签页切换：学生助手 / 知识库问答 / 教学助手三个标签正常显示和切换
 - [ ] 角色选择器：学生助手标签页下角色下拉菜单正常
@@ -993,16 +1140,21 @@ WANX_API_KEY=sk-xxxxxxxx
 
 ---
 
-## 11. 附录：关键代码索引
+## 12. 附录：关键代码索引
 
 | 模块 | 文件 | 核心类/函数 | 行数(约) |
 |------|------|-----------|---------|
+| 统一入口-控制器 | `controllers/unified_chat_controller.py` | `POST /ai/chat`, `/ai/chat/media` | 150 |
+| 统一入口-服务 | `services/unified_chat_service.py` | `UnifiedChatService` / `chat()` / `chat_with_media()` | 288 |
+| 意图分类器 | `services/intent_classifier.py` | `classify_intent()` / 7种意图 + 关键词库 | ~150 |
+| 模型路由器 | `middleware/model_router.py` | `IntentModelRouter` / per-intent故障切换 | ~120 |
+| 工具筛选器 | `services/tool_filter.py` | `filter_tools()` / 按意图暴露3-5个工具 | ~80 |
 | 学生助手-控制器 | `controllers/lin_daiyu_controller.py` | 5个端点函数 | 198 |
-| 学生助手-核心服务 | `services/lin_daiyu_service.py` | `LinDaiyuService` / `chat()` | 640 |
-| 学生助手-工具 | `services/lin_daiyu_crud_tools.py` | `create_crud_tools()`（4个已集成 + AI问数未集成） | 405 |
+| 学生助手-核心服务 | `services/lin_daiyu_service.py` | `LinDaiyuService` / `chat()` + `chat_with_intent()` | 640+ |
+| 学生助手-工具 | `services/lin_daiyu_crud_tools.py` | `create_crud_tools()`（全部已集成） | 405 |
 | 学生助手-才艺工具 | `services/lin_daiyu_tools.py` | 6个 LangChain Tool | ~300 |
 | 学生助手-求职工具 | `services/lin_daiyu_career_tools.py` | `求职知识检索` Tool + RAG检索 | ~115 |
-| 学生助手-分析工具 | `services/lin_daiyu_analysis_tools.py` | 智能分析+图表工具（已定义未集成） | ~200 |
+| 学生助手-分析工具 | `services/lin_daiyu_analysis_tools.py` | 智能分析+图表工具（通过统一入口已接入） | ~200 |
 | 情绪识别 | `services/emotion_service.py` | `EmotionRecognizer` / `emotion_recognize_impl()` | ~400 |
 | 角色配置 | `config/personas.py` | `PersonaConfig` / `TOOL_INSTRUCTIONS` | ~300 |
 | 知识库-问答控制器 | `controllers/ai_rag_controller.py` | 5个端点函数 | 175 |
@@ -1013,13 +1165,13 @@ WANX_API_KEY=sk-xxxxxxxx
 | 查询改写 | `services/rag/query_rewriting_service.py` | `QueryRewritingService` | ~100 |
 | 重排序 | `services/rag/rerank_service.py` | `RerankService` | ~100 |
 | 教学助手-控制器 | `controllers/teaching_controller.py` | 2个端点函数 | 159 |
-| 教学助手-核心服务 | `services/teaching_service.py` | `TeachingService` / `chat()` | ~400 |
+| 教学助手-核心服务 | `services/teaching_service.py` | `TeachingService` / `chat()` + `chat_with_intent()` | ~400 |
 | 教学助手-工具 | `services/teaching_tools.py` | 13个 LangChain Tool | ~800 |
 | 中间件-风格 | `middleware/lin_daiyu_middleware.py` | `_check_sensitive_content()` / 模型路由 | ~200 |
 | 中间件-Agent限制 | `middleware/agent_middleware.py` | `ToolCallLimitMiddleware` / `ModelCallLimitMiddleware` | ~63 |
 | 邮件服务 | `services/email_service.py` | `send_red_flag_alert()` / `send_error_report()` / `send_daily_suggestions()` | 226 |
-| 前端-对话组件 | `Frontend/vue/js/AgentChat.js` | AgentChat 组件 | ~700 |
-| 前端-API 客户端 | `Frontend/vue/js/api-client.js` | LinDaiyuAPI / RAGAPI / TeachingAPI | ~600 |
+| 前端-对话组件 | `Frontend/vue/js/AgentChat.js` | AgentChat 组件 | ~800 |
+| 前端-API 客户端 | `Frontend/vue/js/api-client.js` | LinDaiyuAPI / RAGAPI / TeachingAPI / UnifiedChatAPI | ~650 |
 
 ---
 
